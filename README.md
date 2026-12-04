@@ -25,7 +25,8 @@ This platform addresses the challenge of fragmented government services by provi
 - 🔍 OCR text extraction
 - ✅ Automatic eligibility checking
 - 📋 Document requirements display
-- ⚠️ Missing documents alerts
+- ⚠️ Missing documents & certificate expiry alerts (redirects to Certificate Dashboard for renewal)
+- 📝 Automatic form-filling PoC (SSP / NSP mock form pre-filled from OCR data)
 - 🤖 AI voice assistant guidance
 
 ### Dashboard 2: Certificates
@@ -186,8 +187,8 @@ VITE_API_BASE_URL=http://localhost:3000/api
 
 ## 📚 Documentation
 
-- **[Implementation Plan](docs/IMPLEMENTATION_PLAN.md)** - Detailed 14-day development plan
-- **[Team Tasks](docs/TEAM_TASKS.md)** - Task distribution for 4 developers
+- **[Implementation Plan](IMPLEMENTATION_PLAN.md)** - Detailed 14-day development plan
+- **[Team Tasks](TEAM_TASKS.md)** - Task distribution for 4 developers
 - **[API Documentation](docs/API_DOCUMENTATION.md)** - API endpoints reference
 - **[CLAUDE.md](CLAUDE.md)** - Project context for AI assistance
 
@@ -327,8 +328,8 @@ Located in: `database/seed_data.sql`
 
 We're a team of 4 building this for a 2-week demo. For questions or issues:
 
-1. Check [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)
-2. Check [TEAM_TASKS.md](docs/TEAM_TASKS.md)
+1. Check [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+2. Check [TEAM_TASKS.md](TEAM_TASKS.md)
 3. Ask in team chat
 4. Create an issue (if Git repo setup)
 
@@ -360,7 +361,7 @@ We're a team of 4 building this for a 2-week demo. For questions or issues:
 
 ## 🚨 Getting Help
 
-**Stuck on setup?** See [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) → "Getting Started"  
+**Stuck on setup?** See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) → "Getting Started"  
 **API not working?** Check `.env` files and API keys  
 **Frontend not connecting?** Verify `VITE_API_BASE_URL` and backend is running  
 **OCR failing?** Check image quality and Tesseract.js installation  
@@ -369,5 +370,5 @@ We're a team of 4 building this for a 2-week demo. For questions or issues:
 
 **Built with ❤️ by a team of 4 nice vibe coders** 🚀
 
-**Current Date:** November 30, 2026  
+**Current Date:** December 4, 2026  
 **Let's make government services accessible to everyone!**

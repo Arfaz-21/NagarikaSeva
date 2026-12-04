@@ -502,6 +502,21 @@ CREATE TABLE user_scheme_applications (
 
 ---
 
+## 🔗 Key Cross-Dashboard & PoC Specifications
+
+### 1. Cross-Dashboard Certificate Expiry Alert
+- When a student uploads or checks documents on the **Scholarship Dashboard** (e.g., Income Certificate, Caste Certificate), the backend checks `user_certificates` for matching certificate types where `expiry_date <= DATE('now', '+30 days')` (or already expired).
+- If an expiring/expired certificate is detected, the Scholarship Dashboard displays a prominent warning banner: *"Your Income Certificate expires soon / has expired — renew it before applying"* with a **Renew in Certificate Dashboard** button that navigates directly to `/certificates?highlight=income-certificate`.
+
+### 2. Automatic Form-Filling PoC (SSP / NSP)
+- **Purpose:** Demonstrate how extracted OCR data can pre-fill external scholarship portals (SSP, NSP) without requiring a browser extension.
+- **How it works:**
+  1. `GET /api/scholarships/autofill-preview?userId=1&portal=SSP` aggregates structured OCR fields (`full_name`, `aadhaar_masked`, `dob`, `annual_income`, `category`, `sslc_percentage`, `puc_percentage`, `bank_account`).
+  2. The frontend renders an interactive **Mock SSP / NSP Application Form** side-by-side with the extracted data, highlighting auto-populated fields and allowing the user to review/edit before "Submit Demo".
+  3. Includes a clear **Proof-of-Concept Disclaimer** stating that live submission to SSP/NSP requires official portal API support and authorization.
+
+---
+
 ## 🔌 API Endpoints
 
 ### **Authentication**
@@ -515,6 +530,7 @@ CREATE TABLE user_scheme_applications (
 - `GET /api/scholarships` - Get all scholarships
 - `GET /api/scholarships/eligible` - Get eligible scholarships for user
 - `GET /api/scholarships/:id` - Get scholarship details
+- `GET /api/scholarships/autofill-preview` - Get OCR-mapped fields for SSP/NSP auto-fill PoC
 - `POST /api/scholarships/apply` - Mark scholarship as applied
 
 ### **Certificate Dashboard**
@@ -719,8 +735,14 @@ You'll need to register for these (most have free tiers):
 **Solution:**
 - **Week 1 MVP:** Dashboard 1 + 2 (core features)
 - **Week 2:** Dashboard 3 + Voice (if time allows)
-- **Cut if needed:** Auto-fill demo, application tracking
-- **Focus on:** OCR, search, recommendations
+- **Cut if needed:** Real portal submission (keep local mock Auto-fill PoC), live government status tracking
+- **Focus on:** OCR, search, recommendations, expiry alerts
+
+### **Challenge 5: Voice Assistant & Kannada Support**
+**Problem:** Paid Whisper/TTS costs and inconsistent Kannada browser voices  
+**Solution:**
+- **Primary (Free Demo Path):** Browser `Web Speech API` (`SpeechRecognition` + `speechSynthesis`) with `en-IN` / `kn-IN` and a text chat fallback when microphone or Kannada OS voice pack is unavailable.
+- **Enhanced Path (Optional):** OpenAI Whisper + GPT-4o-mini + Google Cloud TTS when API keys are configured in `.env`.
 
 ---
 
