@@ -1,0 +1,673 @@
+import React, { useState, useEffect, useMemo } from 'react'
+import { useSearchParams, useNavigate, Link } from 'react-router-dom'
+import { Search, Filter, CheckCircle2, XCircle, HelpCircle, ExternalLink, ArrowRight, ShieldCheck, ChevronDown, ChevronUp, Phone, Globe } from 'lucide-react'
+import { useT } from '../i18n/useT'
+import schemesDataRaw from '../data/schemes.json'
+import { getProfile, hasProfileAnswers } from '../services/profileStorage'
+import { matchSchemes } from '../engine/matchSchemes'
+import categoriesData from '../data/categories.json'
+
+const allSchemes = schemesDataRaw.schemes
+
+export default function ResultsPage() {
+  const { t } = useT()
+  const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const profile = getProfile()
+  const hasAnswers = hasProfileAnswers(profile)
+
+  // Filters from URL
+  const queryParam = searchParams.get('q') || ''
+  const categoryParam = searchParams.get('category') || ''
+  const ministryParam = searchParams.get('ministry') || ''
+  const levelParam = searchParams.get('level') || 'all'
+  const schemeParam = searchParams.get('scheme') || ''
+  const sortParam = searchParams.get('sort') || 'best'
+
+  const [search, setSearch] = useState(queryParam)
+  const [selectedCategory, setSelectedCategory] = useState(categoryParam)
+  const [selectedMinistry, setSelectedMinistry] = useState(ministryParam)
+  const [selectedLevel, setSelectedLevel] = useState(levelParam)
+  const [sortBy, setSortBy] = useState(sortParam)
+  const [showNotEligible, setShowNotEligible] = useState(false)
+  const [page, setPage] = useState(1)
+  const [selectedScheme, setSelectedScheme] = useState(null)
+  const [modalInitialTab, setModalInitialTab] = useState('overview')
+
+  // Open details modal if ?scheme=id in URL
+  useEffect(() => {
+    if (schemeParam) {
+      const found = allSchemes.find(s => s.id === schemeParam)
+      if (found) {
+        setModalInitialTab('overview')
+        setSelectedScheme(matchSchemes(profile, [found])[0])
+      }
+    }
+  }, [schemeParam])
+
+  // Computed scored schemes
+  const scoredSchemes = useMemo(() => {
+    if (hasAnswers) {
+      return matchSchemes(profile, allSchemes)
+    } else {
+      // If no profile answers, evaluate all with default empty profile
+      return matchSchemes({}, allSchemes)
+    }
+  }, [profile, hasAnswers])
+
+  // Filtered schemes
+  const filteredSchemes = useMemo(() => {
+    return scoredSchemes.filter(item => {
+      const s = item.scheme
+      if (selectedLevel !== 'all' && s.level !== selectedLevel) return false
+      if (selectedCategory && s.category !== selectedCategory) return false
+      if (selectedMinistry && s.ministry !== selectedMinistry) return false
+      if (search.trim()) {
+        const q = search.toLowerCase()
+        const matchesName = s.name_en.toLowerCase().includes(q) || (s.name_kn && s.name_kn.includes(q))
+        const matchesTag = s.tags && s.tags.some(tag => tag.toLowerCase().includes(q))
+        const matchesMinistry = s.ministry && s.ministry.toLowerCase().includes(q)
+        if (!matchesName && !matchesTag && !matchesMinistry) return false
+      }
+      if (!hasAnswers) return true // show all if no profile
+      if (!showNotEligible && item.status === 'not_eligible') return false
+      return true
+    }).sort((a, b) => {
+      if (sortBy === 'alphabetical') {
+        return a.scheme.name_en.localeCompare(b.scheme.name_en)
+      }
+      return 0 // default engine sort (best match)
+    })
+  }, [scoredSchemes, selectedLevel, selectedCategory, selectedMinistry, search, showNotEligible, hasAnswers, sortBy])
+
+  const paginatedSchemes = filteredSchemes.slice(0, page * 12)
+
+  const openModal = (item, tab = 'overview') => {
+    setModalInitialTab(tab)
+    setSelectedScheme(item)
+  }
+
+  const getPortalUrl = (scheme) =>
+    scheme.apply_url ||
+    (scheme.level === 'state' && scheme.state === 'KA'
+      ? 'https://sevasindhu.karnataka.gov.in'
+      : 'https://www.myscheme.gov.in')
+
+  const clearAllFilters = () => {
+    setSearch('')
+    setSelectedCategory('')
+    setSelectedMinistry('')
+    setSelectedLevel('all')
+    setSortBy('best')
+    setSearchParams({})
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto space-y-8 animate-fade-in pb-16 px-4">
+      {/* Banner if no profile answers */}
+      {!hasAnswers && (
+        <div className="bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <HelpCircle className="w-9 h-9 text-primary-100 flex-shrink-0" />
+            <div>
+              <h3 className="text-lg font-bold">Answer a few questions to see your matches</h3>
+              <p className="text-primary-100 text-sm mt-0.5">Get personalized eligibility percentages and customized recommendations.</p>
+            </div>
+          </div>
+          <Link
+            to="/schemes/find"
+            className="px-5 py-2.5 bg-white text-primary-700 rounded-lg font-medium hover:bg-primary-50 transition-colors whitespace-nowrap"
+          >
+            Start Wizard
+          </Link>
+        </div>
+      )}
+
+      {/* Search & Filter Bar */}
+      <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm space-y-4">
+        <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
+          <div className="relative flex-1 w-full">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search schemes by name, keyword, or ministry..."
+              className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-2.5 w-full md:w-auto">
+            <select
+              value={selectedLevel}
+              onChange={(e) => setSelectedLevel(e.target.value)}
+              className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="all">All Levels</option>
+              <option value="central">Central Schemes</option>
+              <option value="state">Karnataka Schemes</option>
+            </select>
+
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="">All Categories</option>
+              {categoriesData.categories.map(cat => (
+                <option key={cat} value={cat}>{cat.replace('-', ' ').toUpperCase()}</option>
+              ))}
+            </select>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
+            >
+              <option value="best">Best Match</option>
+              <option value="alphabetical">A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Active Filter Chips & Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-gray-100">
+          <div className="flex flex-wrap items-center gap-2">
+            {(search || selectedCategory || selectedMinistry || selectedLevel !== 'all') && (
+              <button
+                onClick={clearAllFilters}
+                className="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1.5 rounded-lg hover:bg-red-100 transition-colors"
+              >
+                Clear all filters
+              </button>
+            )}
+            {selectedLevel !== 'all' && (
+              <span className="text-xs font-semibold bg-primary-50 text-primary-700 px-3 py-1 rounded-full uppercase">
+                Level: {selectedLevel}
+              </span>
+            )}
+            {selectedCategory && (
+              <span className="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full uppercase">
+                Category: {selectedCategory}
+              </span>
+            )}
+            {selectedMinistry && (
+              <span className="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full uppercase">
+                Ministry: {selectedMinistry}
+              </span>
+            )}
+          </div>
+
+          {hasAnswers && (
+            <label className="flex items-center gap-2 cursor-pointer font-medium text-sm text-gray-700 select-none">
+              <input
+                type="checkbox"
+                checked={showNotEligible}
+                onChange={(e) => setShowNotEligible(e.target.checked)}
+                className="w-4 h-4 text-primary-600 rounded focus:ring-primary-500"
+              />
+              <span>Show not eligible schemes</span>
+            </label>
+          )}
+        </div>
+      </div>
+
+      {/* Schemes Grid */}
+      {paginatedSchemes.length === 0 ? (
+        <div className="text-center py-16 bg-white rounded-xl border border-gray-200 shadow-sm space-y-4">
+          <HelpCircle className="w-12 h-12 text-gray-300 mx-auto" />
+          <h3 className="text-lg font-semibold text-gray-800">No schemes match. Try changing filters.</h3>
+          <button
+            onClick={clearAllFilters}
+            className="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {paginatedSchemes.map(item => {
+            const s = item.scheme
+            const hasCriteria = item.matched.length + item.failed.length + item.unknown.length > 0
+
+            return (
+              <div
+                key={s.id}
+                onClick={() => openModal(item, 'overview')}
+                className="group bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-primary-300 transition-all flex flex-col justify-between cursor-pointer relative overflow-hidden"
+              >
+                <div>
+                  {/* Badges */}
+                  <div className="flex justify-between items-start gap-2 mb-3">
+                    <span className={`text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full ${
+                      s.level === 'central' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700'
+                    }`}>
+                      {s.level === 'central' ? 'Central Scheme' : 'Karnataka State'}
+                    </span>
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-full">
+                      {s.category}
+                    </span>
+                  </div>
+
+                  <h4 className="text-lg font-semibold text-gray-800 group-hover:text-primary-700 transition-colors mb-1 leading-snug">
+                    {s.name_en}
+                  </h4>
+
+                  <p className="text-xs font-medium text-gray-500 mb-3">
+                    {s.ministry || 'Government of India / Karnataka'}
+                  </p>
+
+                  <p className="text-gray-600 text-sm line-clamp-2 leading-relaxed mb-4">
+                    {s.benefits_en}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-3 border-t border-gray-100">
+                  {/* Match % / Eligibility Badge */}
+                  {hasAnswers && (
+                    <div>
+                      <div className="flex justify-between text-xs font-semibold mb-1">
+                        <span className={
+                          item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
+                        }>
+                          {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
+                        </span>
+                        <span className="text-gray-500">{item.matchPercent}% Match</span>
+                      </div>
+                      <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full transition-all duration-500 ${
+                            item.status === 'eligible' ? 'bg-green-500' : item.status === 'partial' ? 'bg-amber-500' : 'bg-red-500'
+                          }`}
+                          style={{ width: `${item.matchPercent}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {!hasCriteria && hasAnswers && (
+                    <div className="text-xs text-primary-700 font-medium bg-primary-50 p-2 rounded-lg text-center">
+                      Check eligibility on the official portal
+                    </div>
+                  )}
+
+                  {/* Buttons */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        openModal(item, 'overview')
+                      }}
+                      className="flex-1 py-2 bg-primary-50 text-primary-700 rounded-lg font-medium text-sm hover:bg-primary-100 transition-colors text-center"
+                    >
+                      View Details
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        openModal(item, 'apply')
+                      }}
+                      className="px-4 py-2 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-1.5 bg-primary-600 text-white hover:bg-primary-700"
+                    >
+                      <span>Apply</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {/* Load More */}
+      {paginatedSchemes.length < filteredSchemes.length && (
+        <div className="text-center pt-6">
+          <button
+            onClick={() => setPage(p => p + 1)}
+            className="px-6 py-2.5 bg-white border border-primary-600 text-primary-600 rounded-lg font-medium hover:bg-primary-600 hover:text-white transition-colors"
+          >
+            Load More Schemes ({filteredSchemes.length - paginatedSchemes.length} remaining)
+          </button>
+        </div>
+      )}
+
+      {/* Details Modal */}
+      {selectedScheme && (
+        <SchemeModal
+          item={selectedScheme}
+          initialTab={modalInitialTab}
+          portalUrl={getPortalUrl(selectedScheme.scheme)}
+          onClose={() => {
+            setSelectedScheme(null)
+            if (schemeParam) setSearchParams({})
+          }}
+          hasAnswers={hasAnswers}
+          navigate={navigate}
+        />
+      )}
+    </div>
+  )
+}
+
+// Scheme Details Modal Component
+function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAnswers, navigate }) {
+  const s = item.scheme
+  const [activeTab, setActiveTab] = useState(initialTab)
+
+  useEffect(() => {
+    setActiveTab(initialTab)
+  }, [initialTab, s.id])
+
+  // Accessible focus trap & Escape key listener
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = 'auto'
+    }
+  }, [onClose])
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+      <div
+        className="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-gray-100"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal Header */}
+        <div className="p-6 bg-gradient-to-r from-primary-600 to-primary-800 text-white flex justify-between items-start">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-semibold uppercase px-3 py-0.5 bg-white/15 rounded-full">
+                {s.level === 'central' ? 'Central Scheme' : 'Karnataka State'}
+              </span>
+              <span className="text-xs font-medium uppercase tracking-wider text-primary-100">
+                {s.category}
+              </span>
+            </div>
+            <h2 className="text-2xl font-bold leading-tight">{s.name_en}</h2>
+            {s.name_kn && <h3 className="text-base font-medium text-primary-100">{s.name_kn}</h3>}
+          </div>
+          <button
+            onClick={onClose}
+            className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-semibold text-lg transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Modal Tabs */}
+        <div className="flex border-b border-gray-200 bg-gray-50 px-6">
+          {['overview', 'eligibility', 'documents', 'apply'].map(tab => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`py-3.5 px-5 font-semibold text-xs sm:text-sm uppercase tracking-wider border-b-2 transition-colors ${
+                activeTab === tab
+                  ? 'border-primary-600 text-primary-700 bg-white'
+                  : 'border-transparent text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {/* Modal Body */}
+        <div className="p-8 overflow-y-auto space-y-6 flex-1">
+          {activeTab === 'overview' && (
+            <div className="space-y-6 animate-fade-in">
+              {/* Scheme Tag & Title Summary */}
+              <div className="bg-gray-50 px-5 py-3.5 rounded-xl border border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold tracking-wide text-gray-700 uppercase">
+                <span>
+                  {s.level === 'central' ? 'CENTRAL SCHEME' : 'KARNATAKA STATE'} · {s.category} ·{' '}
+                  <span className="normal-case text-gray-900">
+                    {s.name_en}
+                    {s.name_kn ? ` (${s.name_kn})` : ''}
+                  </span>
+                </span>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Benefits Summary</h4>
+                <p className="text-base font-medium text-gray-900 leading-relaxed bg-primary-50 p-5 rounded-xl border border-primary-100">
+                  {s.benefits_en}
+                </p>
+                {s.benefits_kn && (
+                  <p className="text-sm text-primary-700 mt-2 px-1">{s.benefits_kn}</p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-6">
+                <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-2">
+                  <span className="text-xs font-bold text-gray-400 uppercase">Ministry / Department</span>
+                  <p className="font-bold text-gray-800 text-lg">{s.ministry || 'Government of India / Karnataka'}</p>
+                </div>
+              </div>
+
+              {/* Quick Eligibility & Key Details */}
+              <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-3">
+                <span className="text-xs font-bold text-gray-400 uppercase block">Key Coverage & Highlights</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div className="bg-white p-3 rounded-xl border border-gray-200">
+                    <span className="text-gray-400 uppercase block">Coverage</span>
+                    <span className="font-bold text-gray-800">
+                      {s.level === 'central' ? 'All India' : 'Karnataka'}
+                    </span>
+                  </div>
+                  <div className="bg-white p-3 rounded-xl border border-gray-200">
+                    <span className="text-gray-400 uppercase block">Age Limit</span>
+                    <span className="font-bold text-gray-800">
+                      {s.eligibility?.minAge || s.eligibility?.maxAge
+                        ? `${s.eligibility?.minAge ?? 0}–${s.eligibility?.maxAge ?? 'Any'} yrs`
+                        : 'All ages'}
+                    </span>
+                  </div>
+                  <div className="bg-white p-3 rounded-xl border border-gray-200">
+                    <span className="text-gray-400 uppercase block">Documents</span>
+                    <span className="font-bold text-gray-800">{s.documents?.length || 0} required</span>
+                  </div>
+                  <div className="bg-white p-3 rounded-xl border border-gray-200">
+                    <span className="text-gray-400 uppercase block">Apply Mode</span>
+                    <span className="font-bold text-gray-800">
+                      {s.apply_url ? 'Online Portal' : 'Portal / CSC'}
+                    </span>
+                  </div>
+                </div>
+                {s.tags && s.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {s.tags.map((tag, i) => (
+                      <span key={i} className="px-2.5 py-0.5 bg-white border border-gray-200 text-gray-600 rounded-full text-xs font-medium">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Source Note, Official Portal & Helpline */}
+              {(s.sourceNote || s.apply_url || s.helpline) && (
+                <div className="bg-blue-50 p-4 rounded-xl text-blue-900 text-sm space-y-2 border border-blue-100">
+                  {s.sourceNote && (
+                    <div>
+                      <strong>Source Note &amp; Helpline:</strong> {s.sourceNote}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                    {s.apply_url && (
+                      <a
+                        href={s.apply_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-blue-700 hover:underline"
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>Official portal: {s.apply_url.replace(/^https?:\/\//, '')}</span>
+                      </a>
+                    )}
+                    {s.helpline && (
+                      <span className="inline-flex items-center gap-1.5 text-blue-800">
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Toll-free helpline: {s.helpline}</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'eligibility' && (
+            <div className="space-y-6 animate-fade-in">
+              <h4 className="text-lg font-bold text-gray-900">Eligibility Breakdown</h4>
+
+              {!hasAnswers ? (
+                <div className="bg-amber-50 border border-amber-200 p-6 rounded-2xl text-center space-y-3">
+                  <p className="font-bold text-amber-900">Complete the profile assessment to see your personalized eligibility breakdown.</p>
+                  <Link to="/schemes/find" className="inline-block px-6 py-2.5 bg-amber-600 text-white rounded-xl font-bold shadow-md">
+                    Find Schemes For You
+                  </Link>
+                </div>
+              ) : item.matched.length + item.failed.length + item.unknown.length === 0 ? (
+                <p className="text-gray-500">This scheme has no specific eligibility criteria defined.</p>
+              ) : (
+                <div className="space-y-3">
+                  {item.matched.map((m, i) => (
+                    <div key={i} className="flex items-center justify-between p-4 bg-green-50 rounded-xl border border-green-200">
+                      <div className="flex items-center gap-3">
+                        <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0" />
+                        <div>
+                          <strong className="text-green-900 capitalize block">{m.criterion}</strong>
+                          <span className="text-xs text-green-700">Expected: {JSON.stringify(m.expected)} | Your answer: {JSON.stringify(m.actual)}</span>
+                        </div>
+                      </div>
+                      <span className="text-xs font-black uppercase bg-green-200 text-green-800 px-3 py-1 rounded-full">Matched</span>
+                    </div>
+                  ))}
+
+                  {item.failed.map((f, i) => (
+                    <div key={i} className="flex items-center justify-between p-4 bg-red-50 rounded-xl border border-red-200">
+                      <div className="flex items-center gap-3">
+                        <XCircle className="w-6 h-6 text-red-600 flex-shrink-0" />
+                        <div>
+                          <strong className="text-red-900 capitalize block">{f.criterion}</strong>
+                          <span className="text-xs text-red-700">Expected: {JSON.stringify(f.expected)} | Your answer: {JSON.stringify(f.actual)}</span>
+                        </div>
+                      </div>
+                      <span className="text-xs font-black uppercase bg-red-200 text-red-800 px-3 py-1 rounded-full">Failed</span>
+                    </div>
+                  ))}
+
+                  {item.unknown.map((u, i) => (
+                    <div key={i} className="flex items-center justify-between p-4 bg-amber-50 rounded-xl border border-amber-200">
+                      <div className="flex items-center gap-3">
+                        <HelpCircle className="w-6 h-6 text-amber-600 flex-shrink-0" />
+                        <div>
+                          <strong className="text-amber-900 capitalize block">{u.criterion}</strong>
+                          <span className="text-xs text-amber-700">Question skipped or not answered</span>
+                        </div>
+                      </div>
+                      <span className="text-xs font-black uppercase bg-amber-200 text-amber-800 px-3 py-1 rounded-full">Unknown</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'documents' && (
+            <div className="space-y-6 animate-fade-in">
+              <h4 className="text-lg font-bold text-gray-900">Documents Required</h4>
+              {!s.documents || s.documents.length === 0 ? (
+                <p className="text-gray-500">No specific documents listed.</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {s.documents.map((doc, i) => (
+                    <div key={i} className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
+                      <span className="font-bold text-gray-800">{doc}</span>
+                      <button
+                        onClick={() => {
+                          onClose()
+                          navigate('/certificates')
+                        }}
+                        className="text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                      >
+                        Get Certificate →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'apply' && (
+            <div className="space-y-5 animate-fade-in">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h4 className="text-lg font-semibold text-gray-800">How to Apply</h4>
+                <a
+                  href={portalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors"
+                >
+                  <span>{s.apply_url ? 'Apply on Official Portal' : 'Apply via Portal'}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+              {!s.steps || s.steps.length === 0 ? (
+                <p className="text-gray-500">Application steps not specified.</p>
+              ) : (
+                <div className="space-y-3">
+                  {s.steps.map((step, i) => (
+                    <div key={i} className="flex items-start gap-3.5 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                      <div className="w-7 h-7 rounded-full bg-primary-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">
+                        {i + 1}
+                      </div>
+                      <p className="font-medium text-gray-800 pt-0.5 text-sm">{step}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Modal Footer */}
+        <div className="p-5 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <a
+              href={portalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
+            >
+              <span>Apply Now</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            {activeTab !== 'apply' && (
+              <button
+                onClick={() => setActiveTab('apply')}
+                className="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-100 transition-colors"
+              >
+                How to Apply
+              </button>
+            )}
+          </div>
+
+          <button
+            onClick={onClose}
+            className="px-5 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition-colors"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

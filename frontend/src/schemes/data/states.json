@@ -1,0 +1,165 @@
+{
+  "states": [
+    {
+      "code": "AN",
+      "name": "Andaman and Nicobar Islands",
+      "schemes": 2
+    },
+    {
+      "code": "AP",
+      "name": "Andhra Pradesh",
+      "schemes": 8
+    },
+    {
+      "code": "AR",
+      "name": "Arunachal Pradesh",
+      "schemes": 3
+    },
+    {
+      "code": "AS",
+      "name": "Assam",
+      "schemes": 6
+    },
+    {
+      "code": "BA",
+      "name": "Bihar",
+      "schemes": 7
+    },
+    {
+      "code": "CH",
+      "name": "Chandigarh",
+      "schemes": 4
+    },
+    {
+      "code": "CT",
+      "name": "Chhattisgarh",
+      "schemes": 5
+    },
+    {
+      "code": "DN",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "schemes": 2
+    },
+    {
+      "code": "DD",
+      "name": "Daman and Diu",
+      "schemes": 1
+    },
+    {
+      "code": "DL",
+      "name": "Delhi",
+      "schemes": 5
+    },
+    {
+      "code": "GA",
+      "name": "Goa",
+      "schemes": 3
+    },
+    {
+      "code": "GJ",
+      "name": "Gujarat",
+      "schemes": 9
+    },
+    {
+      "code": "HR",
+      "name": "Haryana",
+      "schemes": 7
+    },
+    {
+      "code": "JH",
+      "name": "Jharkhand",
+      "schemes": 6
+    },
+    {
+      "code": "KA",
+      "name": "Karnataka",
+      "schemes": 10
+    },
+    {
+      "code": "LD",
+      "name": "Ladakh",
+      "schemes": 3
+    },
+    {
+      "code": "MH",
+      "name": "Maharashtra",
+      "schemes": 11
+    },
+    {
+      "code": "ML",
+      "name": "Manipur",
+      "schemes": 3
+    },
+    {
+      "code": "MN",
+      "name": "Meghalaya",
+      "schemes": 4
+    },
+    {
+      "code": "MZ",
+      "name": "Mizoram",
+      "schemes": 2
+    },
+    {
+      "code": "NL",
+      "name": "Nagaland",
+      "schemes": 3
+    },
+    {
+      "code": "OR",
+      "name": "Odisha",
+      "schemes": 7
+    },
+    {
+      "code": "PB",
+      "name": "Punjab",
+      "schemes": 6
+    },
+    {
+      "code": "PY",
+      "name": "Puducherry",
+      "schemes": 2
+    },
+    {
+      "code": "RJ",
+      "name": "Rajasthan",
+      "schemes": 8
+    },
+    {
+      "code": "SK",
+      "name": "Sikkim",
+      "schemes": 2
+    },
+    {
+      "code": "TN",
+      "name": "Tamil Nadu",
+      "schemes": 9
+    },
+    {
+      "code": "TR",
+      "name": "Telangana",
+      "schemes": 7
+    },
+    {
+      "code": "TT",
+      "name": "Tripura",
+      "schemes": 3
+    },
+    {
+      "code": "UP",
+      "name": "Uttar Pradesh",
+      "schemes": 10
+    },
+    {
+      "code": "UT",
+      "name": "Uttarakhand",
+      "schemes": 4
+    },
+    {
+      "code": "WB",
+      "name": "West Bengal",
+      "schemes": 8
+    }
+  ],
+  "central": true
+}
