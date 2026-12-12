@@ -8,7 +8,11 @@
       "state": "KA",
       "ministry": "Women & Child Development",
       "category": "women-child",
-      "tags": ["women", "cash-transfer", "household"],
+      "tags": [
+        "women",
+        "cash-transfer",
+        "household"
+      ],
       "featured": true,
       "benefits_en": "Monthly cash transfer to woman head of household",
       "benefits_kn": "",
@@ -28,8 +32,18 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Ration Card", "Bank Passbook", "Income Certificate"],
-      "steps": ["Register on Seva Sindhu portal", "Submit required documents", "Verify through local office", "Receive direct benefit transfer"],
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Bank Passbook",
+        "Income Certificate"
+      ],
+      "steps": [
+        "Register on Seva Sindhu portal",
+        "Submit required documents",
+        "Verify through local office",
+        "Receive direct benefit transfer"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -43,7 +57,11 @@
       "state": "KA",
       "ministry": "Energy",
       "category": "utility",
-      "tags": ["electricity", "subsidy", "household"],
+      "tags": [
+        "electricity",
+        "subsidy",
+        "household"
+      ],
       "featured": true,
       "benefits_en": "Free electricity up to a unit limit for households",
       "benefits_kn": "",
@@ -63,8 +81,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Electricity Bill", "Ration Card"],
-      "steps": ["Register on BESCOM/escoms portal", "Link consumer number", "Submit Aadhaar details", "Get subsidy credited"],
+      "documents": [
+        "Aadhaar Card",
+        "Electricity Bill",
+        "Ration Card"
+      ],
+      "steps": [
+        "Register on BESCOM/escoms portal",
+        "Link consumer number",
+        "Submit Aadhaar details",
+        "Get subsidy credited"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -78,7 +105,11 @@
       "state": "KA",
       "ministry": "Food, Civil Supplies & Consumer Affairs Department, Karnataka",
       "category": "social-welfare",
-      "tags": ["food-grains", "bpl", "antyodaya"],
+      "tags": [
+        "food-grains",
+        "bpl",
+        "antyodaya"
+      ],
       "featured": true,
       "benefits_en": "Monthly foodgrain support for eligible BPL and Antyodaya Anna Yojana (AAY) ration card families in Karnataka (typically structured around free rice per person through Fair Price Shops, with cash/DBT or foodgrain adjustments depending on current department rules).",
       "benefits_kn": "",
@@ -94,11 +125,17 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl", "antyodaya"],
+        "bpl": [
+          "bpl",
+          "antyodaya"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Ration Card", "Aadhaar Card"],
+      "documents": [
+        "Ration Card",
+        "Aadhaar Card"
+      ],
       "steps": [
         "Verify your BPL / Antyodaya (AAY) Ration Card and Aadhaar e-KYC on ahara.karnataka.gov.in",
         "Visit your assigned Fair Price Shop (Nyaya Bele Angadi) with Ration Card / Aadhaar",
@@ -118,7 +155,11 @@
       "state": "KA",
       "ministry": "Transport",
       "category": "transport",
-      "tags": ["bus", "women", "free-travel"],
+      "tags": [
+        "bus",
+        "women",
+        "free-travel"
+      ],
       "featured": true,
       "benefits_en": "Free bus travel for women in state-run buses",
       "benefits_kn": "",
@@ -138,8 +179,14 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card"],
-      "steps": ["Show Aadhaar card", "Board KSRTC/BMTC bus", "Travel free"],
+      "documents": [
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Show Aadhaar card",
+        "Board KSRTC/BMTC bus",
+        "Travel free"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -153,7 +200,11 @@
       "state": "KA",
       "ministry": "Skill Development",
       "category": "skills",
-      "tags": ["unemployment", "graduates", "diploma"],
+      "tags": [
+        "unemployment",
+        "graduates",
+        "diploma"
+      ],
       "featured": true,
       "benefits_en": "Allowance for unemployed graduates and diploma holders",
       "benefits_kn": "",
@@ -167,14 +218,29 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["undergraduate", "postgraduate"],
-        "occupation": ["unemployed"],
+        "studentStatus": [
+          "undergraduate",
+          "postgraduate"
+        ],
+        "occupation": [
+          "unemployed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Degree/Diploma Certificate", "Aadhaar Card", "Employment Exchange Registration", "Income Certificate"],
-      "steps": ["Register on Yuva Nidhi portal", "Upload educational certificates", "Verify unemployment status", "Receive monthly allowance"],
+      "documents": [
+        "Degree/Diploma Certificate",
+        "Aadhaar Card",
+        "Employment Exchange Registration",
+        "Income Certificate"
+      ],
+      "steps": [
+        "Register on Yuva Nidhi portal",
+        "Upload educational certificates",
+        "Verify unemployment status",
+        "Receive monthly allowance"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -188,7 +254,11 @@
       "state": "KA",
       "ministry": "Animal Husbandry",
       "category": "agriculture",
-      "tags": ["dairy", "farmer", "incentive"],
+      "tags": [
+        "dairy",
+        "farmer",
+        "incentive"
+      ],
       "featured": true,
       "benefits_en": "Per-litre incentive to dairy farmers supplying to KMF",
       "benefits_kn": "",
@@ -203,13 +273,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": true
       },
-      "documents": ["Milk Cooperative Membership", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Join local milk cooperative", "Supply milk regularly", "Incentive credited to bank account"],
+      "documents": [
+        "Milk Cooperative Membership",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Join local milk cooperative",
+        "Supply milk regularly",
+        "Incentive credited to bank account"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -223,7 +303,11 @@
       "state": null,
       "ministry": "Agriculture",
       "category": "agriculture",
-      "tags": ["farmer", "income-support", "direct-benefit"],
+      "tags": [
+        "farmer",
+        "income-support",
+        "direct-benefit"
+      ],
       "featured": true,
       "benefits_en": "Direct income support of ₹6,000 per year to farmer families in three installments",
       "benefits_kn": "",
@@ -238,13 +322,24 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records/Patta", "Bank Passbook"],
-      "steps": ["Register on PM-KISAN portal", "Verify land ownership", "Link bank account", "Receive ₹2,000 every 4 months"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records/Patta",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register on PM-KISAN portal",
+        "Verify land ownership",
+        "Link bank account",
+        "Receive ₹2,000 every 4 months"
+      ],
       "apply_url": "https://pmkisan.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -258,7 +353,11 @@
       "state": null,
       "ministry": "Health and Family Welfare",
       "category": "health",
-      "tags": ["health-insurance", "hospitalization", "poor"],
+      "tags": [
+        "health-insurance",
+        "hospitalization",
+        "poor"
+      ],
       "featured": true,
       "benefits_en": "Health insurance coverage up to ₹5 lakh per family per year for secondary and tertiary care",
       "benefits_kn": "",
@@ -274,12 +373,22 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl", "antyodaya"],
+        "bpl": [
+          "bpl",
+          "antyodaya"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Ration Card"],
-      "steps": ["Check eligibility on PMJAY portal", "Visit empanelled hospital", "Show e-card and get treatment"],
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card"
+      ],
+      "steps": [
+        "Check eligibility on PMJAY portal",
+        "Visit empanelled hospital",
+        "Show e-card and get treatment"
+      ],
       "apply_url": "https://pmjay.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -293,7 +402,12 @@
       "state": null,
       "ministry": "Petroleum and Natural Gas",
       "category": "social-welfare",
-      "tags": ["lpg", "cooking-gas", "women", "bpl"],
+      "tags": [
+        "lpg",
+        "cooking-gas",
+        "women",
+        "bpl"
+      ],
       "featured": false,
       "benefits_en": "Free LPG connection to women from BPL households",
       "benefits_kn": "",
@@ -309,12 +423,24 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl", "antyodaya"],
+        "bpl": [
+          "bpl",
+          "antyodaya"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "BPL Ration Card", "Bank Passbook", "Passport Photo"],
-      "steps": ["Apply at LPG distributor", "Submit documents", "Receive connection and first refill"],
+      "documents": [
+        "Aadhaar Card",
+        "BPL Ration Card",
+        "Bank Passbook",
+        "Passport Photo"
+      ],
+      "steps": [
+        "Apply at LPG distributor",
+        "Submit documents",
+        "Receive connection and first refill"
+      ],
       "apply_url": "https://pmuy.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -328,7 +454,12 @@
       "state": null,
       "ministry": "Housing and Urban Affairs",
       "category": "housing",
-      "tags": ["housing", "subsidy", "urban", "rural"],
+      "tags": [
+        "housing",
+        "subsidy",
+        "urban",
+        "rural"
+      ],
       "featured": false,
       "benefits_en": "Interest subsidy on home loans for economically weaker sections",
       "benefits_kn": "",
@@ -337,7 +468,10 @@
         "minAge": 18,
         "maxAge": null,
         "state": null,
-        "area": ["urban", "rural"],
+        "area": [
+          "urban",
+          "rural"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
@@ -348,8 +482,17 @@
         "maxIncomeBand": "below 8 lakh",
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Income Certificate", "Bank Passbook", "Property Documents"],
-      "steps": ["Apply through Common Service Centre or bank", "Get income certificate verified", "Receive interest subsidy on loan"],
+      "documents": [
+        "Aadhaar Card",
+        "Income Certificate",
+        "Bank Passbook",
+        "Property Documents"
+      ],
+      "steps": [
+        "Apply through Common Service Centre or bank",
+        "Get income certificate verified",
+        "Receive interest subsidy on loan"
+      ],
       "apply_url": "https://pmaymis.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -363,7 +506,12 @@
       "state": null,
       "ministry": "Finance",
       "category": "business",
-      "tags": ["loan", "micro-enterprise", "business", "collateral-free"],
+      "tags": [
+        "loan",
+        "micro-enterprise",
+        "business",
+        "collateral-free"
+      ],
       "featured": false,
       "benefits_en": "Collateral-free loans up to ₹10 lakh for micro enterprises under Shishu, Kishore, Tarun categories",
       "benefits_kn": "",
@@ -378,13 +526,24 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Business Registration", "Bank Passbook", "Project Report"],
-      "steps": ["Approach bank or MFI", "Submit loan application with documents", "Get loan sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Business Registration",
+        "Bank Passbook",
+        "Project Report"
+      ],
+      "steps": [
+        "Approach bank or MFI",
+        "Submit loan application with documents",
+        "Get loan sanctioned"
+      ],
       "apply_url": "https://mudra.org.in",
       "verified": false,
       "lastVerified": null,
@@ -398,7 +557,12 @@
       "state": null,
       "ministry": "Finance",
       "category": "business",
-      "tags": ["loan", "sc-st", "women", "entrepreneurship"],
+      "tags": [
+        "loan",
+        "sc-st",
+        "women",
+        "entrepreneurship"
+      ],
       "featured": false,
       "benefits_en": "Composite loan between ₹10 lakh and ₹1 crore for SC/ST and women entrepreneurs",
       "benefits_kn": "",
@@ -408,18 +572,33 @@
         "maxAge": null,
         "state": null,
         "area": null,
-        "socialCategory": ["sc", "st"],
+        "socialCategory": [
+          "sc",
+          "st"
+        ],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Caste Certificate", "Business Plan", "Bank Passbook"],
-      "steps": ["Apply on Stand-Up India portal", "Choose bank", "Submit documents", "Get loan sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Caste Certificate",
+        "Business Plan",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply on Stand-Up India portal",
+        "Choose bank",
+        "Submit documents",
+        "Get loan sanctioned"
+      ],
       "apply_url": "https://standupmitra.in",
       "verified": false,
       "lastVerified": null,
@@ -433,7 +612,11 @@
       "state": null,
       "ministry": "Finance",
       "category": "women-child",
-      "tags": ["girl-child", "savings", "tax-benefit"],
+      "tags": [
+        "girl-child",
+        "savings",
+        "tax-benefit"
+      ],
       "featured": false,
       "benefits_en": "High-interest savings scheme for girl child with tax benefits, maturity at 21 years or marriage after 18",
       "benefits_kn": "",
@@ -453,8 +636,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Girl Child Birth Certificate", "Parent/Guardian Aadhaar", "Address Proof"],
-      "steps": ["Open account at post office or bank", "Deposit minimum ₹250", "Continue till 15 years", "Withdraw at maturity"],
+      "documents": [
+        "Girl Child Birth Certificate",
+        "Parent/Guardian Aadhaar",
+        "Address Proof"
+      ],
+      "steps": [
+        "Open account at post office or bank",
+        "Deposit minimum ₹250",
+        "Continue till 15 years",
+        "Withdraw at maturity"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -468,7 +660,11 @@
       "state": null,
       "ministry": "Finance",
       "category": "social-welfare",
-      "tags": ["pension", "unorganized-sector", "retirement"],
+      "tags": [
+        "pension",
+        "unorganized-sector",
+        "retirement"
+      ],
       "featured": false,
       "benefits_en": "Guaranteed minimum pension of ₹1,000 to ₹5,000 per month after 60 years",
       "benefits_kn": "",
@@ -488,8 +684,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Bank Passbook", "Mobile Number"],
-      "steps": ["Visit bank", "Fill application form", "Auto-debit setup", "Receive pension after 60"],
+      "documents": [
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Mobile Number"
+      ],
+      "steps": [
+        "Visit bank",
+        "Fill application form",
+        "Auto-debit setup",
+        "Receive pension after 60"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -503,7 +708,11 @@
       "state": null,
       "ministry": "Finance",
       "category": "banking",
-      "tags": ["insurance", "life-cover", "low-premium"],
+      "tags": [
+        "insurance",
+        "life-cover",
+        "low-premium"
+      ],
       "featured": false,
       "benefits_en": "Life insurance of ₹2 lakh with annual premium of ₹436 for persons aged 18-50",
       "benefits_kn": "",
@@ -523,8 +732,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Savings Bank Account"],
-      "steps": ["Approach bank where you have account", "Fill consent form", "Auto-debit premium annually"],
+      "documents": [
+        "Aadhaar Card",
+        "Savings Bank Account"
+      ],
+      "steps": [
+        "Approach bank where you have account",
+        "Fill consent form",
+        "Auto-debit premium annually"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -538,7 +754,11 @@
       "state": null,
       "ministry": "Finance",
       "category": "banking",
-      "tags": ["insurance", "accident-cover", "low-premium"],
+      "tags": [
+        "insurance",
+        "accident-cover",
+        "low-premium"
+      ],
       "featured": false,
       "benefits_en": "Accident insurance of ₹2 lakh with annual premium of ₹20 for persons aged 18-70",
       "benefits_kn": "",
@@ -558,8 +778,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Savings Bank Account"],
-      "steps": ["Approach bank where you have account", "Fill consent form", "Auto-debit premium annually"],
+      "documents": [
+        "Aadhaar Card",
+        "Savings Bank Account"
+      ],
+      "steps": [
+        "Approach bank where you have account",
+        "Fill consent form",
+        "Auto-debit premium annually"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -573,7 +800,13 @@
       "state": null,
       "ministry": "Rural Development",
       "category": "skills",
-      "tags": ["employment", "rural", "guaranteed-work", "mgnrega", "vb-g-ram-g"],
+      "tags": [
+        "employment",
+        "rural",
+        "guaranteed-work",
+        "mgnrega",
+        "vb-g-ram-g"
+      ],
       "featured": false,
       "benefits_en": "Guaranteed 125 days of wage employment in a financial year to rural household adults (replaced MGNREGA in 2026)",
       "benefits_kn": "",
@@ -582,19 +815,32 @@
         "minAge": 18,
         "maxAge": null,
         "state": null,
-        "area": ["rural"],
+        "area": [
+          "rural"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["unemployed"],
+        "occupation": [
+          "unemployed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Job Card", "Bank Passbook"],
-      "steps": ["Apply for job card at Gram Panchayat", "Get job card within 15 days", "Demand work", "Get work within 15 days"],
+      "documents": [
+        "Aadhaar Card",
+        "Job Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply for job card at Gram Panchayat",
+        "Get job card within 15 days",
+        "Demand work",
+        "Get work within 15 days"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -608,7 +854,11 @@
       "state": null,
       "ministry": "Agriculture",
       "category": "agriculture",
-      "tags": ["crop-insurance", "farmer", "natural-calamity"],
+      "tags": [
+        "crop-insurance",
+        "farmer",
+        "natural-calamity"
+      ],
       "featured": false,
       "benefits_en": "Crop insurance providing coverage against crop failure due to natural calamities, pests, diseases",
       "benefits_kn": "",
@@ -623,13 +873,25 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Sowing Certificate", "Bank Passbook"],
-      "steps": ["Approach nearest bank or CSC", "Submit application before sowing", "Pay premium (1.5-5%)", "Get claim if crop damage"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Sowing Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Approach nearest bank or CSC",
+        "Submit application before sowing",
+        "Pay premium (1.5-5%)",
+        "Get claim if crop damage"
+      ],
       "apply_url": "https://pmfby.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -643,7 +905,11 @@
       "state": null,
       "ministry": "Agriculture",
       "category": "banking",
-      "tags": ["credit", "farmer", "loan"],
+      "tags": [
+        "credit",
+        "farmer",
+        "loan"
+      ],
       "featured": false,
       "benefits_en": "Short-term credit for cultivation needs, harvest expenses, and ancillary activities",
       "benefits_kn": "",
@@ -658,13 +924,25 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Passport Photo", "Bank Passbook"],
-      "steps": ["Approach bank", "Submit application with land records", "Get KCC sanctioned", "Use for crop loans"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Passport Photo",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Approach bank",
+        "Submit application with land records",
+        "Get KCC sanctioned",
+        "Use for crop loans"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -678,7 +956,11 @@
       "state": null,
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["maternity", "pregnancy", "cash-benefit"],
+      "tags": [
+        "maternity",
+        "pregnancy",
+        "cash-benefit"
+      ],
       "featured": false,
       "benefits_en": "Cash benefit of ₹5,000 in three installments for first living child to pregnant women",
       "benefits_kn": "",
@@ -698,8 +980,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "MCP Card", "Bank Passbook", "Husband's Aadhaar"],
-      "steps": ["Register at Anganwadi centre", "Submit documents", "Get cash transfers"],
+      "documents": [
+        "Aadhaar Card",
+        "MCP Card",
+        "Bank Passbook",
+        "Husband's Aadhaar"
+      ],
+      "steps": [
+        "Register at Anganwadi centre",
+        "Submit documents",
+        "Get cash transfers"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -713,7 +1004,11 @@
       "state": null,
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["girl-child", "education", "awareness"],
+      "tags": [
+        "girl-child",
+        "education",
+        "awareness"
+      ],
       "featured": false,
       "benefits_en": "Awareness and welfare programme for protection and education of girl child",
       "benefits_kn": "",
@@ -734,7 +1029,10 @@
         "dairyOwner": false
       },
       "documents": [],
-      "steps": ["Awareness programme", "Access benefits through various schemes"],
+      "steps": [
+        "Awareness programme",
+        "Access benefits through various schemes"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -748,7 +1046,11 @@
       "state": null,
       "ministry": "Housing and Urban Affairs",
       "category": "business",
-      "tags": ["street-vendor", "loan", "urban"],
+      "tags": [
+        "street-vendor",
+        "loan",
+        "urban"
+      ],
       "featured": false,
       "benefits_en": "Working capital loan of ₹10,000 to street vendors with interest subsidy",
       "benefits_kn": "",
@@ -757,19 +1059,32 @@
         "minAge": 18,
         "maxAge": null,
         "state": null,
-        "area": ["urban"],
+        "area": [
+          "urban"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Vending Certificate", "Bank Passbook"],
-      "steps": ["Apply on PM SVANidhi portal", "Get vendor certificate from ULB", "Approach bank", "Get loan"],
+      "documents": [
+        "Aadhaar Card",
+        "Vending Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply on PM SVANidhi portal",
+        "Get vendor certificate from ULB",
+        "Approach bank",
+        "Get loan"
+      ],
       "apply_url": "https://pmsvanidhi.mohua.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -783,7 +1098,11 @@
       "state": null,
       "ministry": "MSME",
       "category": "business",
-      "tags": ["enterprise", "subsidy", "employment"],
+      "tags": [
+        "enterprise",
+        "subsidy",
+        "employment"
+      ],
       "featured": false,
       "benefits_en": "Margin money subsidy of 15-35% for setting up micro enterprises",
       "benefits_kn": "",
@@ -803,8 +1122,18 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Project Report", "Caste Certificate if applicable", "Bank Passbook"],
-      "steps": ["Prepare project report", "Apply on Khadi India portal", "Get bank loan", "Receive subsidy"],
+      "documents": [
+        "Aadhaar Card",
+        "Project Report",
+        "Caste Certificate if applicable",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Prepare project report",
+        "Apply on Khadi India portal",
+        "Get bank loan",
+        "Receive subsidy"
+      ],
       "apply_url": "https://khadiindia.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -818,7 +1147,11 @@
       "state": null,
       "ministry": "Skill Development",
       "category": "skills",
-      "tags": ["skill-training", "certification", "placement"],
+      "tags": [
+        "skill-training",
+        "certification",
+        "placement"
+      ],
       "featured": false,
       "benefits_en": "Free skill training and certification with placement assistance",
       "benefits_kn": "",
@@ -838,8 +1171,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Educational Qualification", "Bank Passbook"],
-      "steps": ["Register on Skill India portal", "Choose training centre", "Complete training", "Get certified"],
+      "documents": [
+        "Aadhaar Card",
+        "Educational Qualification",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register on Skill India portal",
+        "Choose training centre",
+        "Complete training",
+        "Get certified"
+      ],
       "apply_url": "https://pmkvyofficial.org",
       "verified": false,
       "lastVerified": null,
@@ -853,7 +1195,12 @@
       "state": null,
       "ministry": "Rural Development",
       "category": "social-welfare",
-      "tags": ["self-help-group", "livelihood", "rural", "women"],
+      "tags": [
+        "self-help-group",
+        "livelihood",
+        "rural",
+        "women"
+      ],
       "featured": false,
       "benefits_en": "Support for women self-help groups through capacity building, credit, and livelihoods",
       "benefits_kn": "",
@@ -862,19 +1209,31 @@
         "minAge": 18,
         "maxAge": null,
         "state": null,
-        "area": ["rural"],
+        "area": [
+          "rural"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "BPL Card", "SHG Membership"],
-      "steps": ["Join or form SHG", "Register with block office", "Access credit and training"],
+      "documents": [
+        "Aadhaar Card",
+        "BPL Card",
+        "SHG Membership"
+      ],
+      "steps": [
+        "Join or form SHG",
+        "Register with block office",
+        "Access credit and training"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -888,7 +1247,12 @@
       "state": null,
       "ministry": "Rural Development",
       "category": "social-welfare",
-      "tags": ["pension", "elderly", "widow", "disability"],
+      "tags": [
+        "pension",
+        "elderly",
+        "widow",
+        "disability"
+      ],
       "featured": false,
       "benefits_en": "Social pensions for elderly (60+), widows, and persons with disabilities",
       "benefits_kn": "",
@@ -904,12 +1268,23 @@
         "disabilityMinPercent": 80,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Age Proof", "Income Certificate", "Disability Certificate if applicable"],
-      "steps": ["Apply at Block/Municipality office", "Submit documents", "Get pension sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Age Proof",
+        "Income Certificate",
+        "Disability Certificate if applicable"
+      ],
+      "steps": [
+        "Apply at Block/Municipality office",
+        "Submit documents",
+        "Get pension sanctioned"
+      ],
       "apply_url": "https://nsap.nic.in",
       "verified": false,
       "lastVerified": null,
@@ -923,7 +1298,11 @@
       "state": null,
       "ministry": "Finance",
       "category": "banking",
-      "tags": ["bank-account", "zero-balance", "financial-inclusion"],
+      "tags": [
+        "bank-account",
+        "zero-balance",
+        "financial-inclusion"
+      ],
       "featured": false,
       "benefits_en": "Zero-balance savings account with debit card, insurance, and overdraft facility",
       "benefits_kn": "",
@@ -943,8 +1322,14 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card"],
-      "steps": ["Visit bank", "Submit Aadhaar and simple form", "Get account opened instantly"],
+      "documents": [
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Visit bank",
+        "Submit Aadhaar and simple form",
+        "Get account opened instantly"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -958,7 +1343,11 @@
       "state": null,
       "ministry": "New and Renewable Energy",
       "category": "utility",
-      "tags": ["solar", "electricity", "subsidy"],
+      "tags": [
+        "solar",
+        "electricity",
+        "subsidy"
+      ],
       "featured": false,
       "benefits_en": "Subsidy for rooftop solar installation with free electricity up to 300 units per month",
       "benefits_kn": "",
@@ -978,8 +1367,18 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Electricity Bill", "Property Documents", "Bank Passbook"],
-      "steps": ["Register on portal", "Get feasibility approved", "Install solar", "Get subsidy disbursed"],
+      "documents": [
+        "Aadhaar Card",
+        "Electricity Bill",
+        "Property Documents",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register on portal",
+        "Get feasibility approved",
+        "Install solar",
+        "Get subsidy disbursed"
+      ],
       "apply_url": "https://suryaghar.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -993,7 +1392,12 @@
       "state": null,
       "ministry": "MSME",
       "category": "skills",
-      "tags": ["artisan", "craftsperson", "loan", "training"],
+      "tags": [
+        "artisan",
+        "craftsperson",
+        "loan",
+        "training"
+      ],
       "featured": false,
       "benefits_en": "Credit support up to ₹3 lakh, skill training, and toolkit for traditional artisans",
       "benefits_kn": "",
@@ -1008,13 +1412,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Caste/Community Certificate", "Bank Passbook"],
-      "steps": ["Register on portal", "Get verified", "Access loan and training"],
+      "documents": [
+        "Aadhaar Card",
+        "Caste/Community Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register on portal",
+        "Get verified",
+        "Access loan and training"
+      ],
       "apply_url": "https://pmvishwakarma.gov.in",
       "verified": false,
       "lastVerified": null,
@@ -1028,7 +1442,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["girl-child", "bond", "financial-support"],
+      "tags": [
+        "girl-child",
+        "bond",
+        "financial-support"
+      ],
       "featured": false,
       "benefits_en": "Financial assistance through bond/savings for girl child born in BPL families",
       "benefits_kn": "",
@@ -1044,12 +1462,22 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Birth Certificate", "BPL Card", "Aadhaar Card"],
-      "steps": ["Register at Anganwadi", "Submit documents", "Bond issued in child's name"],
+      "documents": [
+        "Birth Certificate",
+        "BPL Card",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Register at Anganwadi",
+        "Submit documents",
+        "Bond issued in child's name"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1063,7 +1491,12 @@
       "state": "KA",
       "ministry": "Backward Classes Welfare",
       "category": "education",
-      "tags": ["hostel", "food", "students", "backward-classes"],
+      "tags": [
+        "hostel",
+        "food",
+        "students",
+        "backward-classes"
+      ],
       "featured": false,
       "benefits_en": "Food and accommodation allowance for backward class students",
       "benefits_kn": "",
@@ -1073,18 +1506,34 @@
         "maxAge": null,
         "state": "KA",
         "area": null,
-        "socialCategory": ["obc"],
+        "socialCategory": [
+          "obc"
+        ],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["undergraduate", "postgraduate"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "undergraduate",
+          "postgraduate"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Caste Certificate", "Income Certificate", "College ID", "Aadhaar Card"],
-      "steps": ["Apply on SSP portal", "Submit documents at college", "Get allowance credited"],
+      "documents": [
+        "Caste Certificate",
+        "Income Certificate",
+        "College ID",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply on SSP portal",
+        "Submit documents at college",
+        "Get allowance credited"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1098,7 +1547,12 @@
       "state": "KA",
       "ministry": "Education",
       "category": "education",
-      "tags": ["milk", "nutrition", "children", "school"],
+      "tags": [
+        "milk",
+        "nutrition",
+        "children",
+        "school"
+      ],
       "featured": false,
       "benefits_en": "Free milk powder for school and anganwadi children",
       "benefits_kn": "",
@@ -1112,14 +1566,20 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["school"],
+        "studentStatus": [
+          "school"
+        ],
         "occupation": [],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["School ID"],
-      "steps": ["Enrolled automatically in government schools/anganwadis"],
+      "documents": [
+        "School ID"
+      ],
+      "steps": [
+        "Enrolled automatically in government schools/anganwadis"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1133,7 +1593,11 @@
       "state": "KA",
       "ministry": "Health and Family Welfare",
       "category": "health",
-      "tags": ["health-insurance", "hospitalization", "state"],
+      "tags": [
+        "health-insurance",
+        "hospitalization",
+        "state"
+      ],
       "featured": false,
       "benefits_en": "Health coverage for state residents up to specified limits at government hospitals",
       "benefits_kn": "",
@@ -1153,8 +1617,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Ration Card"],
-      "steps": ["Visit government hospital", "Show Aadhaar/Ration Card", "Get treatment"],
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card"
+      ],
+      "steps": [
+        "Visit government hospital",
+        "Show Aadhaar/Ration Card",
+        "Get treatment"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1168,7 +1639,11 @@
       "state": "KA",
       "ministry": "Social Welfare",
       "category": "social-welfare",
-      "tags": ["pension", "elderly", "old-age"],
+      "tags": [
+        "pension",
+        "elderly",
+        "old-age"
+      ],
       "featured": false,
       "benefits_en": "Old-age pension for senior citizens",
       "benefits_kn": "",
@@ -1183,13 +1658,26 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["retired"],
-        "bpl": ["bpl"],
+        "occupation": [
+          "retired"
+        ],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Age Proof", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply at Gram Panchayat/Municipality", "Submit documents", "Get pension sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Age Proof",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at Gram Panchayat/Municipality",
+        "Submit documents",
+        "Get pension sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1203,7 +1691,11 @@
       "state": "KA",
       "ministry": "Agriculture",
       "category": "agriculture",
-      "tags": ["irrigation", "water-conservation", "dryland"],
+      "tags": [
+        "irrigation",
+        "water-conservation",
+        "dryland"
+      ],
       "featured": false,
       "benefits_en": "Support for water conservation and irrigation in dryland farming areas",
       "benefits_kn": "",
@@ -1212,19 +1704,30 @@
         "minAge": 18,
         "maxAge": null,
         "state": "KA",
-        "area": ["rural"],
+        "area": [
+          "rural"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Bank Passbook"],
-      "steps": ["Apply at Krishi Bhagya Kendra", "Get farm pond/drip irrigation installed"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at Krishi Bhagya Kendra",
+        "Get farm pond/drip irrigation installed"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1238,7 +1741,11 @@
       "state": "KA",
       "ministry": "Agriculture",
       "category": "agriculture",
-      "tags": ["millets", "incentive", "farmer"],
+      "tags": [
+        "millets",
+        "incentive",
+        "farmer"
+      ],
       "featured": false,
       "benefits_en": "Incentive for millet growers",
       "benefits_kn": "",
@@ -1253,13 +1760,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Bank Passbook"],
-      "steps": ["Register at agriculture department", "Grow millets", "Get incentive"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register at agriculture department",
+        "Grow millets",
+        "Get incentive"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1273,7 +1790,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "business",
-      "tags": ["women", "entrepreneurship", "loan"],
+      "tags": [
+        "women",
+        "entrepreneurship",
+        "loan"
+      ],
       "featured": false,
       "benefits_en": "Loans for women entrepreneurs at subsidized interest rates",
       "benefits_kn": "",
@@ -1288,13 +1809,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Project Report", "Bank Passbook"],
-      "steps": ["Apply through KVIB or bank", "Submit project", "Get loan sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Project Report",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through KVIB or bank",
+        "Submit project",
+        "Get loan sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1308,7 +1839,11 @@
       "state": "KA",
       "ministry": "Skill Development",
       "category": "skills",
-      "tags": ["skill-training", "placement", "youth"],
+      "tags": [
+        "skill-training",
+        "placement",
+        "youth"
+      ],
       "featured": false,
       "benefits_en": "Skill training and placement assistance for youth",
       "benefits_kn": "",
@@ -1323,13 +1858,24 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["unemployed"],
+        "occupation": [
+          "unemployed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Educational Certificates", "Bank Passbook"],
-      "steps": ["Register on Kaushalya portal", "Choose skill course", "Complete training", "Get placement"],
+      "documents": [
+        "Aadhaar Card",
+        "Educational Certificates",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register on Kaushalya portal",
+        "Choose skill course",
+        "Complete training",
+        "Get placement"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1343,7 +1889,11 @@
       "state": "KA",
       "ministry": "Housing",
       "category": "housing",
-      "tags": ["housing", "homeless", "low-income"],
+      "tags": [
+        "housing",
+        "homeless",
+        "low-income"
+      ],
       "featured": false,
       "benefits_en": "Houses for homeless and low-income families",
       "benefits_kn": "",
@@ -1359,12 +1909,23 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "BPL Card", "Income Certificate", "Site Documents"],
-      "steps": ["Apply at RGRHCL or local body", "Get verified", "Allotment of house/site"],
+      "documents": [
+        "Aadhaar Card",
+        "BPL Card",
+        "Income Certificate",
+        "Site Documents"
+      ],
+      "steps": [
+        "Apply at RGRHCL or local body",
+        "Get verified",
+        "Allotment of house/site"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1378,7 +1939,11 @@
       "state": "KA",
       "ministry": "Urban Development",
       "category": "utility",
-      "tags": ["food", "subsidized-meals", "urban"],
+      "tags": [
+        "food",
+        "subsidized-meals",
+        "urban"
+      ],
       "featured": false,
       "benefits_en": "Subsidized meals at ₹5-10 per plate in urban areas",
       "benefits_kn": "",
@@ -1387,7 +1952,9 @@
         "minAge": null,
         "maxAge": null,
         "state": "KA",
-        "area": ["urban"],
+        "area": [
+          "urban"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
@@ -1399,7 +1966,10 @@
         "dairyOwner": false
       },
       "documents": [],
-      "steps": ["Visit nearest Indira Canteen", "Purchase subsidized meal"],
+      "steps": [
+        "Visit nearest Indira Canteen",
+        "Purchase subsidized meal"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1413,7 +1983,11 @@
       "state": "KA",
       "ministry": "Transport",
       "category": "transport",
-      "tags": ["bus", "concession", "student"],
+      "tags": [
+        "bus",
+        "concession",
+        "student"
+      ],
       "featured": false,
       "benefits_en": "Concessional KSRTC/BMTC bus pass for students",
       "benefits_kn": "",
@@ -1427,14 +2001,27 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["school", "undergraduate"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "school",
+          "undergraduate"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Student ID", "Aadhaar Card", "Passport Photo"],
-      "steps": ["Apply at bus station or online", "Submit college verification", "Get pass"],
+      "documents": [
+        "Student ID",
+        "Aadhaar Card",
+        "Passport Photo"
+      ],
+      "steps": [
+        "Apply at bus station or online",
+        "Submit college verification",
+        "Get pass"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1448,7 +2035,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["nutrition", "pregnant-women", "lactating-mothers"],
+      "tags": [
+        "nutrition",
+        "pregnant-women",
+        "lactating-mothers"
+      ],
       "featured": false,
       "benefits_en": "One full meal per day for pregnant and lactating women at Anganwadi",
       "benefits_kn": "",
@@ -1468,8 +2059,14 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "MCP Card"],
-      "steps": ["Register at nearest Anganwadi", "Get meals daily"],
+      "documents": [
+        "Aadhaar Card",
+        "MCP Card"
+      ],
+      "steps": [
+        "Register at nearest Anganwadi",
+        "Get meals daily"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1483,7 +2080,11 @@
       "state": "KA",
       "ministry": "Health and Family Welfare",
       "category": "health",
-      "tags": ["baby-kit", "new-mother", "postnatal"],
+      "tags": [
+        "baby-kit",
+        "new-mother",
+        "postnatal"
+      ],
       "featured": false,
       "benefits_en": "Baby-care kit provided after delivery in government hospitals",
       "benefits_kn": "",
@@ -1503,8 +2104,14 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Hospital discharge summary", "Aadhaar Card"],
-      "steps": ["Deliver at government hospital", "Receive kit before discharge"],
+      "documents": [
+        "Hospital discharge summary",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Deliver at government hospital",
+        "Receive kit before discharge"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1518,7 +2125,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "social-welfare",
-      "tags": ["pension", "widow", "women"],
+      "tags": [
+        "pension",
+        "widow",
+        "women"
+      ],
       "featured": false,
       "benefits_en": "Monthly pension for widows",
       "benefits_kn": "",
@@ -1534,12 +2145,23 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Death Certificate of Husband", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply at local body office", "Submit documents", "Get pension sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Death Certificate of Husband",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at local body office",
+        "Submit documents",
+        "Get pension sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1553,7 +2175,11 @@
       "state": "KA",
       "ministry": "Empowerment of Differently Abled",
       "category": "social-welfare",
-      "tags": ["pension", "disability", "pwd"],
+      "tags": [
+        "pension",
+        "disability",
+        "pwd"
+      ],
       "featured": false,
       "benefits_en": "Monthly pension for persons with disabilities",
       "benefits_kn": "",
@@ -1573,8 +2199,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Disability Certificate", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply at disability welfare office", "Submit documents", "Get pension sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Disability Certificate",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at disability welfare office",
+        "Submit documents",
+        "Get pension sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1588,7 +2223,10 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "social-welfare",
-      "tags": ["pension", "unmarried-women"],
+      "tags": [
+        "pension",
+        "unmarried-women"
+      ],
       "featured": false,
       "benefits_en": "Pension for unmarried women belonging to BPL families",
       "benefits_kn": "",
@@ -1604,12 +2242,23 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Unmarried Certificate", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply at local body office", "Submit documents", "Get pension sanctioned"],
+      "documents": [
+        "Aadhaar Card",
+        "Unmarried Certificate",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at local body office",
+        "Submit documents",
+        "Get pension sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1623,7 +2272,11 @@
       "state": "KA",
       "ministry": "Handlooms and Textiles",
       "category": "business",
-      "tags": ["handloom", "weaver", "financial-support"],
+      "tags": [
+        "handloom",
+        "weaver",
+        "financial-support"
+      ],
       "featured": false,
       "benefits_en": "Financial support for handloom weavers",
       "benefits_kn": "",
@@ -1638,13 +2291,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Weaver Identity Card", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Register as weaver", "Get ID card", "Receive financial assistance"],
+      "documents": [
+        "Weaver Identity Card",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register as weaver",
+        "Get ID card",
+        "Receive financial assistance"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1658,7 +2321,11 @@
       "state": "KA",
       "ministry": "Transport",
       "category": "business",
-      "tags": ["self-employment", "vehicle", "subsidy"],
+      "tags": [
+        "self-employment",
+        "vehicle",
+        "subsidy"
+      ],
       "featured": false,
       "benefits_en": "Subsidy for auto-rickshaw or cab purchase for self-employment",
       "benefits_kn": "",
@@ -1673,13 +2340,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["unemployed"],
+        "occupation": [
+          "unemployed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Driving Licence", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply through transport department", "Get subsidy for vehicle purchase"],
+      "documents": [
+        "Aadhaar Card",
+        "Driving Licence",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through transport department",
+        "Get subsidy for vehicle purchase"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1693,7 +2370,11 @@
       "state": "KA",
       "ministry": "Labour",
       "category": "social-welfare",
-      "tags": ["construction-worker", "pension", "labour-welfare"],
+      "tags": [
+        "construction-worker",
+        "pension",
+        "labour-welfare"
+      ],
       "featured": false,
       "benefits_en": "Pension for registered construction workers above 60 years",
       "benefits_kn": "",
@@ -1708,13 +2389,24 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["retired"],
+        "occupation": [
+          "retired"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["KBOCWWB Registration", "Aadhaar Card", "Age Proof", "Bank Passbook"],
-      "steps": ["Register as construction worker", "Contribute for minimum period", "Get pension after 60"],
+      "documents": [
+        "KBOCWWB Registration",
+        "Aadhaar Card",
+        "Age Proof",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register as construction worker",
+        "Contribute for minimum period",
+        "Get pension after 60"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1728,7 +2420,11 @@
       "state": "KA",
       "ministry": "Industries",
       "category": "business",
-      "tags": ["enterprise", "subsidy", "self-employment"],
+      "tags": [
+        "enterprise",
+        "subsidy",
+        "self-employment"
+      ],
       "featured": false,
       "benefits_en": "Subsidized loans for setting up new enterprises",
       "benefits_kn": "",
@@ -1748,8 +2444,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Project Report", "Caste Certificate if applicable", "Bank Passbook"],
-      "steps": ["Prepare project report", "Apply through KVIB or bank", "Get loan and subsidy"],
+      "documents": [
+        "Aadhaar Card",
+        "Project Report",
+        "Caste Certificate if applicable",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Prepare project report",
+        "Apply through KVIB or bank",
+        "Get loan and subsidy"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1763,7 +2468,11 @@
       "state": "KA",
       "ministry": "IT/BT",
       "category": "science-it",
-      "tags": ["startup", "grant", "innovation"],
+      "tags": [
+        "startup",
+        "grant",
+        "innovation"
+      ],
       "featured": false,
       "benefits_en": "Grants for startups and innovative ventures",
       "benefits_kn": "",
@@ -1778,13 +2487,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["self_employed"],
+        "occupation": [
+          "self_employed"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Company Registration", "Project Proposal", "Aadhaar Card"],
-      "steps": ["Apply on Elevate portal", "Present to panel", "Get grant"],
+      "documents": [
+        "Company Registration",
+        "Project Proposal",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply on Elevate portal",
+        "Present to panel",
+        "Get grant"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1798,7 +2517,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "social-welfare",
-      "tags": ["pension", "devadasi", "women"],
+      "tags": [
+        "pension",
+        "devadasi",
+        "women"
+      ],
       "featured": false,
       "benefits_en": "Monthly pension for former devadasis",
       "benefits_kn": "",
@@ -1818,8 +2541,16 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Devadasi Certificate", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply at district social welfare office", "Submit documents", "Get pension"],
+      "documents": [
+        "Devadasi Certificate",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at district social welfare office",
+        "Submit documents",
+        "Get pension"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1833,7 +2564,13 @@
       "state": "KA",
       "ministry": "Minority Welfare",
       "category": "social-welfare",
-      "tags": ["marriage", "minority", "financial-assistance", "bidaai", "shaadi-bhagya"],
+      "tags": [
+        "marriage",
+        "minority",
+        "financial-assistance",
+        "bidaai",
+        "shaadi-bhagya"
+      ],
       "featured": false,
       "benefits_en": "Marriage financial assistance for minority girls (active as Bidaai / Shaadi Bhagya Scheme)",
       "benefits_kn": "",
@@ -1844,17 +2581,35 @@
         "state": "KA",
         "area": null,
         "socialCategory": [],
-        "minority": ["muslim", "christian", "sikh", "buddhist", "jain", "parsi"],
+        "minority": [
+          "muslim",
+          "christian",
+          "sikh",
+          "buddhist",
+          "jain",
+          "parsi"
+        ],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Minority Certificate", "BPL Card", "Marriage Invitation", "Aadhaar Card"],
-      "steps": ["Apply before/after marriage", "Submit documents", "Get assistance"],
+      "documents": [
+        "Minority Certificate",
+        "BPL Card",
+        "Marriage Invitation",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply before/after marriage",
+        "Submit documents",
+        "Get assistance"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1868,7 +2623,11 @@
       "state": "KA",
       "ministry": "Health and Family Welfare",
       "category": "health",
-      "tags": ["postnatal", "mother", "healthcare"],
+      "tags": [
+        "postnatal",
+        "mother",
+        "healthcare"
+      ],
       "featured": false,
       "benefits_en": "Postnatal care and support for new mothers",
       "benefits_kn": "",
@@ -1884,12 +2643,21 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Hospital discharge summary", "Aadhaar Card", "BPL Card"],
-      "steps": ["Deliver at government hospital", "Receive postnatal support"],
+      "documents": [
+        "Hospital discharge summary",
+        "Aadhaar Card",
+        "BPL Card"
+      ],
+      "steps": [
+        "Deliver at government hospital",
+        "Receive postnatal support"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1903,7 +2671,11 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["women-in-distress", "shelter", "counselling"],
+      "tags": [
+        "women-in-distress",
+        "shelter",
+        "counselling"
+      ],
       "featured": false,
       "benefits_en": "Shelter, counselling, and support for women in distress",
       "benefits_kn": "",
@@ -1923,8 +2695,13 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card"],
-      "steps": ["Contact women's helpline or shelter home", "Get support"],
+      "documents": [
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Contact women's helpline or shelter home",
+        "Get support"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1938,9 +2715,13 @@
       "state": "KA",
       "ministry": "Health and Family Welfare",
       "category": "health",
-      "tags": ["chronic-disease", "doorstep-screening", "healthcare"],
+      "tags": [
+        "chronic-disease",
+        "doorstep-screening",
+        "healthcare"
+      ],
       "featured": false,
-      "benefits_en": "Doorstep screening and care for chronic diseases",
+      "benefits_en": "Doorstep health screening and care for chronic (non-communicable) diseases. Adults (about 30+) in Karnataka covered by the programme.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -1958,8 +2739,14 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card"],
-      "steps": ["Health workers visit households", "Screen for chronic conditions", "Provide follow-up care"],
+      "documents": [
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Health workers visit households",
+        "Screen for chronic conditions",
+        "Provide follow-up care"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -1973,9 +2760,13 @@
       "state": "KA",
       "ministry": "Transport",
       "category": "transport",
-      "tags": ["bus", "disability", "concession"],
+      "tags": [
+        "bus",
+        "disability",
+        "concession"
+      ],
       "featured": false,
-      "benefits_en": "Reduced-fare or free bus pass for persons with disabilities",
+      "benefits_en": "Free or reduced-fare bus pass for persons with disabilities.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -1993,8 +2784,16 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Disability Certificate", "Aadhaar Card", "Passport Photo"],
-      "steps": ["Apply at KSRTC/BMTC office", "Submit documents", "Get pass"],
+      "documents": [
+        "Disability Certificate",
+        "Aadhaar Card",
+        "Passport Photo"
+      ],
+      "steps": [
+        "Apply at KSRTC/BMTC office",
+        "Submit documents",
+        "Get pass"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2008,9 +2807,13 @@
       "state": "KA",
       "ministry": "Kannada and Culture",
       "category": "sports-culture",
-      "tags": ["pension", "artist", "culture"],
+      "tags": [
+        "pension",
+        "artist",
+        "culture"
+      ],
       "featured": false,
-      "benefits_en": "Monthly pension for artists in financial distress",
+      "benefits_en": "Monthly pension for senior artists in financial need.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2028,8 +2831,17 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Proof of artistic contribution", "Aadhaar Card", "Income Certificate", "Bank Passbook"],
-      "steps": ["Apply through culture department", "Submit portfolio", "Get pension sanctioned"],
+      "documents": [
+        "Proof of artistic contribution",
+        "Aadhaar Card",
+        "Income Certificate",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through culture department",
+        "Submit portfolio",
+        "Get pension sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2043,9 +2855,13 @@
       "state": "KA",
       "ministry": "Education",
       "category": "education",
-      "tags": ["mid-day-meal", "school", "nutrition"],
+      "tags": [
+        "mid-day-meal",
+        "school",
+        "nutrition"
+      ],
       "featured": false,
-      "benefits_en": "Free mid-day meal in government schools",
+      "benefits_en": "Free hot cooked mid-day meal in government and aided schools.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2057,14 +2873,22 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["school"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "school"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["School enrollment"],
-      "steps": ["Enrolled automatically in government schools"],
+      "documents": [
+        "School enrollment"
+      ],
+      "steps": [
+        "Enrolled automatically in government schools"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2078,9 +2902,13 @@
       "state": "KA",
       "ministry": "Education",
       "category": "education",
-      "tags": ["school", "free-supplies", "students"],
+      "tags": [
+        "school",
+        "free-supplies",
+        "students"
+      ],
       "featured": false,
-      "benefits_en": "Free textbooks, uniforms, and shoes for government school students",
+      "benefits_en": "Free textbooks, uniforms and shoes-socks for government/aided school students.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2092,14 +2920,22 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["school"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "school"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["School enrollment"],
-      "steps": ["Distributed at school start of academic year"],
+      "documents": [
+        "School enrollment"
+      ],
+      "steps": [
+        "Distributed at school start of academic year"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2113,9 +2949,13 @@
       "state": "KA",
       "ministry": "Minority Welfare",
       "category": "education",
-      "tags": ["education-loan", "minority", "students"],
+      "tags": [
+        "education-loan",
+        "minority",
+        "students"
+      ],
       "featured": false,
-      "benefits_en": "Education loan for minority students at subsidized interest",
+      "benefits_en": "Education loan at low or subsidised interest for minority students in professional courses.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2124,17 +2964,37 @@
         "state": "KA",
         "area": null,
         "socialCategory": [],
-        "minority": ["muslim", "christian", "sikh", "buddhist", "jain", "parsi"],
+        "minority": [
+          "muslim",
+          "christian",
+          "sikh",
+          "buddhist",
+          "jain",
+          "parsi"
+        ],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["undergraduate", "postgraduate"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "undergraduate",
+          "postgraduate"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Minority Certificate", "Admission Letter", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply through minority welfare department", "Get loan sanctioned"],
+      "documents": [
+        "Minority Certificate",
+        "Admission Letter",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through minority welfare department",
+        "Get loan sanctioned"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2148,9 +3008,13 @@
       "state": "KA",
       "ministry": "Social Welfare",
       "category": "education",
-      "tags": ["coaching", "exams", "sc-st-bc-minority"],
+      "tags": [
+        "coaching",
+        "exams",
+        "sc-st-bc-minority"
+      ],
       "featured": false,
-      "benefits_en": "Free coaching for competitive exams for SC/ST/BC/minority candidates",
+      "benefits_en": "Free coaching for competitive exams for eligible communities.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2158,8 +3022,19 @@
         "maxAge": 35,
         "state": "KA",
         "area": null,
-        "socialCategory": ["sc", "st", "obc"],
-        "minority": ["muslim", "christian", "sikh", "buddhist", "jain", "parsi"],
+        "socialCategory": [
+          "sc",
+          "st",
+          "obc"
+        ],
+        "minority": [
+          "muslim",
+          "christian",
+          "sikh",
+          "buddhist",
+          "jain",
+          "parsi"
+        ],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
@@ -2168,8 +3043,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Caste Certificate", "Educational Certificates", "Aadhaar Card"],
-      "steps": ["Apply through social welfare department", "Get selected for coaching"],
+      "documents": [
+        "Caste Certificate",
+        "Educational Certificates",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply through social welfare department",
+        "Get selected for coaching"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2183,9 +3065,13 @@
       "state": "KA",
       "ministry": "Agriculture",
       "category": "education",
-      "tags": ["scholarship", "farmer-children", "education"],
+      "tags": [
+        "scholarship",
+        "farmer-children",
+        "education"
+      ],
       "featured": false,
-      "benefits_en": "Scholarship for children of farmers",
+      "benefits_en": "Scholarship for children of farmers.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2197,14 +3083,28 @@
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
-        "studentStatus": ["school", "undergraduate", "postgraduate"],
-        "occupation": ["student"],
+        "studentStatus": [
+          "school",
+          "undergraduate",
+          "postgraduate"
+        ],
+        "occupation": [
+          "student"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Farmer Certificate", "Student ID", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply through agriculture department", "Get scholarship credited"],
+      "documents": [
+        "Farmer Certificate",
+        "Student ID",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through agriculture department",
+        "Get scholarship credited"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2218,9 +3118,13 @@
       "state": "KA",
       "ministry": "Animal Husbandry",
       "category": "agriculture",
-      "tags": ["livestock", "subsidy", "farmer"],
+      "tags": [
+        "livestock",
+        "subsidy",
+        "farmer"
+      ],
       "featured": false,
-      "benefits_en": "Subsidy for purchasing livestock",
+      "benefits_en": "Subsidy to buy dairy animals, sheep/goat or poultry units (higher share for SC/ST).",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2233,13 +3137,22 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Land Records", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply at veterinary department", "Get subsidy for livestock purchase"],
+      "documents": [
+        "Land Records",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at veterinary department",
+        "Get subsidy for livestock purchase"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2253,28 +3166,46 @@
       "state": "KA",
       "ministry": "Social Welfare",
       "category": "agriculture",
-      "tags": ["irrigation", "borewell", "sc-st-farmers"],
+      "tags": [
+        "irrigation",
+        "borewell",
+        "sc-st-farmers"
+      ],
       "featured": false,
-      "benefits_en": "Irrigation support (borewells) for SC/ST farmers",
+      "benefits_en": "Irrigation facility (borewell with pump set and power connection) for eligible farmers.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
         "minAge": 18,
         "maxAge": null,
         "state": "KA",
-        "area": ["rural"],
-        "socialCategory": ["sc", "st"],
+        "area": [
+          "rural"
+        ],
+        "socialCategory": [
+          "sc",
+          "st"
+        ],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Caste Certificate", "Land Records", "Aadhaar Card"],
-      "steps": ["Apply at social welfare office", "Get borewell drilled"],
+      "documents": [
+        "Caste Certificate",
+        "Land Records",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply at social welfare office",
+        "Get borewell drilled"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2288,28 +3219,47 @@
       "state": "KA",
       "ministry": "Social Welfare",
       "category": "social-welfare",
-      "tags": ["land", "sc-st-women", "agricultural-land"],
+      "tags": [
+        "land",
+        "sc-st-women",
+        "agricultural-land"
+      ],
       "featured": false,
-      "benefits_en": "Financial assistance for land purchase for landless SC/ST women",
+      "benefits_en": "Assistance to buy agricultural land for landless SC/ST women.",
       "benefits_kn": "",
       "eligibility": {
         "gender": "female",
         "minAge": 18,
         "maxAge": null,
         "state": "KA",
-        "area": ["rural"],
-        "socialCategory": ["sc", "st"],
+        "area": [
+          "rural"
+        ],
+        "socialCategory": [
+          "sc",
+          "st"
+        ],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Caste Certificate", "BPL Card", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply at social welfare office", "Get assistance for land purchase"],
+      "documents": [
+        "Caste Certificate",
+        "BPL Card",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at social welfare office",
+        "Get assistance for land purchase"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2323,9 +3273,13 @@
       "state": "KA",
       "ministry": "Agriculture",
       "category": "agriculture",
-      "tags": ["farm-machinery", "hiring-centres", "mechanization"],
+      "tags": [
+        "farm-machinery",
+        "hiring-centres",
+        "mechanization"
+      ],
       "featured": false,
-      "benefits_en": "Farm machinery hiring centres for affordable equipment access",
+      "benefits_en": "Farm machinery available for hire at subsidised rates through custom hiring centres.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2338,13 +3292,21 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records"],
-      "steps": ["Register at nearest centre", "Hire machinery at subsidized rates"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records"
+      ],
+      "steps": [
+        "Register at nearest centre",
+        "Hire machinery at subsidized rates"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2358,9 +3320,13 @@
       "state": "KA",
       "ministry": "Energy",
       "category": "utility",
-      "tags": ["solar", "pump-set", "farmer"],
+      "tags": [
+        "solar",
+        "pump-set",
+        "farmer"
+      ],
       "featured": false,
-      "benefits_en": "Solar pump sets for farmers",
+      "benefits_en": "Solar pump sets/solar power for irrigation pumps.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2373,13 +3339,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Bank Passbook", "Electricity Connection"],
-      "steps": ["Apply at electricity department", "Get solar pump installed"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook",
+        "Electricity Connection"
+      ],
+      "steps": [
+        "Apply at electricity department",
+        "Get solar pump installed"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2393,9 +3369,13 @@
       "state": "KA",
       "ministry": "Energy",
       "category": "utility",
-      "tags": ["electricity", "irrigation", "farmer"],
+      "tags": [
+        "electricity",
+        "irrigation",
+        "farmer"
+      ],
       "featured": false,
-      "benefits_en": "Free electricity for agricultural pump sets",
+      "benefits_en": "Free electricity for agricultural irrigation pump sets.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2408,13 +3388,22 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Pump Connection"],
-      "steps": ["Get agricultural connection", "Electricity provided free"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Pump Connection"
+      ],
+      "steps": [
+        "Get agricultural connection",
+        "Electricity provided free"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2428,9 +3417,13 @@
       "state": "KA",
       "ministry": "Cooperation",
       "category": "banking",
-      "tags": ["loan", "farmer", "interest-free"],
+      "tags": [
+        "loan",
+        "farmer",
+        "interest-free"
+      ],
       "featured": false,
-      "benefits_en": "Interest-free short-term farm loans through cooperatives",
+      "benefits_en": "Interest-free short-term crop loans up to a limit through cooperative banks/PACS.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2443,13 +3436,22 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Bank Passbook"],
-      "steps": ["Apply at primary agricultural cooperative", "Get interest-free loan"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply at primary agricultural cooperative",
+        "Get interest-free loan"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2463,9 +3465,13 @@
       "state": "KA",
       "ministry": "Animal Husbandry",
       "category": "agriculture",
-      "tags": ["livestock", "compensation", "death"],
+      "tags": [
+        "livestock",
+        "compensation",
+        "death"
+      ],
       "featured": false,
-      "benefits_en": "Compensation for sheep/goat deaths",
+      "benefits_en": "Compensation for sheep/goat deaths.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2478,13 +3484,23 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Veterinary Death Certificate", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Report death to vet", "Get certificate", "Apply for compensation"],
+      "documents": [
+        "Veterinary Death Certificate",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Report death to vet",
+        "Get certificate",
+        "Apply for compensation"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2498,9 +3514,12 @@
       "state": "KA",
       "ministry": "Cooperation",
       "category": "health",
-      "tags": ["health-insurance", "cooperative-members"],
+      "tags": [
+        "health-insurance",
+        "cooperative-members"
+      ],
       "featured": false,
-      "benefits_en": "Health coverage for cooperative society members",
+      "benefits_en": "Health cover for surgeries and treatments for members of cooperative societies.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2518,8 +3537,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Cooperative Membership", "Aadhaar Card"],
-      "steps": ["Join cooperative", "Pay annual contribution", "Get health coverage"],
+      "documents": [
+        "Cooperative Membership",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Join cooperative",
+        "Pay annual contribution",
+        "Get health coverage"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2533,28 +3559,44 @@
       "state": "KA",
       "ministry": "Rural Development",
       "category": "housing",
-      "tags": ["rural-housing", "housing", "low-income"],
+      "tags": [
+        "rural-housing",
+        "housing",
+        "low-income"
+      ],
       "featured": false,
-      "benefits_en": "Rural housing for eligible families",
+      "benefits_en": "Assistance to build a house for houseless rural poor.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
         "minAge": 18,
         "maxAge": null,
         "state": "KA",
-        "area": ["rural"],
+        "area": [
+          "rural"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["BPL Card", "Aadhaar Card", "Site Documents"],
-      "steps": ["Apply at Gram Panchayat", "Get approved", "Construct house"],
+      "documents": [
+        "BPL Card",
+        "Aadhaar Card",
+        "Site Documents"
+      ],
+      "steps": [
+        "Apply at Gram Panchayat",
+        "Get approved",
+        "Construct house"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2568,9 +3610,12 @@
       "state": "KA",
       "ministry": "Social Welfare",
       "category": "housing",
-      "tags": ["housing", "sc-st"],
+      "tags": [
+        "housing",
+        "sc-st"
+      ],
       "featured": false,
-      "benefits_en": "Housing for SC/ST families",
+      "benefits_en": "Assistance for housing for SC/ST families in rural areas.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2578,18 +3623,32 @@
         "maxAge": null,
         "state": "KA",
         "area": null,
-        "socialCategory": ["sc", "st"],
+        "socialCategory": [
+          "sc",
+          "st"
+        ],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Caste Certificate", "BPL Card", "Aadhaar Card", "Site Documents"],
-      "steps": ["Apply at social welfare office", "Get approved", "Construct house"],
+      "documents": [
+        "Caste Certificate",
+        "BPL Card",
+        "Aadhaar Card",
+        "Site Documents"
+      ],
+      "steps": [
+        "Apply at social welfare office",
+        "Get approved",
+        "Construct house"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2603,9 +3662,12 @@
       "state": "KA",
       "ministry": "Fisheries",
       "category": "housing",
-      "tags": ["housing", "fishermen"],
+      "tags": [
+        "housing",
+        "fishermen"
+      ],
       "featured": false,
-      "benefits_en": "Housing for fishermen families",
+      "benefits_en": "Housing assistance for fishermen families.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2619,12 +3681,21 @@
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Fisherman Identity Card", "BPL Card", "Aadhaar Card"],
-      "steps": ["Apply at fisheries department", "Get house allotted"],
+      "documents": [
+        "Fisherman Identity Card",
+        "BPL Card",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Apply at fisheries department",
+        "Get house allotted"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2638,28 +3709,44 @@
       "state": "KA",
       "ministry": "Housing",
       "category": "housing",
-      "tags": ["housing", "slum", "urban-poor"],
+      "tags": [
+        "housing",
+        "slum",
+        "urban-poor"
+      ],
       "featured": false,
-      "benefits_en": "Houses for urban poor and slum dwellers",
+      "benefits_en": "Houses for slum dwellers in notified slums.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
         "minAge": 18,
         "maxAge": null,
         "state": "KA",
-        "area": ["urban"],
+        "area": [
+          "urban"
+        ],
         "socialCategory": [],
         "minority": [],
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
         "occupation": [],
-        "bpl": ["bpl"],
+        "bpl": [
+          "bpl"
+        ],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["BPL Card", "Aadhaar Card", "Slum Residence Proof"],
-      "steps": ["Apply at Slum Development Board", "Get verified", "Allotted house"],
+      "documents": [
+        "BPL Card",
+        "Aadhaar Card",
+        "Slum Residence Proof"
+      ],
+      "steps": [
+        "Apply at Slum Development Board",
+        "Get verified",
+        "Allotted house"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2673,9 +3760,13 @@
       "state": "KA",
       "ministry": "Women and Child Development",
       "category": "women-child",
-      "tags": ["self-help-group", "women", "empowerment"],
+      "tags": [
+        "self-help-group",
+        "women",
+        "empowerment"
+      ],
       "featured": false,
-      "benefits_en": "Support for women self-help groups including credit and training",
+      "benefits_en": "Support for women self-help groups: training, credit linkage and revolving fund.",
       "benefits_kn": "",
       "eligibility": {
         "gender": "female",
@@ -2693,8 +3784,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["SHG Membership", "Aadhaar Card"],
-      "steps": ["Join or form SHG", "Register under Stree Shakti", "Access credit and training"],
+      "documents": [
+        "SHG Membership",
+        "Aadhaar Card"
+      ],
+      "steps": [
+        "Join or form SHG",
+        "Register under Stree Shakti",
+        "Access credit and training"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2708,9 +3806,14 @@
       "state": "KA",
       "ministry": "Labour",
       "category": "social-welfare",
-      "tags": ["construction-worker", "education", "medical", "maternity"],
+      "tags": [
+        "construction-worker",
+        "education",
+        "medical",
+        "maternity"
+      ],
       "featured": false,
-      "benefits_en": "Education, medical, and maternity assistance for registered construction workers",
+      "benefits_en": "Education assistance for workers' children and medical, accident, maternity, marriage and funeral benefits for registered construction workers.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2728,8 +3831,15 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["KBOCWWB Registration", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Register as construction worker", "Apply for specific benefit"],
+      "documents": [
+        "KBOCWWB Registration",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Register as construction worker",
+        "Apply for specific benefit"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2743,9 +3853,13 @@
       "state": "KA",
       "ministry": "Youth Empowerment and Sports",
       "category": "sports-culture",
-      "tags": ["sports", "athletes", "financial-support"],
+      "tags": [
+        "sports",
+        "athletes",
+        "financial-support"
+      ],
       "featured": false,
-      "benefits_en": "Financial support for athletes",
+      "benefits_en": "Support for athletes under the Youth Empowerment & Sports Department.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2763,8 +3877,16 @@
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Sports Achievement Certificate", "Aadhaar Card", "Bank Passbook"],
-      "steps": ["Apply through sports department", "Submit achievements", "Get support"],
+      "documents": [
+        "Sports Achievement Certificate",
+        "Aadhaar Card",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply through sports department",
+        "Submit achievements",
+        "Get support"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,
@@ -2778,9 +3900,13 @@
       "state": null,
       "ministry": "New and Renewable Energy",
       "category": "agriculture",
-      "tags": ["solar", "farmer", "irrigation"],
+      "tags": [
+        "solar",
+        "farmer",
+        "irrigation"
+      ],
       "featured": false,
-      "benefits_en": "Solar pumps and grid-connected solar for farmers",
+      "benefits_en": "Solar pumps and solarisation of grid-connected pumps for farmers, with central + state subsidy and a farmer share.",
       "benefits_kn": "",
       "eligibility": {
         "gender": null,
@@ -2793,13 +3919,22 @@
         "disability": false,
         "disabilityMinPercent": 0,
         "studentStatus": [],
-        "occupation": ["farmer"],
+        "occupation": [
+          "farmer"
+        ],
         "bpl": [],
         "maxIncomeBand": null,
         "dairyOwner": false
       },
-      "documents": ["Aadhaar Card", "Land Records", "Bank Passbook"],
-      "steps": ["Apply on PM-KUSUM portal", "Get solar pump installed"],
+      "documents": [
+        "Aadhaar Card",
+        "Land Records",
+        "Bank Passbook"
+      ],
+      "steps": [
+        "Apply on PM-KUSUM portal",
+        "Get solar pump installed"
+      ],
       "apply_url": null,
       "verified": false,
       "lastVerified": null,

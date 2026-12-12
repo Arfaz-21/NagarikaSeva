@@ -105,6 +105,14 @@ export default function ResultsPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-fade-in pb-16 px-4">
+      {/* Non-Karnataka state notice banner */}
+      {profile.state && profile.state !== 'KA' && (
+        <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl text-amber-900 text-sm font-medium flex items-center gap-3">
+          <HelpCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
+          <span>State schemes for {profile.state} are not available yet. Showing Central schemes.</span>
+        </div>
+      )}
+
       {/* Banner if no profile answers */}
       {!hasAnswers && (
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
@@ -229,7 +237,6 @@ export default function ResultsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {paginatedSchemes.map(item => {
             const s = item.scheme
-            const hasCriteria = item.matched.length + item.failed.length + item.unknown.length > 0
 
             return (
               <div
@@ -283,12 +290,6 @@ export default function ResultsPage() {
                           style={{ width: `${item.matchPercent}%` }}
                         />
                       </div>
-                    </div>
-                  )}
-
-                  {!hasCriteria && hasAnswers && (
-                    <div className="text-xs text-primary-700 font-medium bg-primary-50 p-2 rounded-lg text-center">
-                      Check eligibility on the official portal
                     </div>
                   )}
 
@@ -587,20 +588,25 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
                 <p className="text-gray-500">No specific documents listed.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {s.documents.map((doc, i) => (
-                    <div key={i} className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
-                      <span className="font-bold text-gray-800">{doc}</span>
-                      <button
-                        onClick={() => {
-                          onClose()
-                          navigate('/certificates')
-                        }}
-                        className="text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
-                      >
-                        Get Certificate →
-                      </button>
-                    </div>
-                  ))}
+                  {s.documents.map((doc, i) => {
+                    const isCert = doc.toLowerCase().includes('certificate') || doc.toLowerCase().includes('aadhaar')
+                    return (
+                      <div key={i} className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
+                        <span className="font-bold text-gray-800">{doc}</span>
+                        {isCert && (
+                          <button
+                            onClick={() => {
+                              onClose()
+                              navigate('/certificates')
+                            }}
+                            className="text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                          >
+                            Get Certificate →
+                          </button>
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
               )}
             </div>

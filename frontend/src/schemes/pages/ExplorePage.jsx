@@ -240,13 +240,6 @@ const ExplorePage = () => {
         </div>
       </section>
 
-      {/* Footer Note */}
-      <section className="px-4 text-center">
-        <div className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 rounded-full text-gray-600 text-sm border border-gray-200">
-          <HelpCircle className="w-4 h-4" />
-          <p>{t('information_disclaimer')}</p>
-        </div>
-      </section>
     </div>
   )
 }

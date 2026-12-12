@@ -1,9 +1,10 @@
 /**
- * Profile Storage Service for Wizard
- * Persists user profile answers to localStorage
+ * Profile Storage Service for Wizard (v2 schema)
+ * Persists user profile answers to localStorage under schemes.profile.v2
  */
 
-const STORAGE_KEY = 'schemes.profile.v1'
+const STORAGE_KEY = 'schemes.profile.v2'
+const OLD_STORAGE_KEY = 'schemes.profile.v1'
 
 const getDefaultProfile = () => ({
   gender: '',
@@ -12,21 +13,25 @@ const getDefaultProfile = () => ({
   state: '',
   area: '',
   socialCategory: '',
-  minority: '',
-  disability: '',
-  disabilityPercentage: '',
-  studentStatus: '',
+  minority: null,
+  disability: null,
+  disabilityPercent: null,
+  student: null,
   occupation: '',
-  dairyOwner: '',
-  bpl: '',
-  incomeBand: '',
-  preferredCategory: 'no_preference',
+  educationLevel: '',
+  dairyOwner: null,
+  bpl: null,
+  familyIncome: null,
+  guardianIncome: null,
   completedSteps: [],
   lastUpdated: null
 })
 
 export const getProfile = () => {
   try {
+    // Clear old v1 if present
+    localStorage.removeItem(OLD_STORAGE_KEY)
+
     const data = localStorage.getItem(STORAGE_KEY)
     if (data) {
       return { ...getDefaultProfile(), ...JSON.parse(data) }
@@ -59,6 +64,7 @@ export const updateProfile = (updates) => {
 export const resetProfile = () => {
   try {
     localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(OLD_STORAGE_KEY)
     return true
   } catch {
     return false
@@ -67,23 +73,41 @@ export const resetProfile = () => {
 
 export const hasProfileAnswers = (profile) => {
   if (!profile) return false
-  return Boolean(profile.gender && profile.age && profile.state && profile.area && profile.socialCategory && profile.minority && profile.disability && profile.studentStatus && profile.occupation && profile.bpl && profile.incomeBand)
+  return Boolean(
+    profile.gender &&
+    profile.age &&
+    profile.state &&
+    profile.area &&
+    profile.socialCategory &&
+    profile.minority !== null &&
+    profile.disability !== null &&
+    profile.student !== null &&
+    profile.bpl !== null
+  )
 }
 
 export const isStepComplete = (step, profile) => {
   switch (step) {
     case 1:
-      return profile.gender && profile.age
+      return Boolean(profile.gender && profile.age)
     case 2:
-      return profile.state && profile.area
+      return Boolean(profile.state && profile.area)
     case 3:
-      return profile.socialCategory && profile.minority && profile.disability
+      if (!profile.socialCategory || profile.minority === null || profile.disability === null) return false
+      if (profile.disability === true && !profile.disabilityPercent) return false
+      return true
     case 4:
-      return profile.studentStatus && profile.occupation
+      if (profile.student === null) return false
+      if (profile.student === false && !profile.occupation) return false
+      if (profile.occupation === 'farmer' && profile.dairyOwner === null) return false
+      return true
     case 5:
-      return profile.bpl && profile.incomeBand
+      if (profile.bpl === null) return false
+      if (profile.bpl === false && (profile.familyIncome === null || profile.familyIncome === undefined)) return false
+      if (profile.bpl === true && profile.student === true && (profile.guardianIncome === null || profile.guardianIncome === undefined)) return false
+      return true
     case 6:
-      return profile.preferredCategory !== undefined
+      return true
     default:
       return false
   }
@@ -98,14 +122,14 @@ export const getRequiredFieldsForStep = (step) => {
     case 3:
       return ['socialCategory', 'minority', 'disability']
     case 4:
-      return ['studentStatus', 'occupation']
+      return ['student', 'occupation']
     case 5:
-      return ['bpl', 'incomeBand']
+      return ['bpl']
     case 6:
-      return ['preferredCategory']
+      return []
     default:
       return []
-  }
+    }
 }
 
 export default {

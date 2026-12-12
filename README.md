@@ -17,7 +17,7 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
   - **English / ಕನ್ನಡ** language toggle synced across the app (`AppContext`)
   - User profile avatar
 - **Home Page (`frontend/src/pages/Home.jsx`)**:
-  - Blue hero banner (`ನಾಗರಿಕ ಸೇವೆ — AI-Powered Citizen Services Platform`) with **Get Started →** and **Voice Assistant** actions
+  - Blue hero banner (`Citizen Services Platform`) with **Get Started →** and **Voice Assistant** actions
   - Highlight pills (**AI-Powered**, **Secure**, **Voice Assistant**)
   - Three dashboard cards linking directly to **Scholarship Dashboard**, **Certificate Dashboard**, and **Government Schemes**
 
@@ -42,43 +42,45 @@ Clicking **Gov Schemes** in the sidebar or **Open Dashboard →** on the Home pa
   2. **Central Ministries**: Cards grouped by Central Ministry with **View All / Show Less** toggle.
   3. **Karnataka Departments**: Cards grouped by Karnataka State department with **View All / Show Less** toggle.
 
-### 2. Personalized Eligibility Wizard (`/schemes/find` — `WizardPage.jsx`)
-A 6-step guided questionnaire using clean `<select>` dropdowns, step validation, **Reset Form**, and automatic `localStorage` persistence (`schemes.profile.v1` in `profileStorage.js`):
+### 2. Personalized Eligibility Wizard (`/schemes/find` — `WizardPage.jsx` — Updated v2 Flow)
+A 6-step guided questionnaire (`schemes.profile.v2` in `profileStorage.js`) with progress dots, step validation, **Reset Form**, and automatic `localStorage` persistence:
 
 1. **Personal Information**:
    - Gender cards (`Male`, `Female`, `Transgender`)
    - Age `<select>` (`5`–`100` years)
-   - Conditional **Marital Status** `<select>` when `Female` is selected (`Single / Unmarried`, `Married`, `Widow`, `Divorced / Separated`, `Prefer not to say`)
-2. **Location & Residence**:
-   - State / UT (`Karnataka`, `Other State / UT`)
-   - Area of Residence (`Rural`, `Urban`)
-   - Optional Karnataka District `<select>` (30 districts)
-3. **Social Category & Disability**:
-   - Social Category (`General`, `OBC`, `SC`, `ST`, `EWS`)
-   - Minority Community (`None`, `Muslim`, `Christian`, `Sikh`, `Buddhist`, `Jain`, `Parsi`)
-   - Disability Status (`No`, `Yes`) + conditional **Disability Percentage** (`40% - 59%`, `60% - 79%`, `80% and above`)
-4. **Education & Occupation**:
-   - Student Status (`No`, `School`, `Undergraduate / Diploma`, `Postgraduate / PhD`)
-   - Occupation (`Farmer`, `Student`, `Self-Employed / Business`, `Employed`, `Unemployed`, `Homemaker`, `Retired`)
-   - Conditional **Dairy Ownership** (`Yes` / `No`) when `Farmer` is selected
-5. **Ration Card & Income**:
-   - Ration Card Type (`No Ration Card`, `APL`, `BPL`, `Antyodaya / AAY`)
-   - Annual Family Income Band (`Below 1 lakh`, `1 - 2.5 lakh`, `2.5 - 5 lakh`, `5 - 8 lakh`, `Above 8 lakh`)
-6. **Preferred Category & Review**:
-   - Optional preferred category ranking boost
-   - Read-only profile summary with **Edit** shortcuts per section and **Show my schemes →** submission
+   - Conditional **Marital Status** `<select>` when `Female` is selected (`Single / Unmarried`, `Married`, `Widow`, `Divorced / Separated`)
+2. **Location**:
+   - State / UT dropdown with **all 36 states and union territories** (alphabetical)
+   - Area of Residence MCQ (`Rural`, `Urban`) (District field removed)
+3. **Category, Minority & Disability** (Progressive reveal):
+   - Social Category select (`General`, `OBC`, `SC`, `ST`, `EWS`)
+   - **Are you from a minority community?** (`Yes` | `No` MCQ)
+   - **Do you have a disability?** (`Yes` | `No` MCQ) + conditional **Percentage of disability** dropdown (`1%` to `100%`) when Yes
+4. **Student & Occupation**:
+   - **Are you a student?** (`Yes` | `No` MCQ)
+   - If **No**: Occupation `<select>` (`Farmer`, `Self-Employed / Business`, `Employed`, `Unemployed`, `Homemaker`, `Retired` — student option excluded). If **Yes**, occupation is automatically set to student.
+   - Optional qualification level question.
+   - Conditional **Dairy Ownership** (`Yes` / `No`) when `Farmer` is selected.
+5. **BPL & Income**:
+   - **Do you belong to the BPL category (BPL ration card)?** (`Yes` | `No` MCQ)
+   - If **No**: Typed numeric family annual income input (`₹` prefix, Indian number formatting `2,50,000`).
+   - If **Yes** and **Student = Yes**: Typed numeric parent/guardian annual income input.
+   - If **Yes** and **Student = No**: Income not required.
+6. **Review Summary**:
+   - Read-only profile summary grouped by step with **Edit** shortcuts per section and **Show my schemes →** submission (preferred category question removed).
 
 ### 3. Scheme Results & Details Modal (`/schemes/results` — `ResultsPage.jsx`)
 - **Search & Multi-Filter Bar**: Filter by keyword, Level (`All Levels`, `Central Schemes`, `Karnataka Schemes`), Category, Ministry, Sort (`Best Match`, `A - Z`), and toggle **Show not eligible schemes** (paginated at 12 cards per page).
-- **Eligibility Cards**: Shows Central/Karnataka badge, category, ministry, benefits summary, **Eligible / Partially Eligible / Not Eligible** status with **Match %** progress bar, **View Details** button, and **Apply** button (opens modal on the `Apply` tab).
+- **Non-Karnataka State Notice**: If a user selects another state, shows a banner: *"State schemes for [State] are not available yet. Showing Central schemes."*
+- **Eligibility Cards**: Shows Central/Karnataka badge, category, ministry, benefits summary, **Eligible / Partially Eligible / Not Eligible** status with **Match %** progress bar, **View Details** button, and **Apply** button.
 - **4-Tab Scheme Details Modal**:
-  - **Overview**: Scheme tag & bilingual title (`LEVEL · category · Name (ಕನ್ನಡ ಹೆಸರು)`), Benefits Summary, Ministry / Department, Verification Status, Key Coverage & Highlights (Coverage, Age Limit, Documents count, Apply Mode, `#tags`), and Source Note & Helpline / Official Portal link.
+  - **Overview**: Scheme tag & bilingual title (`LEVEL · category · Name (ಕನ್ನಡ ಹೆಸರು)`), Benefits Summary, Ministry / Department, Key Coverage & Highlights (Coverage, Age Limit, Documents count, Apply Mode, `#tags`), and Source Note & Helpline / Official Portal link.
   - **Eligibility**: Criteria-by-criteria breakdown (**Matched**, **Failed**, **Unknown**) comparing expected rule values against your wizard answers.
-  - **Documents**: Required document checklist where **every document** includes a **Get Certificate →** button navigating to `/certificates`.
-  - **Apply**: Numbered step-by-step instructions + **Apply Now** / **Apply on Official Portal** action linking to `apply_url` (or fallback `sevasindhu.karnataka.gov.in` / `myscheme.gov.in`).
+  - **Documents**: Required document checklist where **certificates and Aadhaar cards** include a **Get Certificate →** button navigating to `/certificates`.
+  - **Apply**: Numbered step-by-step instructions + **Apply Now** / **Apply on Official Portal** action linking to `apply_url`.
 
 ### 4. Matching Engine, Data & Bilingual Support
-- **Matching Engine (`frontend/src/schemes/engine/matchSchemes.js`)**: Pure JavaScript rule evaluator checking Central & Karnataka (`KA`) schemes across gender, age, area, social category, minority, disability & percentage, student status, occupation, dairy ownership, ration card/BPL, and income band. Unit-tested in `matchSchemes.test.js`.
+- **Matching Engine (`frontend/src/schemes/engine/matchSchemes.js`)**: Pure JavaScript rule evaluator checking Central & Karnataka (`KA`) schemes across gender, age, area, social category, minority status, disability percentage, student status, occupation, BPL status, and typed annual income (`maxAnnualIncome`). Unit-tested in `matchSchemes.test.js` (6 comprehensive test suites passing).
 - **Schemes Dataset (`frontend/src/schemes/data/schemes.json`)**: **80 unique schemes** (**24 Central** + **56 Karnataka State**), including **VB–G RAM G Act** (125 days rural employment, replaced MGNREGA in 2026), **Bidaai (Shaadi Bhagya) Scheme**, **Anna Bhagya** (`ahara.karnataka.gov.in`, helpline `1967 / 1800-425-9339`), **Gruha Lakshmi**, **Gruha Jyothi**, **Shakti**, **Yuva Nidhi**, **PM-KISAN**, and **Ayushman Bharat PM-JAY**.
 - **Translations (`frontend/src/schemes/i18n/`)**: English (`en.js`), Kannada (`kn.js`), and `useT.js` hook synced with `AppContext`.
 

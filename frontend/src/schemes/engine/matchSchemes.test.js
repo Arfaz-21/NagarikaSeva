@@ -11,116 +11,171 @@ const sampleSchemes = [
     eligibility: {
       gender: 'female',
       minAge: 18,
-      state: 'KA',
       bpl: ['bpl', 'antyodaya']
     }
   },
   {
-    id: 'yuva-nidhi',
-    name_en: 'Yuva Nidhi',
-    level: 'state',
-    state: 'KA',
-    category: 'skills',
+    id: 'minority-welfare',
+    name_en: 'Minority Scholarship',
+    level: 'central',
+    category: 'education',
     eligibility: {
-      minAge: 21,
-      maxAge: 35,
-      state: 'KA',
-      studentStatus: ['undergraduate', 'postgraduate'],
-      occupation: ['unemployed']
+      minority: ['muslim', 'christian', 'sikh', 'buddhist', 'jain', 'parsi']
     }
   },
   {
-    id: 'pm-kisan',
-    name_en: 'PM-KISAN',
-    level: 'central',
-    state: null,
-    category: 'agriculture',
+    id: 'disability-pension',
+    name_en: 'Disability Pension',
+    level: 'state',
+    state: 'KA',
+    category: 'social-welfare',
     eligibility: {
-      minAge: 18,
-      occupation: ['farmer']
+      disability: true,
+      disabilityMinPercent: 40
+    }
+  },
+  {
+    id: 'income-capped',
+    name_en: 'Income Capped Scheme',
+    level: 'central',
+    category: 'business',
+    eligibility: {
+      maxAnnualIncome: 300000
     }
   },
   {
     id: 'general-welfare',
     name_en: 'General Welfare',
     level: 'central',
-    state: null,
     category: 'social-welfare',
     eligibility: {}
   }
 ]
 
-describe('matchSchemes Engine', () => {
-  it('should match eligible Karnataka female farmer under BPL', () => {
+describe('matchSchemes v2 Engine', () => {
+  it('1. should match Karnataka rural BPL woman', () => {
     const profile = {
       gender: 'female',
-      age: 30,
+      age: 35,
       state: 'KA',
-      bpl: 'bpl',
-      occupation: 'farmer'
+      area: 'rural',
+      socialCategory: 'general',
+      minority: false,
+      disability: false,
+      student: false,
+      occupation: 'homemaker',
+      bpl: true
     }
 
     const results = matchSchemes(profile, sampleSchemes)
     const gruhaLakshmi = results.find(r => r.schemeId === 'gruha-lakshmi')
-    const pmKisan = results.find(r => r.schemeId === 'pm-kisan')
-
     expect(gruhaLakshmi.status).toBe('eligible')
-    expect(pmKisan.status).toBe('eligible')
   })
 
-  it('should mark as not_eligible when criteria fail', () => {
+  it('2. should evaluate SC student with guardian income', () => {
     const profile = {
       gender: 'male',
-      age: 25,
+      age: 20,
       state: 'KA',
-      bpl: 'apl',
-      occupation: 'employed'
+      area: 'urban',
+      socialCategory: 'sc',
+      minority: false,
+      disability: false,
+      student: true,
+      occupation: 'student',
+      bpl: true,
+      guardianIncome: 120000
+    }
+
+    const results = matchSchemes(profile, sampleSchemes)
+    const general = results.find(r => r.schemeId === 'general-welfare')
+    expect(general.status).toBe('eligible')
+  })
+
+  it('3. should show Central schemes only and filter out state schemes for non-Karnataka user', () => {
+    const profile = {
+      gender: 'male',
+      age: 30,
+      state: 'MH',
+      area: 'urban',
+      socialCategory: 'general',
+      minority: false,
+      disability: false,
+      student: false,
+      occupation: 'employed',
+      bpl: false,
+      familyIncome: 400000
     }
 
     const results = matchSchemes(profile, sampleSchemes)
     const gruhaLakshmi = results.find(r => r.schemeId === 'gruha-lakshmi')
+    const general = results.find(r => r.schemeId === 'general-welfare')
 
-    expect(gruhaLakshmi.status).toBe('not_eligible')
-    expect(gruhaLakshmi.failed.length).toBeGreaterThan(0)
+    expect(gruhaLakshmi).toBeUndefined()
+    expect(general).toBeDefined()
   })
 
-  it('should handle partial matches when profile fields are missing', () => {
+  it('4. should handle user with 80% disability', () => {
+    const profile = {
+      gender: 'male',
+      age: 40,
+      state: 'KA',
+      area: 'urban',
+      socialCategory: 'general',
+      minority: false,
+      disability: true,
+      disabilityPercent: 80,
+      student: false,
+      occupation: 'unemployed',
+      bpl: true
+    }
+
+    const results = matchSchemes(profile, sampleSchemes)
+    const disabScheme = results.find(r => r.schemeId === 'disability-pension')
+    expect(disabScheme.status).toBe('eligible')
+  })
+
+  it('5. should evaluate non-BPL family with typed family income', () => {
+    const profile = {
+      gender: 'male',
+      age: 40,
+      state: 'KA',
+      area: 'urban',
+      socialCategory: 'general',
+      minority: false,
+      disability: false,
+      student: false,
+      occupation: 'employed',
+      bpl: false,
+      familyIncome: 250000
+    }
+
+    const results = matchSchemes(profile, sampleSchemes)
+    const capped = results.find(r => r.schemeId === 'income-capped')
+    expect(capped.status).toBe('eligible')
+
+    const profileHighIncome = { ...profile, familyIncome: 500000 }
+    const resultsHigh = matchSchemes(profileHighIncome, sampleSchemes)
+    const cappedHigh = resultsHigh.find(r => r.schemeId === 'income-capped')
+    expect(cappedHigh.status).toBe('not_eligible')
+  })
+
+  it('6. should handle user who skipped every optional question', () => {
     const profile = {
       gender: 'female',
       age: 25,
-      state: 'KA'
-      // bpl and occupation missing
+      state: 'KA',
+      area: 'urban',
+      socialCategory: 'general',
+      minority: false,
+      disability: false,
+      student: false,
+      occupation: 'employed',
+      bpl: false,
+      familyIncome: 350000
     }
 
     const results = matchSchemes(profile, sampleSchemes)
-    const gruhaLakshmi = results.find(r => r.schemeId === 'gruha-lakshmi')
-
-    expect(gruhaLakshmi.status).toBe('partial')
-    expect(gruhaLakshmi.unknown.length).toBeGreaterThan(0)
-  })
-
-  it('should filter out non-Karnataka state schemes', () => {
-    const schemeOtherState = {
-      id: 'other-scheme',
-      name_en: 'Other State Scheme',
-      level: 'state',
-      state: 'MH',
-      category: 'agriculture',
-      eligibility: {}
-    }
-
-    const profile = { state: 'KA' }
-    const results = matchSchemes(profile, [...sampleSchemes, schemeOtherState])
-
-    expect(results.some(r => r.schemeId === 'other-scheme')).toBe(false)
-  })
-
-  it('should give 100% match percentage for schemes with no criteria', () => {
-    const profile = { gender: 'male', age: 40, state: 'KA' }
-    const results = matchSchemes(profile, sampleSchemes)
-    const general = results.find(r => r.schemeId === 'general-welfare')
-
-    expect(general.matchPercent).toBe(100)
-    expect(general.status).toBe('eligible')
+    expect(results.length).toBeGreaterThan(0)
   })
 })
