@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import ScholarshipDashboard from './pages/ScholarshipDashboard'
-import CertificateDashboard from './pages/CertificateDashboard'
+import CertificateDashboard from './certificates/CertificateDashboard'
 import SchemesDashboard from './pages/SchemesDashboard'
 
 function App() {
