@@ -1,0 +1,53 @@
+{
+  "categories": [
+    "agriculture",
+    "banking",
+    "business",
+    "education",
+    "health",
+    "housing",
+    "law",
+    "science-it",
+    "skills",
+    "social-welfare",
+    "sports-culture",
+    "transport",
+    "tourism",
+    "utility",
+    "women-child"
+  ],
+  "counts": {
+    "agriculture": 8,
+    "banking": 5,
+    "business": 7,
+    "education": 6,
+    "health": 9,
+    "housing": 4,
+    "law": 3,
+    "science-it": 4,
+    "skills": 6,
+    "social-welfare": 12,
+    "sports-culture": 3,
+    "transport": 5,
+    "tourism": 3,
+    "utility": 4,
+    "women-child": 8
+  },
+  "state_counts": {
+    "agriculture": 12,
+    "banking": 8,
+    "business": 10,
+    "education": 9,
+    "health": 14,
+    "housing": 7,
+    "law": 6,
+    "science-it": 8,
+    "skills": 11,
+    "social-welfare": 15,
+    "sports-culture": 5,
+    "transport": 10,
+    "tourism": 6,
+    "utility": 8,
+    "women-child": 10
+  }
+}
