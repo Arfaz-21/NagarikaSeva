@@ -13,30 +13,33 @@ import JobsDashboard from './jobs/pages/JobsDashboard'
 import EligibilityChooser from './jobs/pages/EligibilityChooser'
 import JobsResults from './jobs/pages/JobsResults'
 import JobsTracker from './jobs/pages/JobsTracker'
+import { WebsiteProvider } from './context/WebsiteContext'
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="scholarship" element={<ScholarshipDashboard />} />
-        <Route path="certificates" element={<CertificateDashboard />} />
-        <Route path="schemes" element={<SchemesDashboard />}>
-          <Route index element={<ExplorePage />} />
-          <Route path="find" element={<WizardPage />} />
-          <Route path="results" element={<ResultsPage />} />
-          <Route path="tracker" element={<TrackerPage />} />
+    <WebsiteProvider>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="scholarship" element={<ScholarshipDashboard />} />
+          <Route path="certificates" element={<CertificateDashboard />} />
+          <Route path="schemes" element={<SchemesDashboard />}>
+            <Route index element={<ExplorePage />} />
+            <Route path="find" element={<WizardPage />} />
+            <Route path="results" element={<ResultsPage />} />
+            <Route path="tracker" element={<TrackerPage />} />
+          </Route>
+          <Route path="jobs" element={<JobsHome />} />
+          <Route path="jobs/central" element={<JobsDashboard />} />
+          <Route path="jobs/karnataka" element={<JobsDashboard />} />
+          <Route path="jobs/eligibility" element={<EligibilityChooser />} />
+          <Route path="jobs/eligibility/general" element={<EligibilityChooser />} />
+          <Route path="jobs/eligibility/sports" element={<EligibilityChooser />} />
+          <Route path="jobs/results" element={<JobsResults />} />
+          <Route path="jobs/tracker" element={<JobsTracker />} />
         </Route>
-        <Route path="jobs" element={<JobsHome />} />
-        <Route path="jobs/central" element={<JobsDashboard />} />
-        <Route path="jobs/karnataka" element={<JobsDashboard />} />
-        <Route path="jobs/eligibility" element={<EligibilityChooser />} />
-        <Route path="jobs/eligibility/general" element={<EligibilityChooser />} />
-        <Route path="jobs/eligibility/sports" element={<EligibilityChooser />} />
-        <Route path="jobs/results" element={<JobsResults />} />
-        <Route path="jobs/tracker" element={<JobsTracker />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </WebsiteProvider>
   )
 }
 

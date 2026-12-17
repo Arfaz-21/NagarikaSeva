@@ -1,21 +1,32 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const { certificateRoutes } = require('../certificates');
+const http = require('http')
+const config = require('./config/env')
+const { createApp } = require('./app')
+const { OllamaProvider } = require('./services/llm/ollamaProvider')
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const llmProvider = new OllamaProvider()
+const app = createApp({ llmProvider })
 
-app.use(cors());
-app.use(express.json());
+let warmedUp = false
+function triggerWarmup() {
+  if (warmedUp) return
+  warmedUp = true
+  llmProvider.warmUp()
+}
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'citizen-services-backend' });
-});
+// Listen on both IPv4 and IPv6 loopback so both localhost and 127.0.0.1 work on Windows
+const ipv4Server = http.createServer(app)
+ipv4Server.listen(config.port, '127.0.0.1', () => {
+  console.log(
+    `Jan Setu backend listening on http://127.0.0.1:${config.port} (provider=${config.llmProvider}, model=${config.ollamaModel})`
+  )
+  triggerWarmup()
+})
 
-// Mount certificates module routes
-app.use('/api', certificateRoutes);
-
-app.listen(PORT, () => {
-  console.log(`Backend server running on http://localhost:${PORT}`);
-});
+const ipv6Server = http.createServer(app)
+ipv6Server.on('error', () => {
+  // Ignore if IPv6 loopback is unavailable or already bound on this host.
+})
+ipv6Server.listen(config.port, '::1', () => {
+  console.log(`Jan Setu backend also listening on http://[::1]:${config.port}`)
+  triggerWarmup()
+})

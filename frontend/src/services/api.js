@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:3000/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -78,7 +78,23 @@ export const voiceAPI = {
     })
   },
   speak: (text, language) => api.post('/voice/speak', { text, language }),
-  chat: (message, context) => api.post('/voice/chat', { message, context })
+  chat: (message, context = null, options = {}) =>
+    api.post(
+      '/voice/chat',
+      {
+        message,
+        context,
+        sessionId: options.sessionId,
+        language: options.language,
+      },
+      {
+        signal: options.signal,
+        timeout: options.timeout || 70000,
+      }
+    ),
+  health: () => api.get('/voice/health', { timeout: 5000 }),
+  clearSession: (sessionId) => api.delete(`/voice/session/${encodeURIComponent(sessionId)}`),
+  findCentres: (payload) => api.post('/voice/centres', payload),
 }
 
 export default api

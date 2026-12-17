@@ -91,7 +91,11 @@ function Home() {
               Get Started
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <button className="inline-flex items-center gap-2 px-6 py-3 border border-primary-400 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('jansetu:open-voice', { detail: { autoStart: true } }))}
+              className="inline-flex items-center gap-2 px-6 py-3 border border-primary-400 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
+            >
               <Mic className="w-4 h-4" />
               Voice Assistant
             </button>

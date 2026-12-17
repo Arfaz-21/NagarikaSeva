@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Upload, FileText, CheckCircle, XCircle, AlertCircle, Loader2, Trash2, Eye, GraduationCap, ArrowRight } from 'lucide-react'
+import { useWebsiteContext } from '../context/WebsiteContext'
 import DocumentUpload from '../components/scholarship/DocumentUpload'
 import FilePreview from '../components/scholarship/FilePreview'
 import OCRResultDisplay from '../components/scholarship/OCRResultDisplay'
@@ -12,6 +13,7 @@ function ScholarshipDashboard() {
   const [uploadedFiles, setUploadedFiles] = useState([])
   const [isDragging, setIsDragging] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
+  const { syncContext } = useWebsiteContext()
 
   const handleDragOver = (e) => {
     e.preventDefault()
@@ -151,11 +153,23 @@ function ScholarshipDashboard() {
 
         <div className="space-y-4">
           {scholarships.map((scholarship) => (
-            <ScholarshipCard
+            <div
               key={scholarship.id}
-              scholarship={scholarship}
-              onApply={() => alert(`Applied for ${scholarship.name}!`)}
-            />
+              onClick={() =>
+                syncContext({
+                  selectedScholarship: {
+                    id: scholarship.id,
+                    name: scholarship.name,
+                    status: scholarship.status,
+                  },
+                })
+              }
+            >
+              <ScholarshipCard
+                scholarship={scholarship}
+                onApply={() => alert(`Applied for ${scholarship.name}!`)}
+              />
+            </div>
           ))}
         </div>
       </div>
