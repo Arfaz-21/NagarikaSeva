@@ -8,6 +8,11 @@ import ExplorePage from './schemes/pages/ExplorePage'
 import WizardPage from './schemes/pages/WizardPage'
 import ResultsPage from './schemes/pages/ResultsPage'
 import TrackerPage from './schemes/pages/TrackerPage'
+import JobsHome from './jobs/pages/JobsHome'
+import JobsDashboard from './jobs/pages/JobsDashboard'
+import EligibilityChooser from './jobs/pages/EligibilityChooser'
+import JobsResults from './jobs/pages/JobsResults'
+import JobsTracker from './jobs/pages/JobsTracker'
 
 function App() {
   return (
@@ -22,6 +27,14 @@ function App() {
           <Route path="results" element={<ResultsPage />} />
           <Route path="tracker" element={<TrackerPage />} />
         </Route>
+        <Route path="jobs" element={<JobsHome />} />
+        <Route path="jobs/central" element={<JobsDashboard />} />
+        <Route path="jobs/karnataka" element={<JobsDashboard />} />
+        <Route path="jobs/eligibility" element={<EligibilityChooser />} />
+        <Route path="jobs/eligibility/general" element={<EligibilityChooser />} />
+        <Route path="jobs/eligibility/sports" element={<EligibilityChooser />} />
+        <Route path="jobs/results" element={<JobsResults />} />
+        <Route path="jobs/tracker" element={<JobsTracker />} />
       </Route>
     </Routes>
   )

@@ -1,6 +1,6 @@
 # NagarikaSeva (ನಾಗರಿಕ ಸೇವೆ) — AI-Powered Citizen Services Platform
 
-A unified bilingual (**English + ಕನ್ನಡ**) React platform that helps Indian citizens — with a focus on **Karnataka State** and **Central Government** services — discover **Government Schemes**, check **Scholarships** via document OCR, and track **Certificates**.
+A unified bilingual (**English + ಕನ್ನಡ**) React platform that helps Indian citizens — with a focus on **Karnataka State** and **Central Government** services — discover **Government Schemes**, explore **Government Exams & Recruitments**, check **Scholarships** via document OCR, and track **Certificates**.
 
 ---
 
@@ -13,78 +13,76 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
   - **Scholarships** (`/scholarship`)
   - **Certificates** (`/certificates`)
   - **Gov Schemes** (`/schemes`)
+  - **Government Job** (`/jobs`)
 - **Top Header Bar**:
   - **English / ಕನ್ನಡ** language toggle synced across the app (`AppContext`)
   - User profile avatar
 - **Home Page (`frontend/src/pages/Home.jsx`)**:
   - Blue hero banner (`Citizen Services Platform`) with **Get Started →** and **Voice Assistant** actions
   - Highlight pills (**AI-Powered**, **Secure**, **Voice Assistant**)
-  - Three dashboard cards linking directly to **Scholarship Dashboard**, **Certificate Dashboard**, and **Government Schemes**
+  - Four dashboard cards linking directly to **Scholarship Dashboard**, **Certificate Dashboard**, **Government Schemes**, and **Government Jobs**
 
 ---
 
-## Government Schemes Module (`frontend/src/schemes/`)
+## Module 1: Government Schemes (`frontend/src/schemes/`)
 
 Clicking **Gov Schemes** in the sidebar or **Open Dashboard →** on the Home page launches the **Government Schemes** module (`/schemes`), inspired by `myscheme.gov.in` and styled in NagarikaSeva's blue primary design system.
 
 **Privacy & Execution Model:** Schemes runs **100% in the browser** from a single data and engine source (`frontend/src/schemes/data/schemes.json` and `frontend/src/schemes/engine/matchSchemes.js`). Wizard answers (gender, age, caste, minority status, disability, BPL status, income) stay in `localStorage` on your device and are never sent to a server.
 
 ### 1. Opening Explore Screen (`/schemes` — `ExplorePage.jsx`)
-- **Featured Scheme Carousel**: A blue gradient banner rotating through featured Central & Karnataka schemes (`featured: true` in `schemes.json`), showing scheme title, benefits summary, level badge (`Central Scheme` / `Karnataka State`), and a **View Details** button.
+- **Featured Scheme Carousel**: Blue gradient banner rotating through featured Central & Karnataka schemes (`featured: true` in `schemes.json`).
 - **Hero Search & CTA Card**:
-  - `#GOVERNMENTSCHEMES / #FINDSCHEMESFORYOU` badge
-  - **Find Schemes For You →** primary CTA button leading to the 6-step eligibility wizard (`/schemes/find`)
-  - Instant keyword/ministry/tag search input with live autocomplete dropdown (up to 6 results) and full search submission (`/schemes/results?q=...`)
+  - **Find Schemes For You →** CTA leading to the 6-step eligibility wizard (`/schemes/find`)
+  - Instant keyword/ministry/tag search input with autocomplete and full search submission (`/schemes/results?q=...`)
 - **Summary Stat Cards** (computed dynamically from `schemes.json`):
-  - **Total Schemes** (see `schemes.json`) → opens `/schemes/results`
-  - **Central Schemes** (see `schemes.json`) → opens `/schemes/results?level=central`
-  - **Karnataka Schemes** (see `schemes.json`) → opens `/schemes/results?level=state`
-- **3 Explorer Tabs**:
-  1. **Categories**: 15 categories (`Agriculture`, `Banking, Financial Services & Insurance`, `Business & Entrepreneurship`, `Education & Learning`, `Health & Wellness`, `Housing & Shelter`, `Public Safety, Law & Justice`, `Science, IT & Communications`, `Skills & Employment`, `Social Welfare & Empowerment`, `Sports & Culture`, `Transport & Infrastructure`, `Travel & Tourism`, `Utility & Sanitation`, `Women and Child`) with dynamic scheme counts.
-  2. **Central Ministries**: Cards grouped by Central Ministry with **View All / Show Less** toggle.
-  3. **Karnataka Departments**: Cards grouped by Karnataka State department with **View All / Show Less** toggle.
+  - **Total Schemes**, **Central Schemes**, and **Karnataka Schemes** (see `schemes.json`)
+- **3 Explorer Tabs**: **Categories** (15 categories), **Central Ministries**, and **Karnataka Departments**.
 
-### 2. Personalized Eligibility Wizard (`/schemes/find` — `WizardPage.jsx` — Updated v2 Flow)
+### 2. Personalized Eligibility Wizard (`/schemes/find` — `WizardPage.jsx`)
 A 6-step guided questionnaire (`schemes.profile.v2` in `profileStorage.js`) with progress dots, step validation, **Reset Form**, and automatic `localStorage` persistence:
-
-1. **Personal Information**:
-   - Gender cards (`Male`, `Female`, `Transgender`)
-   - Age `<select>` (`5`–`100` years)
-   - Conditional **Marital Status** `<select>` when `Female` is selected (`Single / Unmarried`, `Married`, `Widow`, `Divorced / Separated`)
-2. **Location**:
-   - State / UT dropdown with **all 36 states and union territories** (alphabetical)
-   - Area of Residence MCQ (`Rural`, `Urban`) (District field removed)
-3. **Category, Minority & Disability** (Progressive reveal):
-   - Social Category select (`General`, `OBC`, `SC`, `ST`, `EWS`)
-   - **Are you from a minority community?** (`Yes` | `No` MCQ)
-   - **Do you have a disability?** (`Yes` | `No` MCQ) + conditional **Percentage of disability** dropdown (`1%` to `100%`) when Yes
-4. **Student & Occupation**:
-   - **Are you a student?** (`Yes` | `No` MCQ)
-   - If **No**: Occupation `<select>` (`Farmer`, `Self-Employed / Business`, `Employed`, `Unemployed`, `Homemaker`, `Retired` — student option excluded). If **Yes**, occupation is automatically set to student.
-   - Optional qualification level question.
-   - Conditional **Dairy Ownership** (`Yes` / `No`) when `Farmer` is selected.
-5. **BPL & Income**:
-   - **Do you belong to the BPL category (BPL ration card)?** (`Yes` | `No` MCQ)
-   - If **No**: Typed numeric family annual income input (`₹` prefix, Indian number formatting `2,50,000`).
-   - If **Yes** and **Student = Yes**: Typed numeric parent/guardian annual income input.
-   - If **Yes** and **Student = No**: Income not required.
-6. **Review Summary**:
-   - Read-only profile summary grouped by step with **Edit** shortcuts per section and **Show my schemes →** submission (preferred category question removed).
+1. **Personal Information**: Gender cards, Age (`5`–`100` years), conditional Marital Status when `Female` is selected.
+2. **Location**: All 36 states & union territories + Rural/Urban area.
+3. **Category, Minority & Disability**: Social Category (`General`, `OBC`, `SC`, `ST`, `EWS`), Minority status, Disability status + conditional Disability `%` (`1%`–`100%`).
+4. **Student & Occupation**: Student status, Occupation (with Dairy Ownership when `Farmer`), optional qualification level.
+5. **BPL & Income**: BPL ration card status + conditional family/guardian annual income.
+6. **Review Summary**: Section edit shortcuts and **Show my schemes →**.
 
 ### 3. Scheme Results & Details Modal (`/schemes/results` — `ResultsPage.jsx`)
-- **Search & Multi-Filter Bar**: Filter by keyword, Level (`All Levels`, `Central Schemes`, `Karnataka Schemes`), Category, Ministry, Sort (`Best Match`, `A - Z`), and toggle **Show not eligible schemes** (paginated at 12 cards per page).
-- **Non-Karnataka State Notice**: If a user selects another state, shows a banner: *"State schemes for [State] are not available yet. Showing Central schemes."*
-- **Eligibility Cards**: Shows Central/Karnataka badge, category, ministry, benefits summary, **Eligible / Partially Eligible / Not Eligible** status with transparent **`met / to check / failed`** criterion counts and segmented indicator bar (so skipped/unknown questions are clearly shown as *to check* rather than failed misses), **View Details** button, and **Apply** button.
-- **4-Tab Scheme Details Modal**:
-  - **Overview**: Scheme tag & bilingual title (`LEVEL · category · Name (ಕನ್ನಡ ಹೆಸರು)`), Benefits Summary, Ministry / Department, Key Coverage & Highlights (Coverage, Age Limit, Documents count, Apply Mode, `#tags`), and Source Note & Helpline / Official Portal link.
-  - **Eligibility**: Criteria-by-criteria breakdown (**Matched**, **Failed**, **Unknown**) comparing expected rule values against your wizard answers.
-  - **Documents**: Required document checklist where **certificates and Aadhaar cards** include a **Get Certificate →** button navigating to `/certificates`.
-  - **Apply**: Numbered step-by-step instructions + **Apply Now** / **Apply on Official Portal** action linking to `apply_url`.
+- **Search & Multi-Filter Bar**: Filter by keyword, Level, Category, Ministry, Sort, and toggle **Show not eligible schemes** (12 cards per page).
+- **Eligibility Cards**: Shows Central/Karnataka badge, category, ministry, benefits summary, **Eligible / Partially Eligible / Not Eligible** status with transparent **`met / to check / failed`** criterion counts and a 3-color indicator bar (so unknown criteria are shown as *to check* rather than failed misses), **View Details**, and **Apply**.
+- **4-Tab Scheme Details Modal**: **Overview**, **Eligibility** (Matched / Failed / Unknown criteria), **Documents** (`Get Certificate →` link to `/certificates`), and **Apply**.
 
-### 4. Matching Engine, Data & Bilingual Support
-- **Matching Engine (`frontend/src/schemes/engine/matchSchemes.js`)**: Pure JavaScript rule evaluator running locally in the browser across Central & Karnataka (`KA`) schemes checking gender, age, area, social category, minority status, disability percentage, student status, occupation, BPL status, and typed annual income (`maxAnnualIncome`). Unit-tested in `matchSchemes.test.js` (`7` test suites).
-- **Schemes Dataset (`frontend/src/schemes/data/schemes.json`)**: Central & Karnataka State schemes dataset (see `schemes.json` for exact current entries and counts), including **VB–G RAM G Act**, **Bidaai (Shaadi Bhagya) Scheme**, **Anna Bhagya** (`ahara.karnataka.gov.in`, helpline `1967 / 1800-425-9339`), **Gruha Lakshmi**, **Gruha Jyothi**, **Shakti**, **Yuva Nidhi**, **PM-KISAN**, and **Ayushman Bharat PM-JAY**.
-- **Translations (`frontend/src/schemes/i18n/`)**: English (`en.js`), Kannada (`kn.js`), and `useT.js` hook synced with `AppContext`.
+---
+
+## Module 2: Government Exams & Recruitments (`frontend/src/jobs/`)
+
+Clicking **Government Job** in the sidebar or **Open Dashboard →** on the Home page launches the **Government Exams & Recruitments** module (`/jobs`).
+
+**Privacy & Execution Model:** Like Schemes, Govt Exams runs **100% in the browser** from a single data and engine source (`frontend/src/jobs/data/jobs.json` and `frontend/src/jobs/engine/matchJobs.js`), so candidate answers never leave the device and no extra Express server is required.
+
+### 1. Central & Karnataka Recruitment Dashboards (`/jobs/central`, `/jobs/karnataka`)
+- **Dual Portals**: Dedicated dashboards for **Central Government** and **Karnataka State Government** recruitments (see `frontend/src/jobs/data/jobs.json`).
+- **Clean Recruitment Cards**: Each card displays **Exam Name**, **Organizing Body**, **Opening & Closing Dates**, **View Details**, and **Apply** (linking directly to verified official portals).
+- **Search, Category & Date Expiry Filters**:
+  - Category dropdown tailored to Central (`Banking`, `Railways`, `Defence`, `Sports Quota`) and Karnataka (`Fire & Emergency`, `Forest Department`, `School Education`, `Judiciary / Courts`, `Power / KPTCL`).
+  - Current-date expiry separation (`isJobExpired(job, todayIST())`) with **All Dates**, **Active & Upcoming**, and **Already Expired** filters, plus a separate **Already Expired Exams** section.
+
+### 2. Tabbed Job Details Modal (`JobDetailsModal.jsx`)
+- **Overview**: Posts & Vacancies (rowwise), Expected Salary / Stipend (rowwise), Open & Close Dates, Apply Mode & Fee, and Selection Process.
+- **Qualification & Age Limit**: Educational qualification summary, minimum level, age range, cutoff date, and category-wise relaxations.
+- **Required Documents**: Document checklist with **Get Certificate →** links to `/certificates`.
+- **How to Apply**: Step-by-step instructions plus official portal/notification footer links.
+
+### 3. Step-by-Step Job Eligibility Checker (`/jobs/eligibility` → `/jobs/results`)
+1. **Personal**: Gender (3 icon cards — required) and Date of Birth (past dates only — required).
+2. **Location**: All 28 states dropdown (required) + optional Kannada (read/write) check when `Karnataka` is selected.
+3. **Category**: Social Category (`General`, `OBC`, `SC`, `ST`, `EWS` — required), optional Disability Yes/No, and conditional Disability `%` (`1%`–`100%`).
+4. **Education**: Highest qualification (`Below 10th` to `Postgraduate or above` — required) and optional Stream text field.
+5. **Sports (Optional)**: Conditional sport (23 sports), highest level, best result, and year (last 15 years).
+6. **Review & Matching Results**: Summary review with edit links leading to `/jobs/results` with active/expired date filtering.
+
+All notification and application URLs use `https://` and are validated against `frontend/src/jobs/config/officialDomains.js`.
 
 ---
 
@@ -112,8 +110,17 @@ NagarikaSeva/
 │   │   │   ├── pages/               # ExplorePage.jsx, WizardPage.jsx, ResultsPage.jsx, TrackerPage.jsx
 │   │   │   ├── services/            # schemesService.js, profileStorage.js, trackerService.js
 │   │   │   └── styles/              # tokens.js
+│   │   ├── jobs/                    # Single-source browser-only Government Exams module
+│   │   │   ├── components/          # JobDetailsModal.jsx
+│   │   │   ├── config/              # officialDomains.js
+│   │   │   ├── data/                # jobs.json, categories.json, VERIFY.md
+│   │   │   ├── engine/              # matchJobs.js & matchJobs.test.js
+│   │   │   ├── i18n/                # en.js, kn.js, useJobT.js
+│   │   │   ├── pages/               # JobsHome, JobsDashboard, EligibilityChooser, JobsResults, JobsTracker
+│   │   │   ├── scripts/             # validateJobs.js
+│   │   │   └── services/            # jobsService.js, jobsApi.js, profileStorage.js, trackerService.js
 │   │   ├── services/api.js          # Axios API client
-│   │   └── App.jsx                  # Router configuration
+│   │   └── App.jsx                  # Router configuration (/schemes/* & /jobs/*)
 │   └── package.json
 ├── backend/                         # Shared backend workspace package manifest
 ├── docs/
@@ -134,9 +141,10 @@ npm run dev
 ```
 Runs at `http://localhost:5173`.
 
-### Run Tests & Production Build
+### Validation, Tests & Production Build
 ```bash
 cd frontend
-npm test        # Runs Vitest unit tests (matchSchemes.test.js)
-npm run build   # Builds production bundle into frontend/dist/
+npm run validate:jobs   # Validates officialDomains.js allowlist & schema for jobs.json
+npm test -- --run       # Runs Vitest unit tests (matchSchemes.test.js + matchJobs.test.js)
+npm run build           # Builds production bundle into frontend/dist/
 ```

@@ -4,6 +4,7 @@ import {
   GraduationCap,
   FileText,
   Building2,
+  BriefcaseBusiness,
   Menu,
   X,
   Globe
@@ -16,6 +17,7 @@ const navItems = [
   { path: '/scholarship', label: 'Scholarships', icon: GraduationCap },
   { path: '/certificates', label: 'Certificates', icon: FileText },
   { path: '/schemes', label: 'Gov Schemes', icon: Building2 },
+  { path: '/jobs', label: 'Government Job', icon: BriefcaseBusiness },
 ]
 
 function Layout() {
