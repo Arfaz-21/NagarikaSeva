@@ -74,7 +74,10 @@
     ],
     "lastVerificationDate": "2026-12-10",
     "verificationStatus": "partially_verified",
-    "unverifiedFields": ["applicableFees", "processingTime"],
+    "unverifiedFields": [
+      "applicableFees",
+      "processingTime"
+    ],
     "verificationNotes": "Official Karnataka portals (Nadakacheri / Seva Sindhu) confirmed. Exact current fee amounts, Sakala SLA days, and district-specific document variations must be verified directly on the official portal."
   },
   {
@@ -146,7 +149,10 @@
     ],
     "lastVerificationDate": "2026-12-10",
     "verificationStatus": "partially_verified",
-    "unverifiedFields": ["applicableFees", "processingTime"],
+    "unverifiedFields": [
+      "applicableFees",
+      "processingTime"
+    ],
     "verificationNotes": "Official Karnataka portals confirmed. Exact current fee amounts, Sakala SLA days, and category-specific validity rules must be verified on Nadakacheri/Seva Sindhu."
   },
   {
@@ -214,7 +220,10 @@
     ],
     "lastVerificationDate": "2026-12-10",
     "verificationStatus": "partially_verified",
-    "unverifiedFields": ["applicableFees", "processingTime"],
+    "unverifiedFields": [
+      "applicableFees",
+      "processingTime"
+    ],
     "verificationNotes": "Official Karnataka portals confirmed. Exact current fee amounts, Sakala SLA days, and minimum residency years for specific quotas must be verified on official portals."
   },
   {
@@ -284,7 +293,252 @@
     ],
     "lastVerificationDate": "2026-12-10",
     "verificationStatus": "partially_verified",
-    "unverifiedFields": ["applicableFees", "processingTime"],
+    "unverifiedFields": [
+      "applicableFees",
+      "processingTime"
+    ],
     "verificationNotes": "Official Karnataka portals confirmed. Exact current fee, processing days, and latest EWS income/asset limits must be verified on Nadakacheri or official Government of Karnataka notifications."
+  },
+  {
+    "id": "ration-card",
+    "serviceName": "Ration Card",
+    "localizedNames": {
+      "en": "Ration Card",
+      "kn": "ಪಡಿತರ ಚೀಟಿ (ರೇಷನ್ ಕಾರ್ಡ್)",
+      "hi": "राशन कार्ड"
+    },
+    "aliases": [
+      "ration card",
+      "ration",
+      "ahara",
+      "bpl card",
+      "apl card",
+      "antyodaya",
+      "ಪಡಿತರ ಚೀಟಿ",
+      "ರೇಷನ್ ಕಾರ್ಡ್",
+      "राशन कार्ड"
+    ],
+    "category": "Food & Civil Supplies",
+    "description": "Official household entitlement card issued by the Department of Food, Civil Supplies and Consumer Affairs, Government of Karnataka for PDS food grains and welfare eligibility.",
+    "eligibility": [
+      "Resident family of Karnataka not already holding an active ration card.",
+      "Card category (Antyodaya, BPL/Priority, or APL/Non-Priority) depends on Karnataka Food & Civil Supplies income and household criteria."
+    ],
+    "requiredDocuments": [
+      "Aadhaar Card of head of family and family members",
+      "Proof of Address / Residence (electricity/water bill, rental agreement, or Voter ID)",
+      "Income Certificate or self-declaration of family income (for BPL/Priority category)",
+      "Passport-size photograph of head of family and active mobile number"
+    ],
+    "onlineProcedure": [
+      "Visit the official Karnataka Ahara portal (ahara.karnataka.gov.in) or Seva Sindhu (sevasindhu.karnataka.gov.in).",
+      "Check whether new ration card / member-addition applications are currently open under e-Services.",
+      "Log in with Aadhaar/mobile OTP, enter family and address details, upload supporting documents, and save the acknowledgement number."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Grama One, Karnataka One, Bangalore One, or Taluk Food & Civil Supplies office when new card windows are open.",
+      "Submit the ration card application with copies of Aadhaar, address proof, and income details, and collect the acknowledgement receipt."
+    ],
+    "officialWebsite": "https://ahara.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Department of Food, Civil Supplies and Consumer Affairs, Government of Karnataka",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal portal/service-centre fee applies; verify current fee on ahara.karnataka.gov.in."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Subject to field verification and department approval; new application windows open periodically."
+    },
+    "importantConditions": [
+      "New BPL/APL ration card application windows open periodically on the Ahara portal—check current availability before applying."
+    ],
+    "frequentlyAskedQuestions": [
+      {
+        "question": "How can I check my Karnataka Ration Card status?",
+        "answer": "Visit ahara.karnataka.gov.in and use the e-Status / Ration Card Status option with your acknowledgement or RC number."
+      }
+    ],
+    "sourceUrls": [
+      "https://ahara.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-18",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Karnataka Ahara and Seva Sindhu portals confirmed. Exact fees, processing days, and open application windows must be checked on ahara.karnataka.gov.in."
+  },
+  {
+    "id": "birth-certificate",
+    "serviceName": "Birth Certificate",
+    "localizedNames": {
+      "en": "Birth Certificate",
+      "kn": "ಜನನ ಪ್ರಮಾಣಪತ್ರ",
+      "hi": "जन्म प्रमाणपत्र"
+    },
+    "aliases": [
+      "birth certificate",
+      "birth",
+      "ejanma",
+      "ಜನನ ಪ್ರಮಾಣಪತ್ರ",
+      "ಜನನ",
+      "जन्म प्रमाणपत्र",
+      "बर्थ सर्टिफिकेट"
+    ],
+    "category": "Civil Registration",
+    "description": "Official vital-event certificate recording a birth in Karnataka, registered under eJanma / municipal authorities.",
+    "eligibility": [
+      "Birth occurred in Karnataka and is registered with the local Registrar of Births & Deaths (Hospital, Gram Panchayat, Municipality, or BBMP)."
+    ],
+    "requiredDocuments": [
+      "Hospital birth/discharge slip or medical institution record",
+      "Parents' Identity Proof (Aadhaar Card / Voter ID)",
+      "Parents' Address Proof (Ration Card / utility bill)",
+      "Affidavit / Magistrate order (only in case of delayed registration beyond statutory period)"
+    ],
+    "onlineProcedure": [
+      "Visit Seva Sindhu (sevasindhu.karnataka.gov.in) or check registration details on eJanma (ejanma.karnataka.gov.in).",
+      "Select Birth Certificate download/application, enter registration/hospital details, upload parent ID/address proofs if applying, and save the acknowledgement number."
+    ],
+    "offlineProcedure": [
+      "Visit your local Gram Panchayat, Town Municipality, City Corporation (such as BBMP), or Nadakacheri / Karnataka One / Grama One centre.",
+      "Submit the birth registration form with hospital record and parents' ID proofs, and collect the acknowledgement receipt."
+    ],
+    "officialWebsite": "https://sevasindhu.karnataka.gov.in",
+    "alternatePortal": "https://ejanma.karnataka.gov.in",
+    "responsibleDepartment": "Directorate of Economics and Statistics / Local Registrar of Births & Deaths, Government of Karnataka",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal fee applies (delayed registrations may carry additional statutory fee); verify on Seva Sindhu or local municipal office."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Depends on registration timeliness and local registrar verification."
+    },
+    "importantConditions": [
+      "Direct login on ejanma.karnataka.gov.in is restricted to authorized registrars; citizens apply or download via Seva Sindhu or local municipal portals."
+    ],
+    "frequentlyAskedQuestions": [],
+    "sourceUrls": [
+      "https://ejanma.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-18",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official eJanma and Seva Sindhu portals confirmed."
+  },
+  {
+    "id": "death-certificate",
+    "serviceName": "Death Certificate",
+    "localizedNames": {
+      "en": "Death Certificate",
+      "kn": "ಮರಣ ಪ್ರಮಾಣಪತ್ರ",
+      "hi": "मृत्यु प्रमाणपत्र"
+    },
+    "aliases": [
+      "death certificate",
+      "death",
+      "ಮರಣ ಪ್ರಮಾಣಪತ್ರ",
+      "ಮರಣ",
+      "मृत्यु प्रमाणपत्र",
+      "डेथ सर्टिफिकेट"
+    ],
+    "category": "Civil Registration",
+    "description": "Official vital-event certificate recording a death in Karnataka, registered under eJanma / local municipal authorities.",
+    "eligibility": [
+      "Death occurred in Karnataka and is registered with the local Registrar of Births & Deaths."
+    ],
+    "requiredDocuments": [
+      "Hospital death summary / medical cause-of-death certificate (if applicable)",
+      "Identity proof of the deceased and the applicant/informant",
+      "Address proof and crematorium/burial ground receipt (where applicable)"
+    ],
+    "onlineProcedure": [
+      "Visit Seva Sindhu (sevasindhu.karnataka.gov.in) or check registration records on eJanma (ejanma.karnataka.gov.in).",
+      "Select Death Certificate service, enter registration details, upload supporting documents if applying, and save the acknowledgement number."
+    ],
+    "offlineProcedure": [
+      "Visit the local Gram Panchayat, Municipality, City Corporation (such as BBMP), or Grama One / Karnataka One centre.",
+      "Submit the death registration form with medical/crematorium records and applicant ID proof."
+    ],
+    "officialWebsite": "https://sevasindhu.karnataka.gov.in",
+    "alternatePortal": "https://ejanma.karnataka.gov.in",
+    "responsibleDepartment": "Directorate of Economics and Statistics / Local Registrar of Births & Deaths, Government of Karnataka",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal fee applies; verify current fee on Seva Sindhu or local municipal office."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Depends on registration timeliness and local registrar verification."
+    },
+    "importantConditions": [
+      "Delayed registration beyond statutory timelines may require additional verification/orders."
+    ],
+    "frequentlyAskedQuestions": [],
+    "sourceUrls": [
+      "https://ejanma.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-18",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official eJanma and Seva Sindhu portals confirmed."
+  },
+  {
+    "id": "senior-citizen-card",
+    "serviceName": "Senior Citizen Identity Card",
+    "localizedNames": {
+      "en": "Senior Citizen Card",
+      "kn": "ಹಿರಿಯ ನಾಗರಿಕರ ಗುರುತಿನ ಚೀಟಿ",
+      "hi": "वरिष्ठ नागरिक पहचान पत्र"
+    },
+    "aliases": [
+      "senior citizen card",
+      "senior citizen",
+      "ಹಿರಿಯ ನಾಗರಿಕರ ಚೀಟಿ",
+      "वरिष्ठ नागरिक कार्ड"
+    ],
+    "category": "Welfare & Identity",
+    "description": "Official identity card issued in Karnataka for citizens aged 60 and above to avail senior citizen welfare benefits and concessions.",
+    "eligibility": [
+      "Resident of Karnataka aged 60 years or above."
+    ],
+    "requiredDocuments": [
+      "Age Proof (Aadhaar Card, SSLC marks card, Passport, or Birth Certificate)",
+      "Address Proof (Aadhaar Card, Voter ID, or Ration Card)",
+      "Passport-size photographs"
+    ],
+    "onlineProcedure": [
+      "Visit Seva Sindhu (sevasindhu.karnataka.gov.in) and log in with citizen credentials.",
+      "Search for 'Senior Citizen Identity Card', fill in personal/age details, upload documents, and save the acknowledgement number."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Karnataka One, Bangalore One, Grama One, or District Disabled & Senior Citizen Welfare office.",
+      "Submit the application form with age proof, address proof, and photographs."
+    ],
+    "officialWebsite": "https://sevasindhu.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Department for the Empowerment of Differently Abled and Senior Citizens, Government of Karnataka",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal service-centre fee may apply; verify on Seva Sindhu."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Subject to document verification; check current timeline on Seva Sindhu."
+    },
+    "importantConditions": [
+      "Applicant must be 60 years or older."
+    ],
+    "frequentlyAskedQuestions": [],
+    "sourceUrls": [
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-18",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Seva Sindhu portal confirmed."
   }
 ]

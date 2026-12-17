@@ -16,9 +16,25 @@ export const APPROVED_ACTIONS = new Set([
   'SHOW_APPLICATION_STATUS',
   'SHOW_SERVICE_CENTRES',
   'OPEN_OFFICIAL_URL',
+  'PREVIEW_AUTOFILL',
 ])
 
-export const APPROVED_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes', '__BACK__'])
+export const APPROVED_ROUTES = new Set([
+  '/',
+  '/scholarship',
+  '/certificates',
+  '/schemes',
+  '/schemes/find',
+  '/schemes/results',
+  '/schemes/tracker',
+  '/jobs',
+  '/jobs/central',
+  '/jobs/karnataka',
+  '/jobs/eligibility',
+  '/jobs/results',
+  '/jobs/tracker',
+  '__BACK__',
+])
 
 export const APPROVED_FORMS = new Set([
   'add-certificate',
@@ -144,6 +160,12 @@ export function validateFrontendAction(action) {
     case 'OPEN_OFFICIAL_URL':
       if (!isAllowedOfficialUrl(payload.url)) {
         return { valid: false, reason: 'External URL is not on the verified official allowlist.' }
+      }
+      return { valid: true, action: { ...action, type, payload } }
+
+    case 'PREVIEW_AUTOFILL':
+      if (!APPROVED_FORMS.has(payload.formId)) {
+        return { valid: false, reason: `Autofill form "${payload.formId}" is not approved.` }
       }
       return { valid: true, action: { ...action, type, payload } }
 

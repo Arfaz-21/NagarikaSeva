@@ -3,7 +3,7 @@ const { VoiceSessionStore } = require('./sessionStore')
 const { ServiceKnowledgeRepository } = require('../knowledge/serviceKnowledgeRepository')
 const { ScholarshipEngineAdapter, sanitizeStudentProfile } = require('../scholarships/scholarshipAdapter')
 const { validateSuggestedAction } = require('./actionValidator')
-const { getFormContextForLLM, getFieldExplanation } = require('./formKnowledge')
+const { getFormContextForLLM, getFieldExplanation, buildConsentAutofillPreview } = require('./formKnowledge')
 const {
   classifyDomainIntent,
   detectLanguage,
@@ -198,6 +198,32 @@ function resolveActionIntent(text, { matchedServices = [], scholarshipResult = n
     /\b(open|show|go\s+to|take\s+me\s+to|navigate\s+to|kholo|dikhao|chalo)\b/i.test(lower) ||
     /(खोलो|दिखाओ|जाओ|ತೆರೆಯಿರಿ|ತೋರಿಸಿ)/.test(text)
 
+  if (/\b(track\s+(my\s+)?application|application\s+tracker|check\s+(my\s+)?application\s+status)\b/i.test(lower)) {
+    return { type: 'NAVIGATE', payload: { route: '/schemes/tracker' } }
+  }
+
+  if (/\b(govt|government)\s+(jobs?|exams?)\b/i.test(lower) || /(सरकारी\s*नौकरी|ಸರ್ಕಾರಿ\s*ಉದ್ಯೋಗ)/.test(text)) {
+    return { type: 'NAVIGATE', payload: { route: '/jobs' } }
+  }
+
+  if (/\b(find\s+scholarships?|i\s+want\s+to\s+find\s+scholarships?|scholarship\s+application)\b/i.test(lower)) {
+    return { type: 'NAVIGATE', payload: { route: '/scholarship' } }
+  }
+
+  if (/\b(help\s+me\s+with\s+(my\s+)?certificates?|i\s+want\s+to\s+apply\s+for\s+(an?\s+)?income\s+certificate)\b/i.test(lower)) {
+    return primaryService
+      ? { type: 'OPEN_SERVICE', payload: { serviceId: primaryService.id } }
+      : { type: 'NAVIGATE', payload: { route: '/certificates' } }
+  }
+
+  if (
+    hasNavVerb &&
+    primaryService &&
+    /\b(information|info|details|service|certificate|card|page)\b/i.test(lower)
+  ) {
+    return { type: 'OPEN_SERVICE', payload: { serviceId: primaryService.id } }
+  }
+
   if (hasNavVerb) {
     if (/\b(add\s+certificate|certificate\s+form)\b/i.test(lower)) {
       return { type: 'OPEN_FORM', payload: { formId: 'add-certificate' } }
@@ -283,7 +309,7 @@ function buildSystemPrompt({
     `${langInstruction} Reply in 1-3 short, natural sentences suitable for voice. Answer directly without repeating the question or filler like "Sure" or "Certainly".`,
     'Never say you are in a mock environment or cannot open websites; Jan Setu opens approved portals and dashboards directly.',
     'Only assist with Jan Setu, scholarships, and Karnataka government services; politely redirect unrelated topics.',
-    'Use the verified service reference below when answering. Never invent fees, processing days, or deadlines; advise checking official portals (nadakacheri.karnataka.gov.in, sevasindhu.karnataka.gov.in, ssp.postmatric.karnataka.gov.in) when exact details are needed. Never ask for Aadhaar numbers, bank passwords, or OTPs.',
+    'Use the verified service reference below when answering. If the user asks how to apply for a service and has not specified online or offline, briefly state the key next step and ask whether they want online or offline guidance. If a service is not in the verified reference, clearly say it is not in the verified Jan Setu catalog yet and suggest checking sevasindhu.karnataka.gov.in. Never invent fees, processing days, or deadlines. Never ask for Aadhaar numbers, bank passwords, or OTPs.',
     'Respond as JSON with string field "reply" and optional "actionType" (NAVIGATE, OPEN_SCHOLARSHIP, OPEN_SERVICE, SHOW_CHECKLIST, SHOW_APPLICATION_STEPS, OPEN_FORM, HIGHLIGHT_FIELD, EXPLAIN_FIELD, SHOW_APPLICATION_STATUS, SHOW_SERVICE_CENTRES, OPEN_OFFICIAL_URL) and optional "actionTarget".',
     ...contextParts,
   ].join(' ')
@@ -375,8 +401,85 @@ class VoiceChatService {
       pageContext: safeContext,
     })
 
-    // Fast-path pure navigation & official portal commands (<50ms)
-    if (deterministicCandidate?.type === 'NAVIGATE' || deterministicCandidate?.type === 'OPEN_OFFICIAL_URL') {
+    if (/\b(submit\s+(the\s+)?application|auto\s*submit|click\s+submit)\b/i.test(safeUserText)) {
+      const noSubmitReply = {
+        en: 'For your safety, I cannot submit applications automatically. Please review all fields and click the Submit button on the form yourself.',
+        kn: 'ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ನಾನು ಅರ್ಜಿಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಲ್ಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ನೀವೇ Submit ಬಟನ್ ಒತ್ತಿ.',
+        hi: 'आपकी सुरक्षा के लिए मैं आवेदन अपने आप सबमिट नहीं कर सकती। कृपया सभी विवरण जांचकर फॉर्म का Submit बटन स्वयं दबाएँ।',
+      }
+      const reply = noSubmitReply[activeLang] || noSubmitReply.en
+      this.sessionStore.appendTurn(session.id, safeUserText, reply, {
+        language: activeLang,
+        topic: nextTopic,
+        pageContext: safeContext,
+      })
+      return {
+        reply,
+        answer: reply,
+        language: activeLang,
+        sessionId: session.id,
+        provider: 'fast-action',
+        model: null,
+        domainStatus: 'allowed',
+        sensitiveRedacted: redactedCount > 0,
+        groundedServices,
+        scholarshipPreview: null,
+        suggestedAction: null,
+        actionValidation: null,
+      }
+    }
+
+    if (/\b(autofill|fill\s+(the\s+)?details|fill\s+what\s+you\s+know|populate\s+form)\b/i.test(safeUserText)) {
+      const targetFormId = safeContext?.activeForm || (safeContext?.page === '/certificates' ? 'add-certificate' : 'scheme-assessment')
+      const preview = buildConsentAutofillPreview(targetFormId, safeContext?.profile || {})
+      const previewValidation = validateSuggestedAction(
+        {
+          type: 'PREVIEW_AUTOFILL',
+          payload: {
+            formId: targetFormId,
+            title: preview.title || 'Autofill Preview',
+            matchedFields: preview.matchedFields,
+            missingFields: preview.missingFields,
+            source: 'Authorized user-provided context',
+          },
+        },
+        { serviceKnowledge: this.serviceKnowledge, scholarshipAdapter: this.scholarshipAdapter }
+      )
+      const previewReply = {
+        en: Object.keys(preview.matchedFields).length > 0
+          ? 'I prepared an autofill preview from your provided details. Please review it and click Approve & Apply if it looks right.'
+          : 'No saved details are available yet for this form, so all fields remain blank. You can enter them directly on the form.',
+        kn: 'ನಿಮ್ಮ ವಿವರಗಳಿಂದ ಆಟೋಫಿಲ್ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಸರಿ ಇದ್ದರೆ ಮಾತ್ರ ಅನುಮೋದಿಸಿ.',
+        hi: 'आपके दिए विवरण से ऑटोफिल प्रीव्यू तैयार है। कृपया इसे जांचें और सही होने पर ही Approve & Apply दबाएँ।',
+      }
+      const reply = previewReply[activeLang] || previewReply.en
+      this.sessionStore.appendTurn(session.id, safeUserText, reply, {
+        language: activeLang,
+        topic: nextTopic,
+        pageContext: safeContext,
+      })
+      return {
+        reply,
+        answer: reply,
+        language: activeLang,
+        sessionId: session.id,
+        provider: 'fast-action',
+        model: null,
+        domainStatus: 'allowed',
+        sensitiveRedacted: redactedCount > 0,
+        groundedServices,
+        scholarshipPreview: null,
+        suggestedAction: previewValidation.valid ? previewValidation.action : null,
+        actionValidation: previewValidation.valid ? { valid: true } : { valid: false, reason: previewValidation.reason },
+      }
+    }
+
+    // Fast-path pure navigation, service-open & official portal commands (<50ms)
+    if (
+      deterministicCandidate?.type === 'NAVIGATE' ||
+      deterministicCandidate?.type === 'OPEN_SERVICE' ||
+      deterministicCandidate?.type === 'OPEN_OFFICIAL_URL'
+    ) {
       const navValidation = validateSuggestedAction(deterministicCandidate, {
         serviceKnowledge: this.serviceKnowledge,
         scholarshipAdapter: this.scholarshipAdapter,
@@ -389,9 +492,19 @@ class VoiceChatService {
             '/scholarship': { en: 'Opening Scholarships.', kn: 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'छात्रवृत्ति पेज खोल रही हूँ।' },
             '/certificates': { en: 'Opening Certificates.', kn: 'ಪ್ರಮಾಣಪತ್ರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'प्रमाणपत्र पेज खोल रही हूँ।' },
             '/schemes': { en: 'Opening Government Schemes.', kn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'सरकारी योजनाएं खोल रही हूँ।' },
+            '/schemes/tracker': { en: 'Opening the Application Tracker.', kn: 'ಅರ್ಜಿ ಟ್ರ್ಯಾಕರ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'आवेदन ट्रैकर खोल रही हूँ।' },
+            '/jobs': { en: 'Opening Government Jobs & Exams.', kn: 'ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳ ವಿಭಾಗವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'सरकारी नौकरी और परीक्षा पेज खोल रही हूँ।' },
             __BACK__: { en: 'Going back.', kn: 'ಹಿಂದಿನ ಪುಟಕ್ಕೆ ಹೋಗಲಾಗುತ್ತಿದೆ.', hi: 'वापस जा रही हूँ।' },
           }
           quickReply = navLabels[navValidation.action.payload.route]?.[activeLang] || 'Opening that page now.'
+        } else if (navValidation.action.type === 'OPEN_SERVICE') {
+          const svcName = navValidation.action.payload.serviceName || 'that service'
+          const svcLabels = {
+            en: `Opening ${svcName} on the Certificates page. Would you like online or offline guidance?`,
+            kn: `ಪ್ರಮಾಣಪತ್ರ ಪುಟದಲ್ಲಿ ${svcName} ತೆರೆಯಲಾಗುತ್ತಿದೆ. ನಿಮಗೆ ಆನ್‌ಲೈನ್ ಅಥವಾ ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನ ಬೇಕೇ?`,
+            hi: `प्रमाणपत्र पेज पर ${svcName} खोल रही हूँ। क्या आपको ऑनलाइन या ऑफलाइन जानकारी चाहिए?`,
+          }
+          quickReply = svcLabels[activeLang] || svcLabels.en
         } else {
           const portalLabels = {
             en: `Opening ${navValidation.action.label || 'the official portal'} in a new tab.`,
@@ -415,7 +528,20 @@ class VoiceChatService {
           domainStatus: 'allowed',
           sensitiveRedacted: redactedCount > 0,
           groundedServices,
-          scholarshipPreview: null,
+          scholarshipPreview: scholarshipResult
+            ? {
+                mode: scholarshipResult.mode,
+                isMockData: scholarshipResult.isMockData,
+                disclaimer: scholarshipResult.disclaimer,
+                missingProfileFields: scholarshipResult.missingProfileFields,
+                matches: scholarshipResult.matches.map((m) => ({
+                  id: m.id,
+                  name: m.name,
+                  officialWebsite: m.officialWebsite,
+                  isMockData: m.isMockData,
+                })),
+              }
+            : null,
           suggestedAction: navValidation.action,
           actionValidation: { valid: true },
         }

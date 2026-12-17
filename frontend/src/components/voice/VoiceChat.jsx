@@ -722,6 +722,61 @@ export default function VoiceChat({ floating = true }) {
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
+
+          {activeActionCard.type === 'PREVIEW_AUTOFILL' && (
+            <div className="space-y-2 text-[11px] text-gray-700">
+              <p className="text-[10px] text-indigo-800 font-medium">
+                Source: {activeActionCard.payload.source || 'Authorized user-provided context'}
+              </p>
+              {Object.keys(activeActionCard.payload.matchedFields || {}).length > 0 ? (
+                <div className="bg-white rounded border border-indigo-200 p-2 space-y-1">
+                  {Object.entries(activeActionCard.payload.matchedFields).map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-2">
+                      <span className="font-medium text-gray-600">{k}:</span>
+                      <span className="text-gray-900">{String(v)}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-600">No saved values available; all fields remain blank.</p>
+              )}
+              {activeActionCard.payload.missingFields?.length > 0 && (
+                <p className="text-[10px] text-amber-800">
+                  Still needed: {activeActionCard.payload.missingFields.join(', ')}
+                </p>
+              )}
+              <div className="flex items-center gap-2 pt-1">
+                {Object.keys(activeActionCard.payload.matchedFields || {}).length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent('jansetu:apply-autofill', { detail: activeActionCard.payload })
+                      )
+                      syncContext({
+                        lastActionResult: {
+                          ok: true,
+                          actionType: 'PREVIEW_AUTOFILL',
+                          message: 'Applied approved autofill fields (review before submitting).',
+                        },
+                      })
+                      dismissActionCard()
+                    }}
+                    className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-medium"
+                  >
+                    Approve & Apply
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={dismissActionCard}
+                  className="px-2.5 py-1 rounded bg-white border border-gray-300 text-gray-700 hover:bg-gray-100"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -831,9 +886,8 @@ export default function VoiceChat({ floating = true }) {
     <>
       {isOpen && (
         <div
-          className={`fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] ${
-            isExpanded ? 'sm:w-[680px] md:w-[760px] h-[85vh]' : 'sm:w-[460px] md:w-[500px] h-[620px] max-h-[82vh]'
-          } animate-fade-in transition-all duration-200`}
+          className={`fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] ${isExpanded ? 'sm:w-[680px] md:w-[760px] h-[85vh]' : 'sm:w-[460px] md:w-[500px] h-[620px] max-h-[82vh]'
+            } animate-fade-in transition-all duration-200`}
           role="dialog"
           aria-label="Jan Setu Voice Assistant"
         >

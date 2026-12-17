@@ -15,9 +15,25 @@ const APPROVED_ACTION_TYPES = new Set([
   'SHOW_APPLICATION_STATUS',
   'SHOW_SERVICE_CENTRES',
   'OPEN_OFFICIAL_URL',
+  'PREVIEW_AUTOFILL',
 ])
 
-const APPROVED_APP_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes', '__BACK__'])
+const APPROVED_APP_ROUTES = new Set([
+  '/',
+  '/scholarship',
+  '/certificates',
+  '/schemes',
+  '/schemes/find',
+  '/schemes/results',
+  '/schemes/tracker',
+  '/jobs',
+  '/jobs/central',
+  '/jobs/karnataka',
+  '/jobs/eligibility',
+  '/jobs/results',
+  '/jobs/tracker',
+  '__BACK__',
+])
 
 const APPROVED_FORM_IDS = new Set([
   'add-certificate',
@@ -51,6 +67,16 @@ const ROUTE_ALIASES = {
   scheme: '/schemes',
   schemes: '/schemes',
   '/schemes': '/schemes',
+  '/schemes/find': '/schemes/find',
+  '/schemes/results': '/schemes/results',
+  '/schemes/tracker': '/schemes/tracker',
+  jobs: '/jobs',
+  '/jobs': '/jobs',
+  '/jobs/central': '/jobs/central',
+  '/jobs/karnataka': '/jobs/karnataka',
+  '/jobs/eligibility': '/jobs/eligibility',
+  '/jobs/results': '/jobs/results',
+  '/jobs/tracker': '/jobs/tracker',
   back: '__BACK__',
   '__back__': '__BACK__',
 }
@@ -328,6 +354,33 @@ function validateSuggestedAction(rawAction, { serviceKnowledge = null, scholarsh
           label: label || 'Open Official Portal',
           payload: {
             url: urlCheck.url,
+          },
+        },
+      }
+    }
+
+    case 'PREVIEW_AUTOFILL': {
+      const formId = cleanPlainString(rawPayload.formId || rawAction.target, 60).toLowerCase()
+      if (!APPROVED_FORM_IDS.has(formId)) {
+        return { valid: false, reason: `Unapproved autofill formId: ${formId}` }
+      }
+      const matchedFields =
+        rawPayload.matchedFields && typeof rawPayload.matchedFields === 'object' && !Array.isArray(rawPayload.matchedFields)
+          ? rawPayload.matchedFields
+          : {}
+      const missingFields = cleanStringArray(rawPayload.missingFields, 10, 80)
+      return {
+        valid: true,
+        action: {
+          type,
+          label: label || 'Review Autofill Preview',
+          payload: {
+            formId,
+            title: cleanPlainString(rawPayload.title, 100) || 'Autofill Preview',
+            matchedFields,
+            missingFields,
+            source: cleanPlainString(rawPayload.source, 80) || 'User-provided session context',
+            requiresExplicitApproval: true,
           },
         },
       }

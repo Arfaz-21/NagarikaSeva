@@ -82,3 +82,34 @@ export function containsSensitiveDataHint(text) {
   const sensitiveKeywords = /\b(aadhaar|aadhar|otp|password|pin|ifsc|cvv|bank account)\b/i
   return aadhaarPattern.test(text) || /\d{12}/.test(cleaned) || sensitiveKeywords.test(text)
 }
+
+export const WAKE_PHRASES = ['hey jan setu', 'jan setu']
+
+/**
+ * Normalize case, whitespace, and punctuation to detect configured wake phrases
+ * and extract any trailing command in the same utterance.
+ */
+export function matchWakePhrase(transcript, phrases = WAKE_PHRASES) {
+  if (!transcript || typeof transcript !== 'string') {
+    return { matched: false, phrase: null, remainder: '' }
+  }
+  const normalized = transcript
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  for (const rawPhrase of phrases) {
+    const phrase = String(rawPhrase).toLowerCase().trim()
+    if (!phrase) continue
+    if (normalized === phrase) {
+      return { matched: true, phrase, remainder: '' }
+    }
+    if (normalized.startsWith(`${phrase} `)) {
+      const remainder = normalized.slice(phrase.length).trim()
+      return { matched: true, phrase, remainder }
+    }
+  }
+
+  return { matched: false, phrase: null, remainder: transcript.trim() }
+}

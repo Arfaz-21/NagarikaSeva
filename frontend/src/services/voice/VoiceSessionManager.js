@@ -13,6 +13,7 @@ import {
   VOICE_STATES,
   containsSensitiveDataHint,
   detectLanguageFromText,
+  matchWakePhrase,
   normalizeLanguageCode,
 } from './voiceConfig.js'
 
@@ -412,6 +413,16 @@ export class VoiceSessionManager {
         onFinal: (transcript) => {
           if (!this.sessionActive || this.isMuted) return
           this.interimTranscript = ''
+          const wake = matchWakePhrase(transcript)
+          if (wake.matched) {
+            if (!wake.remainder) {
+              // Wake phrase alone: stay in LISTENING ready for the next instruction
+              this._setState(VOICE_STATES.LISTENING)
+              return
+            }
+            this._processUserInput(wake.remainder, 'voice', { appendUserMessage: true })
+            return
+          }
           this._processUserInput(transcript, 'voice', { appendUserMessage: true })
         },
         onError: (err) => {

@@ -101,6 +101,7 @@ export function executeVoiceAction(rawAction, { navigate, syncContext, setActive
       case 'SHOW_APPLICATION_STATUS':
       case 'SHOW_SERVICE_CENTRES':
       case 'EXPLAIN_FIELD':
+      case 'PREVIEW_AUTOFILL':
         setActiveActionCard?.({ type, label, payload })
         result.message = `Displayed ${label || type}.`
         break
