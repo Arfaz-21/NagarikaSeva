@@ -118,9 +118,47 @@ function buildConsentAutofillPreview(formId, authorizedProfile = {}) {
   }
 }
 
+function extractFormFieldsFromText(text) {
+  if (!text || typeof text !== 'string') return {}
+  const extracted = {}
+
+  const certMatch = text.match(/\b(?:certificate\s*(?:number|no|#)?|rd\s*(?:number|no)?)\s*(?:is|:|=)?\s*([A-Za-z0-9/-]{4,24})\b/i)
+  if (certMatch?.[1]) {
+    extracted.certificateNumber = certMatch[1].trim()
+  }
+
+  const issueMatch = text.match(/\bissue\s*date\s*(?:is|:|=)?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/i)
+  if (issueMatch?.[1]) {
+    extracted.issueDate = issueMatch[1].trim()
+  }
+
+  const expiryMatch = text.match(/\bexpiry\s*date\s*(?:is|:|=)?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/i)
+  if (expiryMatch?.[1]) {
+    extracted.expiryDate = expiryMatch[1].trim()
+  }
+
+  const nameMatch = text.match(/\b(?:my\s+name\s+is|name\s+is)\s+([A-Za-z][A-Za-z\s]{1,50}?)(?:[.,]|$)/i)
+  if (nameMatch?.[1]) {
+    extracted.fullName = nameMatch[1].trim()
+  }
+
+  const addrMatch = text.match(/\b(?:my\s+address\s+is|address\s+is|i\s+live\s+in)\s+([A-Za-z0-9,\s-]{2,60}?)(?:[.,]|$)/i)
+  if (addrMatch?.[1]) {
+    extracted.address = addrMatch[1].trim()
+  }
+
+  const dobMatch = text.match(/\b(?:date\s+of\s+birth|dob)\s*(?:is|:|=)?\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4}|\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/i)
+  if (dobMatch?.[1]) {
+    extracted.dateOfBirth = dobMatch[1].trim()
+  }
+
+  return extracted
+}
+
 module.exports = {
   FORM_DEFINITIONS,
   getFormContextForLLM,
   getFieldExplanation,
   buildConsentAutofillPreview,
+  extractFormFieldsFromText,
 }

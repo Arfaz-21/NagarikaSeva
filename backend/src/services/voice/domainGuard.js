@@ -49,7 +49,34 @@ function normalizeLanguage(lang) {
   return base === 'kn' || base === 'hi' || base === 'en' ? base : 'en'
 }
 
+function detectExplicitLanguageSwitch(text) {
+  if (!text || typeof text !== 'string') return null
+  const lower = text.toLowerCase()
+
+  if (
+    /\b(speak|talk|reply|respond|answer|switch|explain)\b.*\bkannada\b|\bkannada\s+(alli|mein|me|language)\b/i.test(lower) ||
+    /ಕನ್ನಡದಲ್ಲಿ/.test(text)
+  ) {
+    return 'kn'
+  }
+  if (
+    /\b(speak|talk|reply|respond|answer|switch|explain)\b.*\bhindi\b|\bhindi\s+(mein|me|alli|language)\b/i.test(lower) ||
+    /हिंदी\s*में/.test(text)
+  ) {
+    return 'hi'
+  }
+  if (
+    /\b(speak|talk|reply|respond|answer|switch|back\s+to)\b.*\benglish\b/i.test(lower)
+  ) {
+    return 'en'
+  }
+  return null
+}
+
 function detectLanguage(text, fallback = 'en') {
+  const explicit = detectExplicitLanguageSwitch(text)
+  if (explicit) return explicit
+
   if (!text || typeof text !== 'string') return normalizeLanguage(fallback)
   if (/[\u0C80-\u0CFF]/.test(text)) return 'kn'
   if (/[\u0900-\u097F]/.test(text)) return 'hi'
@@ -139,6 +166,7 @@ function sanitizeAssistantOutput(text, lang) {
 module.exports = {
   normalizeLanguage,
   detectLanguage,
+  detectExplicitLanguageSwitch,
   sanitizeInputText,
   redactSensitiveData,
   classifyDomainIntent,

@@ -116,6 +116,7 @@ export default function VoiceChat({ floating = true }) {
             model: res.data?.model,
             sensitiveRedacted: res.data?.sensitiveRedacted,
             groundedServices: res.data?.groundedServices || [],
+            serviceGuidance: res.data?.serviceGuidance || null,
             scholarshipPreview: res.data?.scholarshipPreview || null,
             suggestedAction: res.data?.suggestedAction || null,
           }
@@ -525,6 +526,65 @@ export default function VoiceChat({ floating = true }) {
                   }`}
               >
                 <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                {!isUser && msg.serviceGuidance && (
+                  <div className="mt-3 space-y-3 text-xs">
+                    {msg.serviceGuidance.onlineSteps?.length > 0 && (
+                      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                        <div className="px-2.5 py-1.5 bg-primary-50 border-b border-primary-100 font-semibold text-primary-900">
+                          Online Application Procedure
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                              <tr className="bg-gray-50 border-b border-gray-200 text-gray-600">
+                                <th className="py-1.5 px-2 w-10">Step</th>
+                                <th className="py-1.5 px-2 w-1/3">What to do</th>
+                                <th className="py-1.5 px-2">Details</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {msg.serviceGuidance.onlineSteps.map((row) => (
+                                <tr key={row.step} className="border-b border-gray-100 last:border-0 align-top">
+                                  <td className="py-1.5 px-2 font-semibold text-primary-700">{row.step}</td>
+                                  <td className="py-1.5 px-2 font-medium text-gray-800">{row.action}</td>
+                                  <td className="py-1.5 px-2 text-gray-700">{row.details}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
+
+                    {msg.serviceGuidance.offlineSteps?.length > 0 && (
+                      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                        <div className="px-2.5 py-1.5 bg-emerald-50 border-b border-emerald-100 font-semibold text-emerald-900">
+                          Offline Application Procedure
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse text-[11px]">
+                            <thead>
+                              <tr className="bg-gray-50 border-b border-gray-200 text-gray-600">
+                                <th className="py-1.5 px-2 w-10">Step</th>
+                                <th className="py-1.5 px-2 w-1/3">What to do</th>
+                                <th className="py-1.5 px-2">Details</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {msg.serviceGuidance.offlineSteps.map((row) => (
+                                <tr key={row.step} className="border-b border-gray-100 last:border-0 align-top">
+                                  <td className="py-1.5 px-2 font-semibold text-emerald-700">{row.step}</td>
+                                  <td className="py-1.5 px-2 font-medium text-gray-800">{row.action}</td>
+                                  <td className="py-1.5 px-2 text-gray-700">{row.details}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {!isUser && Array.isArray(msg.groundedServices) && msg.groundedServices.length > 0 && (
                   <div className="mt-2 pt-2 border-t border-gray-200/80 space-y-1">
                     {msg.groundedServices.map((svc) => (
