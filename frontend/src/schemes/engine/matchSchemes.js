@@ -3,7 +3,7 @@
  *
  * Input : a wizard profile (schemes.profile.v2 shape) and the list of schemes.
  * Output: one result per in-scope scheme:
- *         { schemeId, scheme, matchPercent, status, matched[], failed[], unknown[] }
+ *         { schemeId, scheme, matchPercent, counts: { met, toCheck, failed, total }, status, matched[], failed[], unknown[] }
  */
 
 const isBlank = (v) =>
@@ -175,8 +175,14 @@ export function evaluateScheme(scheme, profile = {}) {
   const total = matched.length + failed.length + unknown.length
   const status = failed.length > 0 ? 'not_eligible' : unknown.length > 0 ? 'partial' : 'eligible'
   const matchPercent = total === 0 ? 100 : Math.round((matched.length / total) * 100)
+  const counts = {
+    met: matched.length,
+    toCheck: unknown.length,
+    failed: failed.length,
+    total
+  }
 
-  return { schemeId: scheme.id, scheme, matchPercent, status, matched, failed, unknown }
+  return { schemeId: scheme.id, scheme, matchPercent, counts, status, matched, failed, unknown }
 }
 
 const STATUS_RANK = { eligible: 0, partial: 1, not_eligible: 2 }
@@ -189,7 +195,8 @@ export function matchSchemes(profile = {}, schemes = []) {
       if (STATUS_RANK[a.status] !== STATUS_RANK[b.status]) {
         return STATUS_RANK[a.status] - STATUS_RANK[b.status]
       }
-      if (a.matchPercent !== b.matchPercent) return b.matchPercent - a.matchPercent
+      if (a.failed.length !== b.failed.length) return a.failed.length - b.failed.length
+      if (a.matched.length !== b.matched.length) return b.matched.length - a.matched.length
 
       const aOwn = a.scheme.level === 'state' && a.scheme.state === 'KA'
       const bOwn = b.scheme.level === 'state' && b.scheme.state === 'KA'

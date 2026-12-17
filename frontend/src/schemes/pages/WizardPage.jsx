@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react'
 import { useT } from '../i18n/useT'
 import { getProfile, saveProfile, resetProfile, isStepComplete } from '../services/profileStorage'
@@ -48,8 +48,14 @@ const ALL_STATES_AND_UTS = [
 export default function WizardPage() {
   const { t } = useT()
   const navigate = useNavigate()
-  const [step, setStep] = useState(1)
+  const [searchParams] = useSearchParams()
   const [profile, setProfile] = useState(getProfile())
+  const requestedStep = Number(searchParams.get('step'))
+  const initialStep =
+    requestedStep >= 1 && requestedStep <= 6 && (requestedStep === 1 || isStepComplete(requestedStep - 1, profile))
+      ? requestedStep
+      : 1
+  const [step, setStep] = useState(initialStep)
   const [incomeInput, setIncomeInput] = useState(profile.familyIncome ? String(profile.familyIncome) : '')
   const [guardianIncomeInput, setGuardianIncomeInput] = useState(profile.guardianIncome ? String(profile.guardianIncome) : '')
 
@@ -128,8 +134,8 @@ export default function WizardPage() {
             return (
               <div key={i} className="flex items-center flex-1 last:flex-none">
                 <button
-                  onClick={() => i < step && setStep(i)}
-                  disabled={i > step && !isStepComplete(i - 1, profile)}
+                  onClick={() => (i < step || isDone || (i > 1 && isStepComplete(i - 1, profile))) && setStep(i)}
+                  disabled={i > step && !isDone && !isStepComplete(i - 1, profile)}
                   className={`w-10 h-10 rounded-full font-semibold text-sm flex items-center justify-center transition-colors ${
                     isCurrent
                       ? 'bg-primary-600 text-white ring-4 ring-primary-100 shadow-sm'

@@ -1,16 +1,33 @@
 import { useEffect, useMemo, useState } from 'react'
-import { FileText, Search, AlertTriangle, ShieldCheck, X, Layers, BookmarkCheck } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import {
+  FileText,
+  Search,
+  AlertTriangle,
+  ShieldCheck,
+  X,
+  Layers,
+  BookmarkCheck,
+  ExternalLink,
+  Clock,
+  CheckSquare,
+  Globe,
+  Building2,
+} from 'lucide-react'
 import {
   certificatesFeatureAPI,
   FALLBACK_CERTIFICATES,
   FALLBACK_USER_CERTIFICATES,
-  enrichUserCertificate
+  enrichUserCertificate,
+  findMatchingCertificates,
 } from './certificateApi'
 import CertificateCard from './components/CertificateCard'
 import MyCertificatesList from './components/MyCertificatesList'
 import AddCertificateModal from './components/AddCertificateModal'
 
 function CertificateDashboard() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedDoc = searchParams.get('doc') || ''
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [certificates, setCertificates] = useState(FALLBACK_CERTIFICATES)
@@ -18,6 +35,8 @@ function CertificateDashboard() {
     FALLBACK_USER_CERTIFICATES.map(enrichUserCertificate)
   )
   const [showAddModal, setShowAddModal] = useState(false)
+  const [focusedCertificate, setFocusedCertificate] = useState(null)
+  const [popupMode, setPopupMode] = useState('online')
 
   useEffect(() => {
     let active = true
@@ -48,7 +67,39 @@ function CertificateDashboard() {
     return ['all', ...unique]
   }, [certificates])
 
+  const matchedByDoc = useMemo(
+    () => findMatchingCertificates(certificates, requestedDoc),
+    [certificates, requestedDoc]
+  )
+
+  useEffect(() => {
+    if (!requestedDoc) {
+      setFocusedCertificate(null)
+      return
+    }
+    if (matchedByDoc.length > 0) {
+      setFocusedCertificate(matchedByDoc[0])
+      setPopupMode('online')
+      setSelectedCategory('all')
+      setSearchQuery('')
+    } else {
+      setFocusedCertificate(null)
+    }
+  }, [requestedDoc, matchedByDoc])
+
+  const clearDocFocus = () => {
+    setFocusedCertificate(null)
+    if (requestedDoc) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('doc')
+      setSearchParams(next)
+    }
+  }
+
   const filteredCertificates = useMemo(() => {
+    if (requestedDoc && matchedByDoc.length > 0 && !searchQuery.trim() && selectedCategory === 'all') {
+      return matchedByDoc
+    }
     const q = searchQuery.trim().toLowerCase()
     return certificates.filter((cert) => {
       const matchesCategory =
@@ -60,7 +111,7 @@ function CertificateDashboard() {
         cert.requiredDocs.some((doc) => doc.toLowerCase().includes(q))
       return matchesCategory && matchesQuery
     })
-  }, [certificates, searchQuery, selectedCategory])
+  }, [certificates, searchQuery, selectedCategory, requestedDoc, matchedByDoc])
 
   const renewalAlerts = useMemo(
     () => userCertificates.filter((c) => c.status === 'expiring' || c.status === 'expired'),
@@ -251,6 +302,35 @@ function CertificateDashboard() {
             )}
           </div>
 
+          {requestedDoc && (
+            <div
+              className={`mb-4 p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-sm ${
+                matchedByDoc.length > 0
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  : 'bg-amber-50 border-amber-200 text-amber-900'
+              }`}
+            >
+              <div>
+                {matchedByDoc.length > 0 ? (
+                  <span>
+                    Showing application guide for <strong>&ldquo;{requestedDoc}&rdquo;</strong> — click <strong>Apply Here</strong> on the certificate below.
+                  </span>
+                ) : (
+                  <span>
+                    No specific certificate service matched <strong>&ldquo;{requestedDoc}&rdquo;</strong>. Browse all certificates below or obtain it from the issuing institution.
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={clearDocFocus}
+                className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-semibold text-gray-700 hover:bg-gray-50 whitespace-nowrap"
+              >
+                View All Certificates
+              </button>
+            </div>
+          )}
+
           <div className="space-y-4">
             {filteredCertificates.length === 0 ? (
               <div className="text-center py-10 px-4 bg-gray-50 rounded-xl border border-dashed border-gray-200">
@@ -270,13 +350,18 @@ function CertificateDashboard() {
                 </button>
               </div>
             ) : (
-              filteredCertificates.map((cert) => (
-                <CertificateCard
-                  key={cert.id}
-                  certificate={cert}
-                  onVisitSite={handleAutoTrackCertificate}
-                />
-              ))
+              filteredCertificates.map((cert) => {
+                const isDocMatch = matchedByDoc.some((m) => m.id === cert.id)
+                return (
+                  <CertificateCard
+                    key={cert.id}
+                    certificate={cert}
+                    onVisitSite={handleAutoTrackCertificate}
+                    defaultExpanded={isDocMatch}
+                    isHighlighted={isDocMatch}
+                  />
+                )
+              })
             )}
           </div>
         </div>
@@ -298,6 +383,149 @@ function CertificateDashboard() {
         onAdd={handleAddCertificate}
         certificateOptions={certificates}
       />
+
+      {/* Focused Certificate Popup (when redirected from Schemes / Govt Jobs Get Certificate) */}
+      {focusedCertificate && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+          onClick={() => setFocusedCertificate(null)}
+        >
+          <div
+            className="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-6 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex justify-between items-start gap-4">
+              <div className="space-y-1">
+                {requestedDoc && (
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 bg-white/20 rounded-full">
+                    Apply Here · Requested for {requestedDoc}
+                  </span>
+                )}
+                <h2 className="text-2xl font-bold leading-snug">{focusedCertificate.name}</h2>
+                {focusedCertificate.nameKn && (
+                  <p className="text-sm text-emerald-100">{focusedCertificate.nameKn}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setFocusedCertificate(null)}
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition-colors"
+                aria-label="Close certificate popup"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-5 flex-1">
+              <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700">
+                  <Clock className="w-4 h-4 text-emerald-600" />
+                  <span>Processing: <strong>{focusedCertificate.processingTime}</strong></span>
+                </div>
+                {focusedCertificate.validity && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <span>Validity: <strong>{focusedCertificate.validity}</strong></span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                  Documents Required to Apply
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {focusedCertificate.requiredDocs.map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-center gap-2 p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800"
+                    >
+                      <CheckSquare className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {focusedCertificate.procedure && (
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                      How to Apply
+                    </h3>
+                    <div className="inline-flex rounded-lg bg-gray-100 p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setPopupMode('online')}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
+                          popupMode === 'online'
+                            ? 'bg-white text-emerald-700 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-800'
+                        }`}
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        Online
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPopupMode('offline')}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
+                          popupMode === 'offline'
+                            ? 'bg-white text-emerald-700 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-800'
+                        }`}
+                      >
+                        <Building2 className="w-3.5 h-3.5" />
+                        Offline
+                      </button>
+                    </div>
+                  </div>
+                  <ol className="space-y-2 bg-gray-50 rounded-xl p-3.5 border border-gray-200">
+                    {(focusedCertificate.procedure[popupMode] || []).map((step, index) => (
+                      <li key={index} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                          {index + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
+
+            <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={focusedCertificate.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleAutoTrackCertificate(focusedCertificate)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all"
+              >
+                <span>Apply Here — Official Portal</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={clearDocFocus}
+                  className="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors"
+                >
+                  View All Certificates
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFocusedCertificate(null)}
+                  className="px-4 py-2.5 bg-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-300 transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

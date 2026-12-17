@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -59,6 +59,8 @@ export const certificateAPI = {
 // Schemes APIs
 export const schemesAPI = {
   getSchemes: () => api.get('/schemes'),
+  getStats: () => api.get('/schemes/stats'),
+  getFeatured: () => api.get('/schemes/featured'),
   getSchemeDetails: (id) => api.get(`/schemes/${id}`),
   submitAssessment: (data) => api.post('/schemes/assessment', data),
   getRecommendations: () => api.get('/schemes/recommendations'),

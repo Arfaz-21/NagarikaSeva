@@ -3,6 +3,7 @@ import {
   GraduationCap,
   FileText,
   Building2,
+  BriefcaseBusiness,
   ArrowRight,
   Sparkles,
   Shield,
@@ -36,6 +37,15 @@ const dashboardCards = [
     path: '/schemes',
     color: 'from-orange-500 to-red-600',
     features: ['Personalized Matches', 'Kannada Support', 'Application Tracking']
+  },
+  {
+    title: 'Government Jobs',
+    titleKn: 'ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳು',
+    description: 'Find Central and Karnataka government job recruitments',
+    icon: BriefcaseBusiness,
+    path: '/jobs',
+    color: 'from-violet-500 to-purple-700',
+    features: ['Central Jobs', 'Karnataka Jobs', 'Eligibility Check']
   }
 ]
 

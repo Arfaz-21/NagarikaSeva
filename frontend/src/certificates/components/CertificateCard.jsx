@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   FileText,
   ExternalLink,
@@ -52,14 +52,25 @@ const CERTIFICATE_ICONS = {
 
 const DEFAULT_ICON = { Icon: FileText, bg: 'bg-emerald-100', color: 'text-emerald-600' }
 
-function CertificateCard({ certificate, onVisitSite }) {
-  const [showDetails, setShowDetails] = useState(false)
+function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, isHighlighted = false }) {
+  const [showDetails, setShowDetails] = useState(defaultExpanded)
   const [procedureMode, setProcedureMode] = useState('online')
+
+  useEffect(() => {
+    if (defaultExpanded) setShowDetails(true)
+  }, [defaultExpanded])
+
   const { Icon: IconComponent, bg, color } = CERTIFICATE_ICONS[certificate.id] || DEFAULT_ICON
   const steps = certificate.procedure?.[procedureMode] || []
 
   return (
-    <div className="group p-4 sm:p-5 border border-gray-200/90 rounded-2xl hover:border-emerald-300 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 bg-white">
+    <div
+      className={`group p-4 sm:p-5 border rounded-2xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 bg-white ${
+        isHighlighted
+          ? 'border-emerald-500 ring-2 ring-emerald-200 shadow-md'
+          : 'border-gray-200/90 hover:border-emerald-300'
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3.5">
           <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm ring-1 ring-black/5`}>
@@ -92,7 +103,7 @@ function CertificateCard({ certificate, onVisitSite }) {
           className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all flex-shrink-0"
         >
           <ExternalLink className="w-4 h-4" />
-          Visit Site
+          {isHighlighted ? 'Apply Here' : 'Visit Site'}
         </a>
       </div>
 

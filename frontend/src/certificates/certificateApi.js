@@ -505,6 +505,48 @@ export function enrichUserCertificate(cert) {
   return { ...cert, status, daysLeft }
 }
 
+const DOC_KEYWORD_MAPPINGS = [
+  { keywords: ['aadhaar', 'adhar', 'uidai'], certId: 6 },
+  { keywords: ['income'], certId: 1 },
+  { keywords: ['caste', 'sc/st', 'obc', 'cat-i', 'cat1'], certId: 2 },
+  { keywords: ['pwbd', 'pwd', 'disability', 'udid'], certId: 11 },
+  { keywords: ['domicile'], certId: 3 },
+  { keywords: ['birth'], certId: 4 },
+  { keywords: ['residence', 'address proof'], certId: 5 },
+  { keywords: ['ration', 'bpl', 'antyodaya', 'aay'], certId: 7 },
+  { keywords: ['rtc', 'pahani', 'land record', 'record of rights'], certId: 8 },
+  { keywords: ['pan card', 'pan '], certId: 9 },
+  { keywords: ['driving'], certId: 10 },
+  { keywords: ['labour', 'labor', 'kbocwwb', 'construction worker'], certId: 12 },
+  { keywords: ['fruits', 'farmer id'], certId: 13 },
+  { keywords: ['voter', 'epic'], certId: 14 },
+  { keywords: ['crop survey'], certId: 15 },
+  { keywords: ['minority', 'muslim', 'christian', 'jain', 'sikh', 'buddhist', 'parsi'], certId: 16 },
+  { keywords: ['orphan'], certId: 17 },
+  { keywords: ['ews'], certId: 18 },
+]
+
+export function findMatchingCertificates(certificates = [], docQuery = '') {
+  const q = String(docQuery || '').trim().toLowerCase()
+  if (!q || !Array.isArray(certificates) || certificates.length === 0) return []
+
+  const matchedIds = new Set()
+  DOC_KEYWORD_MAPPINGS.forEach(({ keywords, certId }) => {
+    if (keywords.some((kw) => q.includes(kw))) {
+      matchedIds.add(certId)
+    }
+  })
+
+  if (matchedIds.size > 0) {
+    return certificates.filter((cert) => matchedIds.has(cert.id))
+  }
+
+  return certificates.filter((cert) => {
+    const name = cert.name.toLowerCase()
+    return name.includes(q) || q.includes(name)
+  })
+}
+
 export const certificatesFeatureAPI = {
   async getCertificates() {
     const response = await api.get('/certificates')

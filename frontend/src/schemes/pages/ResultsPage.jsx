@@ -113,21 +113,41 @@ export default function ResultsPage() {
         </div>
       )}
 
-      {/* Banner if no profile answers */}
-      {!hasAnswers && (
+      {/* Banner if no profile answers vs Update Answers header when answers exist */}
+      {!hasAnswers ? (
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <HelpCircle className="w-9 h-9 text-primary-100 flex-shrink-0" />
             <div>
-              <h3 className="text-lg font-bold">Answer a few questions to see your matches</h3>
-              <p className="text-primary-100 text-sm mt-0.5">Get personalized eligibility percentages and customized recommendations.</p>
+              <h3 className="text-lg font-bold">Discover Scholarships You're Eligible For</h3>
+              <p className="text-primary-100 text-sm mt-0.5">Answer a few simple questions to find matching government schemes.</p>
             </div>
           </div>
           <Link
             to="/schemes/find"
             className="px-5 py-2.5 bg-white text-primary-700 rounded-lg font-medium hover:bg-primary-50 transition-colors whitespace-nowrap"
           >
-            Start Wizard
+            Find Schemes for Me
+          </Link>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase px-3 py-1 bg-green-100 text-green-800 rounded-full">
+              Eligibility Results
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">
+              Matching Government Schemes
+            </h2>
+            <p className="text-gray-600 text-sm mt-1">
+              Showing {filteredSchemes.length} schemes evaluated against your saved answers.
+            </p>
+          </div>
+          <Link
+            to="/schemes/find?step=6"
+            className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition-colors whitespace-nowrap text-center"
+          >
+            Update Answers
           </Link>
         </div>
       )}
@@ -271,27 +291,44 @@ export default function ResultsPage() {
                 </div>
 
                 <div className="space-y-3 pt-3 border-t border-gray-100">
-                  {/* Match % / Eligibility Badge */}
-                  {hasAnswers && (
-                    <div>
-                      <div className="flex justify-between text-xs font-semibold mb-1">
-                        <span className={
-                          item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
-                        }>
-                          {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
-                        </span>
-                        <span className="text-gray-500">{item.matchPercent}% Match</span>
+                  {/* Eligibility Counts (met / to check / failed) */}
+                  {hasAnswers && (() => {
+                    const met = item.matched.length
+                    const toCheck = item.unknown.length
+                    const failed = item.failed.length
+                    const total = met + toCheck + failed
+                    const metPct = total === 0 ? (item.status === 'eligible' ? 100 : 0) : (met / total) * 100
+                    const checkPct = total === 0 ? 0 : (toCheck / total) * 100
+                    const failPct = total === 0 ? 0 : (failed / total) * 100
+
+                    return (
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold mb-1.5">
+                          <span className={
+                            item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
+                          }>
+                            {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
+                          </span>
+                          <span className="text-gray-600">
+                            {total === 0
+                              ? 'Open to all'
+                              : `${met} met · ${toCheck} to check · ${failed} failed`}
+                          </span>
+                        </div>
+                        <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                          {metPct > 0 && (
+                            <div className="h-full bg-green-500 transition-all duration-500" style={{ width: `${metPct}%` }} />
+                          )}
+                          {checkPct > 0 && (
+                            <div className="h-full bg-amber-400 transition-all duration-500" style={{ width: `${checkPct}%` }} />
+                          )}
+                          {failPct > 0 && (
+                            <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${failPct}%` }} />
+                          )}
+                        </div>
                       </div>
-                      <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-500 ${
-                            item.status === 'eligible' ? 'bg-green-500' : item.status === 'partial' ? 'bg-amber-500' : 'bg-red-500'
-                          }`}
-                          style={{ width: `${item.matchPercent}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
+                    )
+                  })()}
 
                   {/* Buttons */}
                   <div className="flex items-center gap-2">
@@ -589,7 +626,17 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {s.documents.map((doc, i) => {
-                    const isCert = doc.toLowerCase().includes('certificate') || doc.toLowerCase().includes('aadhaar')
+                    const lowerDoc = doc.toLowerCase()
+                    const isCert =
+                      lowerDoc.includes('certificate') ||
+                      lowerDoc.includes('aadhaar') ||
+                      lowerDoc.includes('adhar') ||
+                      lowerDoc.includes('ration') ||
+                      lowerDoc.includes('udid') ||
+                      lowerDoc.includes('pan card') ||
+                      lowerDoc.includes('rtc') ||
+                      lowerDoc.includes('fruits') ||
+                      lowerDoc.includes('voter')
                     return (
                       <div key={i} className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
                         <span className="font-bold text-gray-800">{doc}</span>
@@ -597,7 +644,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
                           <button
                             onClick={() => {
                               onClose()
-                              navigate('/certificates')
+                              navigate(`/certificates?doc=${encodeURIComponent(doc)}`)
                             }}
                             className="text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
                           >
