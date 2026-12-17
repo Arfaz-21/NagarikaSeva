@@ -2,12 +2,9 @@ const express = require('express')
 const cors = require('cors')
 const config = require('./config/env')
 const { createVoiceRouter } = require('./routes/voiceRoutes')
-const schemesRoutes = require('./routes/schemesRoutes')
 const { certificateRoutes } = require('../certificates')
 const { ScholarshipEngineAdapter } = require('./services/scholarships/scholarshipAdapter')
 const { VoiceChatService } = require('./services/voice/voiceChatService')
-const { matchSchemes } = require('./engine/matchSchemes')
-const schemesData = require('./data/schemes.json')
 
 function createApp(options = {}) {
   const app = express()
@@ -43,45 +40,6 @@ function createApp(options = {}) {
   })
 
   const scholarshipAdapter = options.scholarshipAdapter || new ScholarshipEngineAdapter()
-  if (!options.scholarshipAdapter && typeof matchSchemes === 'function' && Array.isArray(schemesData)) {
-    scholarshipAdapter.setEngine(async ({ studentProfile = {} } = {}) => {
-      const profile = {
-        state: 'KA',
-        category: studentProfile.category ? studentProfile.category.toLowerCase() : undefined,
-        annualIncome: studentProfile.annualIncome,
-        isStudent: true,
-      }
-      const scored = matchSchemes(schemesData, profile)
-      const eduMatches = scored
-        .filter((s) => s.category === 'education' || /scholarship|vidyasiri|ssp|nsp|student/i.test(`${s.name_en} ${s.tags?.join(' ')}`))
-        .slice(0, 4)
-        .map((s) => ({
-          id: s.id,
-          name: s.name_en,
-          provider: s.level === 'state' ? 'Government of Karnataka' : 'Government of India',
-          eligible: s.status !== 'not_eligible',
-          matchReasons: s.matched?.map((m) => m.criterion) || [],
-          blockers: s.failed?.map((f) => f.criterion) || [],
-          requiredDocuments: s.documents || ['Aadhaar Card', 'Income Certificate', 'Marks Card'],
-          officialWebsite: s.officialUrl || 'https://ssp.postmatric.karnataka.gov.in',
-          deadlineNote: 'Verify active academic-year deadline on the official portal.',
-          isMockData: false,
-          verificationStatus: 'schemes_dataset_80',
-        }))
-
-      const missingProfileFields = ['educationLevel', 'category', 'annualIncome', 'marksPercentage'].filter(
-        (f) => studentProfile[f] === undefined
-      )
-
-      return {
-        mode: 'connected_engine',
-        isMockData: false,
-        disclaimer: 'Matched using the integrated 80-scheme Karnataka/Central engine. Verify active deadlines on official portals.',
-        missingProfileFields,
-        matches: eduMatches,
-      }
-    })
-  }
 
   const voiceOptions = {
     ...options,
@@ -93,7 +51,6 @@ function createApp(options = {}) {
       }),
   }
 
-  app.use('/api/schemes', schemesRoutes)
   app.use('/api/voice', createVoiceRouter(voiceOptions))
   app.use('/api', certificateRoutes)
 
