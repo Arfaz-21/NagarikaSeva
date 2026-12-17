@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Building2,
   CheckCircle,
@@ -10,11 +10,20 @@ import {
   Globe,
   ExternalLink
 } from 'lucide-react'
+import { useWebsiteContext } from '../context/WebsiteContext'
 
 function SchemesDashboard() {
   const [currentStep, setCurrentStep] = useState(1)
   const [selectedOccupation, setSelectedOccupation] = useState([])
   const [showResults, setShowResults] = useState(false)
+  const { syncContext } = useWebsiteContext()
+
+  useEffect(() => {
+    syncContext({
+      activeForm: showResults ? null : 'scheme-assessment',
+      applicationStage: showResults ? 'results' : `step-${currentStep}`,
+    })
+  }, [currentStep, showResults, syncContext])
 
   const occupations = [
     { id: 'farmer', label: 'Farmer', icon: Leaf, description: 'Agricultural activities' },

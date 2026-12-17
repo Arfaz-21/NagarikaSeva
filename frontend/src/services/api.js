@@ -76,7 +76,23 @@ export const voiceAPI = {
     })
   },
   speak: (text, language) => api.post('/voice/speak', { text, language }),
-  chat: (message, context) => api.post('/voice/chat', { message, context })
+  chat: (message, context = null, options = {}) =>
+    api.post(
+      '/voice/chat',
+      {
+        message,
+        context,
+        sessionId: options.sessionId,
+        language: options.language,
+      },
+      {
+        signal: options.signal,
+        timeout: options.timeout || 70000,
+      }
+    ),
+  health: () => api.get('/voice/health', { timeout: 5000 }),
+  clearSession: (sessionId) => api.delete(`/voice/session/${encodeURIComponent(sessionId)}`),
+  findCentres: (payload) => api.post('/voice/centres', payload),
 }
 
 export default api

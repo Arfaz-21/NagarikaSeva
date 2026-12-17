@@ -1,10 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Search, FileText, ExternalLink, Plus, Calendar, AlertTriangle, CheckCircle, Clock, Building2, ArrowRight, Shield } from 'lucide-react'
 import Input from '../components/common/Input'
+import { useWebsiteContext } from '../context/WebsiteContext'
 
 function CertificateDashboard() {
   const [searchQuery, setSearchQuery] = useState('')
   const [showAddModal, setShowAddModal] = useState(false)
+  const { syncContext } = useWebsiteContext()
+
+  useEffect(() => {
+    const onOpenService = (e) => {
+      if (e?.detail?.searchQuery) {
+        setSearchQuery(e.detail.searchQuery)
+      }
+    }
+    const onOpenForm = (e) => {
+      if (e?.detail?.formId === 'add-certificate') {
+        setShowAddModal(true)
+        syncContext({ activeForm: 'add-certificate' })
+      }
+    }
+    window.addEventListener('jansetu:open-service', onOpenService)
+    window.addEventListener('jansetu:open-form', onOpenForm)
+    return () => {
+      window.removeEventListener('jansetu:open-service', onOpenService)
+      window.removeEventListener('jansetu:open-form', onOpenForm)
+    }
+  }, [syncContext])
 
   const certificates = [
     {
@@ -88,14 +110,31 @@ function CertificateDashboard() {
         <Input
           label="Search for certificates (e.g., Income, Caste, Birth)..."
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => {
+            setSearchQuery(e.target.value)
+            syncContext({ searchFilters: { query: e.target.value } })
+          }}
+          onFocus={() =>
+            syncContext({
+              currentField: 'certificate-search',
+              currentFieldLabel: 'Certificate Search',
+            })
+          }
           placeholder="Search..."
         />
 
         {/* Certificate Cards */}
         <div className="space-y-4">
           {filteredCertificates.map((cert) => (
-            <div key={cert.id} className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:shadow-md transition-all">
+            <div
+              key={cert.id}
+              onClick={() =>
+                syncContext({
+                  selectedCertificate: { id: cert.id, name: cert.name },
+                })
+              }
+              className="p-4 border border-gray-200 rounded-lg hover:border-primary-300 hover:shadow-md transition-all cursor-pointer"
+            >
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -197,9 +236,41 @@ function CertificateDashboard() {
             <p className="text-gray-500 text-sm mb-4">
               Add a new certificate to track expiry and get renewal reminders.
             </p>
-            <Input label="Certificate Number" placeholder="e.g., INC-2026-12345" />
-            <Input label="Issue Date" type="date" placeholder="2026-01-15" />
-            <Input label="Expiry Date" type="date" placeholder="2026-07-15" />
+            <Input
+              label="Certificate Number"
+              placeholder="e.g., INC-2026-12345"
+              onFocus={() =>
+                syncContext({
+                  activeForm: 'add-certificate',
+                  currentField: 'certificateNumber',
+                  currentFieldLabel: 'Certificate Number',
+                })
+              }
+            />
+            <Input
+              label="Issue Date"
+              type="date"
+              placeholder="2026-01-15"
+              onFocus={() =>
+                syncContext({
+                  activeForm: 'add-certificate',
+                  currentField: 'issueDate',
+                  currentFieldLabel: 'Issue Date',
+                })
+              }
+            />
+            <Input
+              label="Expiry Date"
+              type="date"
+              placeholder="2026-07-15"
+              onFocus={() =>
+                syncContext({
+                  activeForm: 'add-certificate',
+                  currentField: 'expiryDate',
+                  currentFieldLabel: 'Expiry Date',
+                })
+              }
+            />
             <button
               onClick={() => setShowAddModal(false)}
               className="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
