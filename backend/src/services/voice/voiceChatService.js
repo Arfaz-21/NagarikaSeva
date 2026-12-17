@@ -323,6 +323,48 @@ class VoiceChatService {
 
     const formText = getFormContextForLLM(safeContext?.activeForm, safeContext?.currentField)
 
+    const deterministicCandidate = resolveActionIntent(safeUserText, {
+      matchedServices,
+      scholarshipResult,
+      pageContext: safeContext,
+    })
+
+    // Fast-path pure navigation commands (<50ms) for snappy live-demo responsiveness
+    if (deterministicCandidate?.type === 'NAVIGATE') {
+      const navValidation = validateSuggestedAction(deterministicCandidate, {
+        serviceKnowledge: this.serviceKnowledge,
+        scholarshipAdapter: this.scholarshipAdapter,
+      })
+      if (navValidation.valid) {
+        const navLabels = {
+          '/': { en: 'Opening the Home page.', kn: 'ಮುಖಪುಟವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'होम पेज खोला जा रहा है।' },
+          '/scholarship': { en: 'Opening the Scholarships dashboard.', kn: 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'छात्रवृत्ति डैशबोर्ड खोला जा रहा है।' },
+          '/certificates': { en: 'Opening the Certificates dashboard.', kn: 'ಪ್ರಮಾಣಪತ್ರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'प्रमाणपत्र डैशबोर्ड खोला जा रहा है।' },
+          '/schemes': { en: 'Opening the Government Schemes dashboard.', kn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'सरकारी योजना डैशबोर्ड खोला जा रहा है।' },
+        }
+        const quickReply = navLabels[navValidation.action.payload.route]?.[activeLang] || 'Opening that page now.'
+        this.sessionStore.appendTurn(session.id, safeUserText, quickReply, {
+          language: activeLang,
+          topic: nextTopic,
+          pageContext: safeContext,
+        })
+        return {
+          reply: quickReply,
+          answer: quickReply,
+          language: activeLang,
+          sessionId: session.id,
+          provider: 'fast-action',
+          model: null,
+          domainStatus: 'allowed',
+          sensitiveRedacted: redactedCount > 0,
+          groundedServices,
+          scholarshipPreview: null,
+          suggestedAction: navValidation.action,
+          actionValidation: { valid: true },
+        }
+      }
+    }
+
     const systemPrompt = buildSystemPrompt({
       language: activeLang,
       currentTopic: nextTopic,
@@ -340,12 +382,6 @@ class VoiceChatService {
 
     const llmResult = await this.llmProvider.chat({ messages, signal })
     const finalReply = sanitizeAssistantOutput(llmResult.content, activeLang)
-
-    const deterministicCandidate = resolveActionIntent(safeUserText, {
-      matchedServices,
-      scholarshipResult,
-      pageContext: safeContext,
-    })
 
     const candidateAction = deterministicCandidate || llmResult.rawAction || null
     let suggestedAction = null
