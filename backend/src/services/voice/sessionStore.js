@@ -29,6 +29,7 @@ class VoiceSessionStore {
         language: 'en',
         currentTopic: null,
         pageContext: null,
+        formDraft: {},
         history: [],
         createdAt: now,
         updatedAt: now,

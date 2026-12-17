@@ -539,6 +539,9 @@ export class VoiceSessionManager {
 
       const replyText = typeof reply === 'string' ? reply : reply?.text || reply?.reply || ''
       const replyLang = normalizeLanguageCode(reply?.language || detectedLang)
+      if (replyLang !== this.language) {
+        this.language = replyLang
+      }
       const isPreview = typeof reply === 'object' ? Boolean(reply?.isPreview) : false
       const modelName = typeof reply === 'object' ? reply?.model : null
 
@@ -581,6 +584,7 @@ export class VoiceSessionManager {
           isPreview,
           model: modelName,
           groundedServices: Array.isArray(reply?.groundedServices) ? reply.groundedServices : [],
+          serviceGuidance: reply?.serviceGuidance || null,
           scholarshipPreview: reply?.scholarshipPreview || null,
           actionResult,
           timestamp: this._formatTime(),

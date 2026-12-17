@@ -3,7 +3,7 @@ const { VoiceSessionStore } = require('./sessionStore')
 const { ServiceKnowledgeRepository } = require('../knowledge/serviceKnowledgeRepository')
 const { ScholarshipEngineAdapter, sanitizeStudentProfile } = require('../scholarships/scholarshipAdapter')
 const { validateSuggestedAction } = require('./actionValidator')
-const { getFormContextForLLM, getFieldExplanation, buildConsentAutofillPreview } = require('./formKnowledge')
+const { getFormContextForLLM, getFieldExplanation, buildConsentAutofillPreview, extractFormFieldsFromText } = require('./formKnowledge')
 const {
   classifyDomainIntent,
   detectLanguage,
@@ -18,6 +18,36 @@ const LANGUAGE_INSTRUCTIONS = {
   en: 'Respond strictly in clear, natural English.',
   kn: 'Respond strictly in natural Kannada (ಕನ್ನಡ script ONLY — do not reply in English). Keep government terms clear.',
   hi: 'Respond strictly in natural Hindi (देवनागरी script ONLY — do not reply in English). Keep government terms clear.',
+}
+
+function buildServiceGuidanceTables(service) {
+  if (!service) return null
+  const toRows = (steps = []) =>
+    steps.map((detail, idx) => {
+      const colonIdx = detail.indexOf(':')
+      const shortTitle =
+        colonIdx > 0 && colonIdx < 45
+          ? detail.slice(0, colonIdx).trim()
+          : detail.split(/[.,]/)[0].trim().slice(0, 42)
+      return {
+        step: idx + 1,
+        action: shortTitle || `Step ${idx + 1}`,
+        details: detail,
+      }
+    })
+
+  return {
+    id: service.id,
+    serviceName: service.serviceName,
+    responsibleDepartment: service.responsibleDepartment,
+    officialWebsite: service.officialWebsite,
+    alternatePortal: service.alternatePortal,
+    requiredDocuments: service.requiredDocuments || [],
+    onlineSteps: toRows(service.onlineProcedure || []),
+    offlineSteps: toRows(service.offlineProcedure || []),
+    feesNote: service.applicableFees?.summary || 'Verify current fee on the official portal.',
+    processingNote: service.processingTime?.summary || 'Verify current processing time on the official portal.',
+  }
 }
 
 function inferTopic(text, previousTopic, pageContext) {
@@ -340,9 +370,18 @@ class VoiceChatService {
     const { text: safeUserText, redactedCount } = redactSensitiveData(sanitized)
     const session = this.sessionStore.getOrCreate(sessionId)
     const requestedLang = normalizeLanguage(language || session.language)
-    const activeLang = detectLanguage(safeUserText, requestedLang)
+    const activeLang = detectLanguage(safeUserText, session.languageLocked ? session.language : requestedLang)
+    if (detectLanguage(safeUserText, null) !== null && activeLang !== session.language) {
+      session.language = activeLang
+      session.languageLocked = true
+    }
     const safeContext = sanitizeContext(context) || session.pageContext
     const nextTopic = inferTopic(safeUserText, session.currentTopic, safeContext)
+
+    const extractedFormFields = extractFormFieldsFromText(safeUserText)
+    if (Object.keys(extractedFormFields).length > 0) {
+      session.formDraft = { ...(session.formDraft || {}), ...extractedFormFields }
+    }
 
     const domainCheck = classifyDomainIntent(safeUserText, {
       hasActiveTopic: Boolean(session.currentTopic || session.history.length > 0),
@@ -431,7 +470,8 @@ class VoiceChatService {
 
     if (/\b(autofill|fill\s+(the\s+)?details|fill\s+what\s+you\s+know|populate\s+form)\b/i.test(safeUserText)) {
       const targetFormId = safeContext?.activeForm || (safeContext?.page === '/certificates' ? 'add-certificate' : 'scheme-assessment')
-      const preview = buildConsentAutofillPreview(targetFormId, safeContext?.profile || {})
+      const mergedProfile = { ...(session.formDraft || {}), ...(safeContext?.profile || {}) }
+      const preview = buildConsentAutofillPreview(targetFormId, mergedProfile)
       const previewValidation = validateSuggestedAction(
         {
           type: 'PREVIEW_AUTOFILL',
@@ -589,6 +629,11 @@ class VoiceChatService {
       pageContext: safeContext,
     })
 
+    const wantsProcedureTables =
+      matchedServices.length > 0 &&
+      /\b(how\s+(can|do|to)\s+(i\s+)?apply|procedure|steps|online|offline|process)\b/i.test(safeUserText)
+    const serviceGuidance = wantsProcedureTables ? buildServiceGuidanceTables(matchedServices[0]) : null
+
     return {
       reply: finalReply,
       answer: finalReply,
@@ -599,6 +644,7 @@ class VoiceChatService {
       domainStatus: 'allowed',
       sensitiveRedacted: redactedCount > 0,
       groundedServices,
+      serviceGuidance,
       scholarshipPreview: scholarshipResult
         ? {
           mode: scholarshipResult.mode,

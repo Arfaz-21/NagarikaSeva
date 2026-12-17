@@ -9,6 +9,7 @@ import { VOICE_LANGUAGES } from './voiceConfig.js'
 export class SpeechSynthesisProvider {
   constructor() {
     this.activeToken = 0
+    this.currentUtterance = null
     this.watchdogTimer = null
     this.voiceListeners = new Set()
     this._boundVoicesChanged = () => {
@@ -148,6 +149,7 @@ export class SpeechSynthesisProvider {
       }
 
       const utterance = new window.SpeechSynthesisUtterance(chunks[chunkIndex])
+      this.currentUtterance = utterance
       utterance.lang = voiceInfo.voice?.lang || langMeta.bcp47
       if (voiceInfo.voice) {
         utterance.voice = voiceInfo.voice
@@ -166,6 +168,7 @@ export class SpeechSynthesisProvider {
 
       utterance.onend = () => {
         if (this.activeToken !== token) return
+        if (this.currentUtterance === utterance) this.currentUtterance = null
         chunkIndex += 1
         speakNext()
       }
@@ -201,6 +204,7 @@ export class SpeechSynthesisProvider {
 
   cancel() {
     this.activeToken += 1
+    this.currentUtterance = null
     this._clearWatchdog()
     if (SpeechSynthesisProvider.isSupported()) {
       try {

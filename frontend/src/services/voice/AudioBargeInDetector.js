@@ -6,10 +6,10 @@
 
 export class AudioBargeInDetector {
   constructor({
-    rmsThreshold = 0.05,
-    consecutiveFramesRequired = 2,
-    gracePeriodMs = 250,
-    pollIntervalMs = 40,
+    rmsThreshold = 0.12,
+    consecutiveFramesRequired = 5,
+    gracePeriodMs = 700,
+    pollIntervalMs = 50,
   } = {}) {
     this.rmsThreshold = rmsThreshold
     this.consecutiveFramesRequired = consecutiveFramesRequired
