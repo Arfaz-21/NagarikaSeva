@@ -51,7 +51,8 @@ A 6-step guided questionnaire (`schemes.profile.v2` in `profileStorage.js`) with
 ### 3. Scheme Results & Details Modal (`/schemes/results` — `ResultsPage.jsx`)
 - **Search & Multi-Filter Bar**: Filter by keyword, Level, Category, Ministry, Sort, and toggle **Show not eligible schemes** (12 cards per page).
 - **Eligibility Cards**: Shows Central/Karnataka badge, category, ministry, benefits summary, **Eligible / Partially Eligible / Not Eligible** status with transparent **`met / to check / failed`** criterion counts and a 3-color indicator bar (so unknown criteria are shown as *to check* rather than failed misses), **View Details**, and **Apply**.
-- **4-Tab Scheme Details Modal**: **Overview**, **Eligibility** (Matched / Failed / Unknown criteria), **Documents** (`Get Certificate →` link to `/certificates`), and **Apply**.
+- **4-Tab Scheme Details Modal**: **Overview**, **Eligibility** (Matched / Failed / Unknown criteria), **Documents** (`Get Certificate →` redirects to `/certificates?doc=<name>` with that certificate's guide popup), and **Apply**.
+- **Update Answers**: Clicking **Update Answers** at the top of `/schemes/results` reopens `/schemes/find?step=6` (or any completed step dot) with saved answers preserved so criteria can be modified anytime.
 
 ---
 
@@ -71,7 +72,7 @@ Clicking **Government Job** in the sidebar or **Open Dashboard →** on the Home
 ### 2. Tabbed Job Details Modal (`JobDetailsModal.jsx`)
 - **Overview**: Posts & Vacancies (rowwise), Expected Salary / Stipend (rowwise), Open & Close Dates, Apply Mode & Fee, and Selection Process.
 - **Qualification & Age Limit**: Educational qualification summary, minimum level, age range, cutoff date, and category-wise relaxations.
-- **Required Documents**: Document checklist with **Get Certificate →** links to `/certificates`.
+- **Required Documents**: Document checklist with **Get Certificate →** links navigating to `/certificates?doc=<name>` so the matching certificate popup and **Apply Here** guide open directly.
 - **How to Apply**: Step-by-step instructions plus official portal/notification footer links.
 
 ### 3. Step-by-Step Job Eligibility Checker (`/jobs/eligibility` → `/jobs/results`)
@@ -83,6 +84,16 @@ Clicking **Government Job** in the sidebar or **Open Dashboard →** on the Home
 6. **Review & Matching Results**: Summary review with edit links leading to `/jobs/results` with active/expired date filtering.
 
 All notification and application URLs use `https://` and are validated against `frontend/src/jobs/config/officialDomains.js`.
+
+---
+
+## Module 3: Certificates & Document Redirects (`frontend/src/certificates/` + `backend/certificates/`)
+
+Clicking **Certificates** in the sidebar or **Get Certificate →** inside any Scheme or Govt Exam opens the **Certificate Dashboard** (`/certificates`).
+
+- **Deep-Linked Document Guide (`?doc=<name>`)**: Navigating from a required document (e.g., *Aadhaar Card*, *Income Certificate*, *Caste Certificate*, *PwBD / Disability Certificate*, *Ration Card*, *Domicile*) automatically matches the catalog service via `findMatchingCertificates()`, pops open its **Application Guide Modal** with Online/Offline steps and an **Apply Here — Official Portal** button, and highlights/expands the matching card.
+- **18 Government Certificate & ID Services**: Bilingual names (English + ಕನ್ನಡ), processing times, validity, required document lists, and step-by-step online/offline procedures with local fallback data (`FALLBACK_CERTIFICATES`) when offline.
+- **Renewal Tracking**: Tracks user certificates (`MyCertificatesList`), highlights expiring/expired certificates (`<= 30 days`), auto-tracks certificates when visiting portals, and lets users add/delete tracked certificates (`AddCertificateModal`).
 
 ---
 
@@ -119,10 +130,17 @@ NagarikaSeva/
 │   │   │   ├── pages/               # JobsHome, JobsDashboard, EligibilityChooser, JobsResults, JobsTracker
 │   │   │   ├── scripts/             # validateJobs.js
 │   │   │   └── services/            # jobsService.js, jobsApi.js, profileStorage.js, trackerService.js
-│   │   ├── services/api.js          # Axios API client
-│   │   └── App.jsx                  # Router configuration (/schemes/* & /jobs/*)
+│   │   ├── certificates/            # Certificates UI, fallback catalog, & tracking modals
+│   │   │   ├── components/          # CertificateCard, MyCertificatesList, AddCertificateModal
+│   │   │   ├── CertificateDashboard.jsx
+│   │   │   └── certificateApi.js    # API client, offline fallback, & ?doc= matcher
+│   │   ├── services/api.js          # Axios API client (http://localhost:3000/api)
+│   │   └── App.jsx                  # Router configuration (/schemes/*, /jobs/*, /certificates)
 │   └── package.json
-├── backend/                         # Shared backend workspace package manifest
+├── backend/                         # Express API server for Certificates
+│   ├── certificates/                # certificateData, certificateController, certificateRoutes
+│   ├── src/server.js                # Express server (port 3000, /api/certificates & /api/user-certificates)
+│   └── package.json
 ├── docs/
 │   └── API_DOCUMENTATION.md         # REST API contract reference
 ├── CLAUDE.md                        # Project context summary
@@ -139,7 +157,15 @@ cd frontend
 npm install
 npm run dev
 ```
-Runs at `http://localhost:5173`.
+Runs at `http://localhost:5173` (Schemes, Govt Exams, and Certificates offline fallback work immediately).
+
+### Certificates Backend Setup (Optional — for persistent API tracking)
+```bash
+cd backend
+npm install
+npm start
+```
+Runs at `http://localhost:3000` (`/api/health`, `/api/certificates`, `/api/certificates/search`, `/api/user-certificates`).
 
 ### Validation, Tests & Production Build
 ```bash

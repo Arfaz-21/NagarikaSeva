@@ -282,7 +282,7 @@ export default function JobDetailsModal({ job, onClose }) {
                         type="button"
                         onClick={() => {
                           onClose?.()
-                          navigate('/certificates')
+                          navigate(`/certificates?doc=${encodeURIComponent(doc)}`)
                         }}
                         className="text-primary-700 bg-primary-50 hover:bg-primary-100 px-2.5 py-1 rounded-md font-semibold whitespace-nowrap"
                       >
