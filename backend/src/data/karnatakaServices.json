@@ -1,0 +1,290 @@
+[
+  {
+    "id": "income-certificate",
+    "serviceName": "Income Certificate",
+    "localizedNames": {
+      "en": "Income Certificate",
+      "kn": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+      "hi": "आय प्रमाणपत्र"
+    },
+    "aliases": [
+      "income certificate",
+      "income",
+      "annual income certificate",
+      "aadaaya pramaanapatra",
+      "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+      "ಆದಾಯ",
+      "आय प्रमाणपत्र",
+      "इनकम सर्टिफिकेट",
+      "आय"
+    ],
+    "category": "Revenue Certificate",
+    "description": "Official certificate issued by the Revenue Department, Government of Karnataka certifying annual family income for scholarships, fee concessions, and welfare schemes.",
+    "eligibility": [
+      "Resident of Karnataka applying individually or through parent/guardian (for students/minors).",
+      "Annual family income must fall within the limit required by the target scheme or scholarship (verify scheme-specific income ceiling separately)."
+    ],
+    "requiredDocuments": [
+      "Proof of Identity (such as Aadhaar Card or Voter ID)",
+      "Proof of Address / Residence (such as Ration Card, Aadhaar Card, or utility bill)",
+      "Income proof / declaration (salary slip, employer certificate, IT return, or self-declaration affidavit of family income; land/RTC details if agricultural income applies)",
+      "Passport-size photograph and signed application / self-declaration form"
+    ],
+    "onlineProcedure": [
+      "Visit the official Karnataka Nadakacheri (Atalji Janasnehi Kendra) portal (nadakacheri.karnataka.gov.in) or Seva Sindhu portal (sevasindhu.karnataka.gov.in).",
+      "Log in using your mobile number and OTP verification (or citizen account).",
+      "Select 'Income Certificate' under online services, fill in personal, family, and income details, and upload scanned supporting documents.",
+      "Pay the applicable government processing fee online and save the acknowledgement (RD) number.",
+      "Track application status online using the acknowledgement number and download the digitally signed certificate once approved."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Nadakacheri (Atalji Janasnehi Kendra), Grama One, Karnataka One, Bangalore One, or Bapuji Seva Kendra.",
+      "Request and fill out the Income Certificate application form with self-declaration details.",
+      "Attach self-attested copies of identity, address, and income proof documents.",
+      "Pay the applicable fee at the counter and collect the acknowledgement (RD) receipt to track status."
+    ],
+    "officialWebsite": "https://nadakacheri.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Revenue Department, Government of Karnataka (Atalji Janasnehi Kendra / Tahsildar)",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal government/service-centre fee applies; verify the exact current fee on Nadakacheri or Seva Sindhu before payment."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Processed under Karnataka Sakala timelines after Village Accountant/Revenue Inspector verification; verify current SLA days on Nadakacheri/Sakala."
+    },
+    "importantConditions": [
+      "Validity period depends on Karnataka government norms and scheme rules (often limited validity for income certificates; check your target scholarship's validity requirement).",
+      "Providing false income details can lead to rejection or cancellation."
+    ],
+    "frequentlyAskedQuestions": [
+      {
+        "question": "Where can I track my Karnataka Income Certificate application?",
+        "answer": "Use your acknowledgement (RD) number on the Nadakacheri Application Status page or Seva Sindhu portal."
+      },
+      {
+        "question": "Can I apply offline if I do not have internet access?",
+        "answer": "Yes, you can apply in person at your nearest Nadakacheri, Grama One, Karnataka One, or Bangalore One centre."
+      }
+    ],
+    "sourceUrls": [
+      "https://nadakacheri.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-10",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Karnataka portals (Nadakacheri / Seva Sindhu) confirmed. Exact current fee amounts, Sakala SLA days, and district-specific document variations must be verified directly on the official portal."
+  },
+  {
+    "id": "caste-certificate",
+    "serviceName": "Caste Certificate",
+    "localizedNames": {
+      "en": "Caste Certificate",
+      "kn": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+      "hi": "जाति प्रमाणपत्र"
+    },
+    "aliases": [
+      "caste certificate",
+      "caste",
+      "jaati pramaanapatra",
+      "sc st obc certificate",
+      "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+      "ಜಾತಿ",
+      "जाति प्रमाणपत्र",
+      "कास्ट सर्टिफिकेट",
+      "जाति"
+    ],
+    "category": "Revenue Certificate",
+    "description": "Official certificate issued by the Revenue Department, Government of Karnataka certifying an applicant's caste/category (SC, ST, or OBC categories) for educational reservations and scholarships.",
+    "eligibility": [
+      "Applicant must be a resident of Karnataka belonging to a recognized Scheduled Caste, Scheduled Tribe, or Backward Class category listed by the Government of Karnataka."
+    ],
+    "requiredDocuments": [
+      "Proof of Identity (such as Aadhaar Card or Voter ID)",
+      "Proof of Address / Residence (such as Ration Card or utility bill)",
+      "School Transfer Certificate (TC) or School Study Certificate mentioning caste",
+      "Parents' or family member's Caste Certificate / school record showing caste (where available)",
+      "Signed self-declaration / application form"
+    ],
+    "onlineProcedure": [
+      "Open the official Karnataka Nadakacheri portal (nadakacheri.karnataka.gov.in) or Seva Sindhu (sevasindhu.karnataka.gov.in).",
+      "Log in via citizen OTP login and select 'Caste Certificate' (or combined Caste & Income Certificate where applicable).",
+      "Enter applicant, parent, and caste category details accurately and upload required supporting documents.",
+      "Pay the applicable fee online and note your acknowledgement (RD) number to track approval."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Nadakacheri, Grama One, Karnataka One, Bangalore One, or Bapuji Seva Kendra.",
+      "Submit the completed Caste Certificate application with copies of ID, address proof, school record, and parent caste proof.",
+      "Collect the acknowledgement receipt and wait for Revenue Inspector / Tahsildar verification."
+    ],
+    "officialWebsite": "https://nadakacheri.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Revenue Department, Government of Karnataka (Atalji Janasnehi Kendra / Tahsildar)",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal government/centre fee applies; verify the exact current fee on Nadakacheri or Seva Sindhu."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Subject to revenue field verification and Karnataka Sakala timelines; verify current days on the official portal."
+    },
+    "importantConditions": [
+      "For many Karnataka OBC scholarships, a combined Caste and Income Certificate may be required—check your scholarship guidelines (SSP/NSP).",
+      "Ensure spelling of name and caste matches school and Aadhaar records."
+    ],
+    "frequentlyAskedQuestions": [
+      {
+        "question": "Is a parent's caste certificate needed?",
+        "answer": "Providing a parent's caste certificate or school record showing caste helps speed up revenue verification, though local field verification may apply."
+      }
+    ],
+    "sourceUrls": [
+      "https://nadakacheri.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-10",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Karnataka portals confirmed. Exact current fee amounts, Sakala SLA days, and category-specific validity rules must be verified on Nadakacheri/Seva Sindhu."
+  },
+  {
+    "id": "residence-certificate",
+    "serviceName": "Residence Certificate",
+    "localizedNames": {
+      "en": "Residence Certificate",
+      "kn": "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ",
+      "hi": "निवास प्रमाणपत्र"
+    },
+    "aliases": [
+      "residence certificate",
+      "domicile certificate",
+      "residence",
+      "domicile",
+      "vaasasthala pramaanapatra",
+      "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ",
+      "ನಿವಾಸ ಪ್ರಮಾಣಪತ್ರ",
+      "निवास प्रमाणपत्र",
+      "डोमिसाइल"
+    ],
+    "category": "Revenue Certificate",
+    "description": "Official certificate issued by the Revenue Department, Government of Karnataka confirming an applicant's continuous residence in a locality/Karnataka for state-quota admissions, scholarships, and schemes.",
+    "eligibility": [
+      "Applicant must reside at the stated Karnataka address for the minimum period required under Karnataka domicile/residence rules (verify specific years required by your scholarship or admission authority)."
+    ],
+    "requiredDocuments": [
+      "Proof of Identity (such as Aadhaar Card or Voter ID)",
+      "Proof of Residence / Address (such as Ration Card, Voter ID, electricity/water bill, or registered rental/property record)",
+      "School study certificate or local residence proof (if applying as a student)",
+      "Signed application / self-declaration form"
+    ],
+    "onlineProcedure": [
+      "Go to Nadakacheri (nadakacheri.karnataka.gov.in) or Seva Sindhu (sevasindhu.karnataka.gov.in) and log in with mobile OTP.",
+      "Choose 'Residence Certificate' (or Domicile Certificate, depending on your need) from online services.",
+      "Fill in address history and personal details, upload supporting address/identity proofs, pay the fee, and save the acknowledgement (RD) number."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Nadakacheri, Grama One, Karnataka One, Bangalore One, or Bapuji Seva Kendra.",
+      "Submit the Residence Certificate form with address and identity proofs and retain the acknowledgement receipt."
+    ],
+    "officialWebsite": "https://nadakacheri.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Revenue Department, Government of Karnataka (Atalji Janasnehi Kendra / Tahsildar)",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal government/service-centre fee applies; confirm exact current fee on Nadakacheri or Seva Sindhu."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Subject to revenue verification and Sakala service timelines; check current processing days on the official portal."
+    },
+    "importantConditions": [
+      "Residence Certificate (local address) and Domicile Certificate (multi-year Karnataka domicile) can have distinct eligibility rules—verify which one your scholarship or college requires."
+    ],
+    "frequentlyAskedQuestions": [
+      {
+        "question": "Is Residence Certificate the same as Domicile Certificate?",
+        "answer": "They serve similar purposes, but some admissions or scholarships specifically require multi-year Karnataka domicile proof. Check your target form's exact requirement."
+      }
+    ],
+    "sourceUrls": [
+      "https://nadakacheri.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-10",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Karnataka portals confirmed. Exact current fee amounts, Sakala SLA days, and minimum residency years for specific quotas must be verified on official portals."
+  },
+  {
+    "id": "ews-certificate",
+    "serviceName": "EWS Certificate",
+    "localizedNames": {
+      "en": "EWS Certificate (Income & Asset Certificate)",
+      "kn": "ಆರ್ಥಿಕವಾಗಿ ಹಿಂದುಳಿದ ವರ್ಗದ ಪ್ರಮಾಣಪತ್ರ (EWS)",
+      "hi": "ईडब्ल्यूएस प्रमाणपत्र (EWS)"
+    },
+    "aliases": [
+      "ews certificate",
+      "ews",
+      "economically weaker section",
+      "income and asset certificate",
+      "ಇಡಬ್ಲ್ಯೂಎಸ್",
+      "ಆರ್ಥಿಕವಾಗಿ ಹಿಂದುಳಿದ",
+      "ईडब्ल्यूएस",
+      "आर्थिक रूप से कमजोर"
+    ],
+    "category": "Revenue Certificate",
+    "description": "Income and Asset Certificate for Economically Weaker Sections (EWS) issued in Karnataka for applicants in the general/unreserved category seeking EWS reservations in education or government opportunities.",
+    "eligibility": [
+      "Applicant must not belong to SC, ST, or OBC reservation categories.",
+      "Family gross annual income and family land/residential asset holdings must satisfy current central/state EWS limits (verify current income and property thresholds on Nadakacheri or official government notifications)."
+    ],
+    "requiredDocuments": [
+      "Proof of Identity (Aadhaar Card, PAN Card, or Voter ID)",
+      "Proof of Address / Residence (Ration Card, Aadhaar, or utility bill)",
+      "Proof of family income from all sources (salary slips, IT returns, or income declaration)",
+      "Property / land holding records (e.g., RTC/Pahani, municipal property tax/khata details) and signed asset self-declaration",
+      "Passport-size photograph and application form"
+    ],
+    "onlineProcedure": [
+      "Visit Nadakacheri (nadakacheri.karnataka.gov.in) or Seva Sindhu (sevasindhu.karnataka.gov.in) and sign in via mobile OTP.",
+      "Select 'Income and Asset Certificate (EWS)' under online services.",
+      "Enter family income, agricultural land, and residential property details accurately, upload supporting documents, pay the applicable fee, and save the acknowledgement (RD) number."
+    ],
+    "offlineProcedure": [
+      "Visit your nearest Nadakacheri, Grama One, Karnataka One, or Bangalore One centre.",
+      "Submit the EWS application form along with income, identity, address, and property/land records and collect the acknowledgement receipt."
+    ],
+    "officialWebsite": "https://nadakacheri.karnataka.gov.in",
+    "alternatePortal": "https://sevasindhu.karnataka.gov.in",
+    "responsibleDepartment": "Revenue Department, Government of Karnataka (Atalji Janasnehi Kendra / Tahsildar)",
+    "applicableFees": {
+      "status": "unverified_dynamic",
+      "summary": "Nominal government/service-centre fee applies; verify the exact current fee on Nadakacheri or Seva Sindhu."
+    },
+    "processingTime": {
+      "status": "unverified_dynamic",
+      "summary": "Requires revenue verification of both income and assets; confirm current processing time on Nadakacheri."
+    },
+    "importantConditions": [
+      "Eligibility depends on both family income and family asset limits across India, not income alone.",
+      "EWS certificates are typically valid for a specific financial/assessment year—check validity before applying for admissions or scholarships."
+    ],
+    "frequentlyAskedQuestions": [
+      {
+        "question": "Can an OBC/SC/ST student apply for an EWS certificate?",
+        "answer": "No. EWS reservation is intended for applicants not covered under SC, ST, or OBC reservation categories."
+      }
+    ],
+    "sourceUrls": [
+      "https://nadakacheri.karnataka.gov.in",
+      "https://sevasindhu.karnataka.gov.in"
+    ],
+    "lastVerificationDate": "2026-12-10",
+    "verificationStatus": "partially_verified",
+    "unverifiedFields": ["applicableFees", "processingTime"],
+    "verificationNotes": "Official Karnataka portals confirmed. Exact current fee, processing days, and latest EWS income/asset limits must be verified on Nadakacheri or official Government of Karnataka notifications."
+  }
+]

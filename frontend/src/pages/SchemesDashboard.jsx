@@ -1,11 +1,7 @@
 import { Outlet } from 'react-router-dom'
 
 function SchemesDashboard() {
-  return (
-    <div className="schemes-module">
-      <Outlet />
-    </div>
-  )
+  return <Outlet />
 }
 
 export default SchemesDashboard

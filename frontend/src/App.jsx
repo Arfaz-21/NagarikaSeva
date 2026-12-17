@@ -8,22 +8,25 @@ import ExplorePage from './schemes/pages/ExplorePage'
 import WizardPage from './schemes/pages/WizardPage'
 import ResultsPage from './schemes/pages/ResultsPage'
 import TrackerPage from './schemes/pages/TrackerPage'
+import { WebsiteProvider } from './context/WebsiteContext'
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="scholarship" element={<ScholarshipDashboard />} />
-        <Route path="certificates" element={<CertificateDashboard />} />
-        <Route path="schemes" element={<SchemesDashboard />}>
-          <Route index element={<ExplorePage />} />
-          <Route path="find" element={<WizardPage />} />
-          <Route path="results" element={<ResultsPage />} />
-          <Route path="tracker" element={<TrackerPage />} />
+    <WebsiteProvider>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="scholarship" element={<ScholarshipDashboard />} />
+          <Route path="certificates" element={<CertificateDashboard />} />
+          <Route path="schemes" element={<SchemesDashboard />}>
+            <Route index element={<ExplorePage />} />
+            <Route path="find" element={<WizardPage />} />
+            <Route path="results" element={<ResultsPage />} />
+            <Route path="tracker" element={<TrackerPage />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </WebsiteProvider>
   )
 }
 

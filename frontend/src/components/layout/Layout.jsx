@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
+import VoiceChat from '../voice/VoiceChat'
 
 const navItems = [
   { path: '/', label: 'Home', icon: Home },
@@ -123,6 +124,9 @@ function Layout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Floating Jan Setu Voice Assistant */}
+      <VoiceChat floating />
     </div>
   )
 }
