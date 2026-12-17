@@ -68,13 +68,6 @@ export const schemesAPI = {
   getApplications: () => api.get('/schemes/applications')
 }
 
-// Jobs APIs
-export const jobsAPI = {
-  getJobs: () => api.get('/jobs'),
-  getJobById: (id) => api.get(`/jobs/${id}`),
-  evaluateProfile: (profile) => api.post('/jobs/evaluate', profile),
-}
-
 // Voice APIs
 export const voiceAPI = {
   transcribe: (audioBlob) => {

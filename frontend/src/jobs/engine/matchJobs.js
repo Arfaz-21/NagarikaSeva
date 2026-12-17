@@ -130,3 +130,7 @@ export function evaluateJobEligibility(job, profile = {}) {
     unknown
   }
 }
+
+export function matchJobs(profile = {}, jobs = []) {
+  return jobs.map(job => evaluateJobEligibility(job, profile))
+}

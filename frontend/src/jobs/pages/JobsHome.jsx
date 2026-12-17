@@ -17,7 +17,7 @@ export default function JobsHome() {
       const data = await getJobs()
       setJobs(data)
     } catch (err) {
-      setError('Unable to reach the backend API (http://localhost:5000). Please start the backend server.')
+      setError('Unable to load recruitment notifications.')
     } finally {
       setLoading(false)
     }

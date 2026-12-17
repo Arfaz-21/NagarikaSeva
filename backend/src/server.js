@@ -1,12 +1,11 @@
 /**
- * Express Server for NagarikaSeva Backend (Schemes & Jobs)
+ * Express Server for NagarikaSeva Backend (Schemes)
  */
 
 const express = require('express')
 const cors = require('cors')
 const dotenv = require('dotenv')
 const schemesRoutes = require('./routes/schemesRoutes')
-const jobsRoutes = require('./routes/jobsRoutes')
 
 dotenv.config()
 
@@ -18,7 +17,6 @@ app.use(express.json())
 
 // API Routes
 app.use('/api/schemes', schemesRoutes)
-app.use('/api/jobs', jobsRoutes)
 
 app.get('/', (req, res) => {
   res.json({ message: 'NagarikaSeva Backend API is running successfully' })

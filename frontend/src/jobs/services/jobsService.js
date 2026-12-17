@@ -1,39 +1,28 @@
 /**
- * Frontend Jobs Service connecting to Node.js / Express backend API (http://localhost:5000/api)
+ * Frontend Jobs Service (single-source local data & browser-only eligibility engine).
+ * Candidate answers never leave the user's device.
  */
-import axios from 'axios'
-
-const API_BASE_URL = 'http://localhost:5000/api'
+import jobsData from '../data/jobs.json'
+import { matchJobs } from '../engine/matchJobs'
 
 export const getJobs = async () => {
-  try {
-    const res = await axios.get(`${API_BASE_URL}/jobs`)
-    return res.data.jobs || []
-  } catch (err) {
-    console.error('Backend API error, falling back to local data', err)
-    // Fallback if backend is not running
-    const localData = await import('../data/jobs.json')
-    return localData.jobs || []
-  }
+  return [...(jobsData.jobs || [])]
 }
 
 export const getJobById = async (id) => {
-  try {
-    const res = await axios.get(`${API_BASE_URL}/jobs/${id}`)
-    return res.data.job || null
-  } catch (err) {
-    console.error('Backend API error', err)
-    const localData = await import('../data/jobs.json')
-    return localData.jobs.find(j => j.id === id) || null
-  }
+  return (jobsData.jobs || []).find(j => j.id === id) || null
 }
 
-export const evaluateProfileApi = async (profile) => {
-  try {
-    const res = await axios.post(`${API_BASE_URL}/jobs/evaluate`, profile)
-    return res.data.results || []
-  } catch (err) {
-    console.error('Backend API evaluation error', err)
-    return []
-  }
+export const searchJobs = async (query = '') => {
+  const q = String(query).trim().toLowerCase()
+  const list = jobsData.jobs || []
+  if (!q) return [...list]
+  return list.filter(job => {
+    const hay = `${job.title} ${job.organisation} ${job.post} ${job.category} ${(job.tags || []).join(' ')}`.toLowerCase()
+    return hay.includes(q)
+  })
+}
+
+export const evaluateProfileLocal = (profile) => {
+  return matchJobs(profile, jobsData.jobs || [])
 }

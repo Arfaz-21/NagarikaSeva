@@ -35,7 +35,7 @@ export default function JobsDashboard() {
       const data = await getJobs()
       setJobs(data)
     } catch (err) {
-      setError('Unable to reach the backend API (http://localhost:5000). Please start the backend server.')
+      setError('Unable to load recruitment notifications.')
     } finally {
       setLoading(false)
     }
@@ -234,7 +234,7 @@ export default function JobsDashboard() {
 
       {loading ? (
         <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center text-gray-500 font-medium">
-          Loading recruitments from backend...
+          Loading recruitments...
         </div>
       ) : error ? (
         <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center space-y-3 text-red-800">
