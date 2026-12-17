@@ -1,0 +1,24 @@
+{
+  "categories": [
+    "railways",
+    "ssc",
+    "upsc",
+    "police-defence",
+    "banking",
+    "kpsc",
+    "kea",
+    "karnataka-police",
+    "others"
+  ],
+  "counts": {
+    "railways": 2,
+    "ssc": 2,
+    "upsc": 2,
+    "police-defence": 2,
+    "banking": 1,
+    "kpsc": 1,
+    "kea": 1,
+    "karnataka-police": 1,
+    "others": 3
+  }
+}

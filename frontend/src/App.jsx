@@ -4,6 +4,11 @@ import Home from './pages/Home'
 import ScholarshipDashboard from './pages/ScholarshipDashboard'
 import CertificateDashboard from './pages/CertificateDashboard'
 import SchemesDashboard from './pages/SchemesDashboard'
+import JobsHome from './jobs/pages/JobsHome'
+import JobsDashboard from './jobs/pages/JobsDashboard'
+import EligibilityChooser from './jobs/pages/EligibilityChooser'
+import JobsResults from './jobs/pages/JobsResults'
+import JobsTracker from './jobs/pages/JobsTracker'
 
 function App() {
   return (
@@ -13,6 +18,14 @@ function App() {
         <Route path="scholarship" element={<ScholarshipDashboard />} />
         <Route path="certificates" element={<CertificateDashboard />} />
         <Route path="schemes" element={<SchemesDashboard />} />
+        <Route path="jobs" element={<JobsHome />} />
+        <Route path="jobs/central" element={<JobsDashboard />} />
+        <Route path="jobs/karnataka" element={<JobsDashboard />} />
+        <Route path="jobs/eligibility" element={<EligibilityChooser />} />
+        <Route path="jobs/eligibility/general" element={<EligibilityChooser />} />
+        <Route path="jobs/eligibility/sports" element={<EligibilityChooser />} />
+        <Route path="jobs/results" element={<JobsResults />} />
+        <Route path="jobs/tracker" element={<JobsTracker />} />
       </Route>
     </Routes>
   )

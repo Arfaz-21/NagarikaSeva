@@ -1,0 +1,49 @@
+{
+  "jobs": [
+    {
+      "id": "sample-job-open",
+      "title": "SAMPLE Central Officer Recruitment 2026",
+      "organisation": "SAMPLE Ministry of Commerce",
+      "level": "central",
+      "category": "others",
+      "post": "Administrative Officer",
+      "vacancies": 100,
+      "qualification": {
+        "minLevel": "graduate",
+        "streams": ["science", "arts"],
+        "notes": "Sample qualification note."
+      },
+      "age": {
+        "min": 21,
+        "max": 30,
+        "cutoffDate": "2026-07-01",
+        "relaxation": { "sc": 5, "obc": 3 },
+        "relaxationCombine": "max",
+        "notes": "Sample age relaxation."
+      },
+      "gender": null,
+      "domicileRequired": null,
+      "kannadaRequired": null,
+      "physicalStandards": false,
+      "pwdAllowed": true,
+      "sportsQuota": false,
+      "sports": null,
+      "fee": { "general": 100, "reserved": 0, "notes": "Sample fee." },
+      "applicationStart": "2026-01-01",
+      "lastDate": "2026-12-31",
+      "examDate": "2027-02-01",
+      "salary": { "payLevel": "Level 7", "text": "₹44,900" },
+      "selectionStages": ["Written Exam", "Interview"],
+      "documents": ["Aadhaar", "Degree"],
+      "howToApply": ["Apply online"],
+      "notificationUrl": "https://www.india.gov.in/sample.pdf",
+      "applyUrl": "https://www.india.gov.in",
+      "tags": ["SAMPLE", "Open"],
+      "featured": false,
+      "statusOverride": "open",
+      "lastVerified": "2026-03-01",
+      "verified": true,
+      "sourceNote": "sample data"
+    }
+  ]
+}
