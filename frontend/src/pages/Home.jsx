@@ -67,7 +67,7 @@ function Home() {
             ನಾಗರಿಕ ಸೇವೆ
           </h1>
           <h2 className="text-xl lg:text-2xl font-medium mb-4 text-primary-100">
-            AI-Powered Citizen Services Platform
+            Citizen Services Platform
           </h2>
           <p className="text-primary-100 text-lg mb-6">
             Access scholarships, certificates, and government schemes all in one place.

@@ -97,7 +97,7 @@ function Layout() {
 
           <div className="flex-1 lg:flex-none">
             <h1 className="text-lg font-semibold text-gray-800 hidden lg:block">
-              AI-Powered Citizen Services
+              NagarikaSeva Platform
             </h1>
           </div>
 
