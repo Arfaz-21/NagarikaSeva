@@ -178,4 +178,21 @@ describe('matchSchemes v2 Engine', () => {
     const results = matchSchemes(profile, sampleSchemes)
     expect(results.length).toBeGreaterThan(0)
   })
+
+  it('7. should expose met / toCheck / failed counts when criteria are unknown', () => {
+    const scheme = {
+      id: 'partial-check',
+      name_en: 'Partial Check Scheme',
+      level: 'central',
+      category: 'social-welfare',
+      eligibility: {
+        gender: 'female',
+        minAge: 18,
+        bpl: ['bpl']
+      }
+    }
+    const res = evaluateScheme(scheme, { gender: 'female', age: 25 })
+    expect(res.status).toBe('partial')
+    expect(res.counts).toEqual({ met: 2, toCheck: 1, failed: 0, total: 3 })
+  })
 })

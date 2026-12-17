@@ -271,27 +271,44 @@ export default function ResultsPage() {
                 </div>
 
                 <div className="space-y-3 pt-3 border-t border-gray-100">
-                  {/* Match % / Eligibility Badge */}
-                  {hasAnswers && (
-                    <div>
-                      <div className="flex justify-between text-xs font-semibold mb-1">
-                        <span className={
-                          item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
-                        }>
-                          {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
-                        </span>
-                        <span className="text-gray-500">{item.matchPercent}% Match</span>
+                  {/* Eligibility Counts (met / to check / failed) */}
+                  {hasAnswers && (() => {
+                    const met = item.matched.length
+                    const toCheck = item.unknown.length
+                    const failed = item.failed.length
+                    const total = met + toCheck + failed
+                    const metPct = total === 0 ? (item.status === 'eligible' ? 100 : 0) : (met / total) * 100
+                    const checkPct = total === 0 ? 0 : (toCheck / total) * 100
+                    const failPct = total === 0 ? 0 : (failed / total) * 100
+
+                    return (
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold mb-1.5">
+                          <span className={
+                            item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
+                          }>
+                            {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
+                          </span>
+                          <span className="text-gray-600">
+                            {total === 0
+                              ? 'Open to all'
+                              : `${met} met · ${toCheck} to check · ${failed} failed`}
+                          </span>
+                        </div>
+                        <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                          {metPct > 0 && (
+                            <div className="h-full bg-green-500 transition-all duration-500" style={{ width: `${metPct}%` }} />
+                          )}
+                          {checkPct > 0 && (
+                            <div className="h-full bg-amber-400 transition-all duration-500" style={{ width: `${checkPct}%` }} />
+                          )}
+                          {failPct > 0 && (
+                            <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${failPct}%` }} />
+                          )}
+                        </div>
                       </div>
-                      <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-500 ${
-                            item.status === 'eligible' ? 'bg-green-500' : item.status === 'partial' ? 'bg-amber-500' : 'bg-red-500'
-                          }`}
-                          style={{ width: `${item.matchPercent}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
+                    )
+                  })()}
 
                   {/* Buttons */}
                   <div className="flex items-center gap-2">
