@@ -1,0 +1,170 @@
+.ease .sr-heading,
+.sr-reminder,
+.sr-actions,
+.sr-file,
+.sr-validity,
+.sr-preview,
+.sr-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sr-heading svg,
+.sr-preview svg,
+.sr-validity svg,
+.sr-reminder > svg {
+  flex-shrink: 0;
+}
+.sr-heading svg {
+  color: #08786c;
+}
+.ease .sr-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.sr-heading span {
+  font-weight: 600;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  color: #065b56;
+  background: #def5f1;
+}
+.sr-note,
+.sr-file p,
+.sr-renewals > p {
+  color: #536a7b;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.sr-reminder,
+.sr-preview {
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-top: 12px;
+  gap: 12px;
+}
+.sr-reminder {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.sr-reminder p {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.sr-reminder.soon,
+.sr-badge.soon {
+  background: #fff6e3;
+  color: #805000;
+}
+.sr-reminder.late,
+.sr-badge.late {
+  background: #ffedef;
+  color: #9b2530;
+}
+.sr-badge.neutral {
+  background: #eef2f7;
+  color: #465a70;
+}
+.sr-badge.good,
+.sr-preview {
+  background: #e7f7f1;
+  color: #096552;
+}
+.sr-file,
+.sr-validity,
+.sr-actions {
+  flex-wrap: wrap;
+}
+.sr-file {
+  justify-content: space-between;
+  border-top: 1px solid #dce6ec;
+  padding: 16px 0;
+  margin-top: 10px;
+  gap: 14px;
+}
+.sr-file-info {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.sr-validity {
+  margin-top: 8px;
+  gap: 6px 10px;
+}
+.sr-badge {
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+  padding: 5px 9px;
+}
+.ease .sr-actions button {
+  font-size: 13px;
+  padding: 8px 11px;
+  border-radius: 9px;
+}
+.ease .sr-actions button.sr-delete {
+  color: #a3283f;
+}
+.sr-check {
+  padding: 16px 0;
+  border-top: 1px solid #dce6ec;
+}
+.sr-check-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sr-check-main > div {
+  flex: 1 1 240px;
+}
+.sr-check small {
+  display: block;
+  margin: 4px 0;
+}
+.sr-check .sr-state {
+  font-size: 13px;
+  font-weight: 600;
+  color: #855108;
+}
+.sr-check .sr-state.good {
+  color: #086c66;
+}
+.sr-check .sr-state.late {
+  color: #a3283f;
+}
+@media (max-width: 930px) {
+  .sr-reminder {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .sr-reminder .sr-actions {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 540px) {
+  .ease .sr-renewals {
+    padding: 15px;
+  }
+  .sr-actions {
+    gap: 6px;
+  }
+  .ease .sr-actions button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .sr-reminder {
+    padding: 12px;
+    gap: 8px;
+  }
+  .sr-actions button {
+    flex: auto;
+  }
+  .sr-file .sr-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}

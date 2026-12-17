@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -33,17 +33,24 @@ api.interceptors.response.use(
   }
 )
 
-// Scholarship APIs
-export const scholarshipAPI = {
-  uploadDocument: (formData) => api.post('/scholarships/upload', formData, {
+// Document Management APIs
+export const documentAPI = {
+  uploadDocument: (formData) => api.post('/documents/upload', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
   }),
-  processOCR: (fileId) => api.post(`/scholarships/ocr`, { fileId }),
+  processDocument: (id) => api.post(`/documents/${id}/process`),
+  confirmDocument: (id, data) => api.put(`/documents/${id}/confirm`, data),
+  getExtraction: (id) => api.get(`/documents/${id}/extraction`),
+  deleteDocument: (id) => api.delete(`/documents/${id}`),
+}
+
+// Scholarship APIs
+export const scholarshipAPI = {
   getScholarships: () => api.get('/scholarships'),
-  getEligibleScholarships: () => api.get('/scholarships/eligible'),
+  getEligibleScholarships: (params = {}) => api.get('/scholarships/eligible/check', { params }),
   getScholarshipDetails: (id) => api.get(`/scholarships/${id}`),
-  applyScholarship: (id) => api.post(`/scholarships/apply`, { scholarshipId: id }),
-  getAutofillPreview: (userId) => api.get(`/scholarships/autofill-preview?userId=${userId}`)
+  getScholarshipChecklist: (id) => api.get(`/scholarships/${id}/checklist`),
+  applyScholarship: (id) => api.post(`/scholarships/${id}/apply`),
 }
 
 // Certificate APIs

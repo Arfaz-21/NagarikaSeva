@@ -1,0 +1,241 @@
+.af-line,
+.af-top h3,
+.af-switch,
+.af-reference,
+.af-source span,
+.af-confirm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.af-line {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.af-top h3 {
+  margin: 0;
+}
+.af-top svg,
+.af-reference svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.af-status {
+  background: #e9f2f7;
+  color: #315670;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.af-print-title {
+  display: none;
+}
+.af-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+  background: #f3f8fa;
+  padding: 15px 0;
+  border-radius: 12px;
+}
+.af-stats div {
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.af-stats div + div {
+  border-left: 1px solid var(--line);
+}
+.af-stats b {
+  display: block;
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.af-stats div:first-child b {
+  color: var(--accent);
+}
+.af-stats div:last-child b {
+  color: #855108;
+}
+.af-switch {
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+.af .af-switch button,
+.af .af-bottom button {
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.af .af-switch button[aria-pressed='true'] {
+  background: #e4f6f2;
+  border-color: #a7d7ce;
+  color: #09645d;
+  font-weight: 600;
+}
+.af-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.af-label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.af-field {
+  min-width: 0;
+}
+.af-field input,
+.af-field select {
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.af-field input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.af .af-issue input:not([type='checkbox']):not([type='radio']),
+.af .af-issue select {
+  border-color: #d7a952;
+  background: #fffdf8;
+}
+.af-source {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 5px;
+}
+.af-source span {
+  gap: 4px;
+}
+.af-source svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.af .af-source button {
+  color: var(--accent);
+  font-size: 12px;
+  gap: 4px;
+  border: 0;
+  padding: 2px 5px;
+}
+.af .af-confirm {
+  margin-top: 8px;
+  font-size: 13px;
+  align-items: flex-start;
+}
+.af-reason {
+  color: #895008;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.af-reference {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+  align-items: flex-start;
+}
+.af-reference > div > div {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.af-bottom {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.af-preview .af-field strong {
+  font-size: 16px;
+}
+.af-preview .af-label {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13px;
+}
+@container (max-width: 910px) {
+  .af-grid {
+    grid-template-columns: 1fr;
+  }
+  .af-stats div {
+    padding: 0 10px;
+  }
+  .af .af-footer button {
+    flex: auto;
+  }
+}
+@container (max-width: 540px) {
+  .af-stats div {
+    font-size: 12px;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .af-stats b {
+    font-size: 21px;
+  }
+  .af .af-switch button {
+    padding: 8px 6px;
+    font-size: 12px;
+    flex: auto;
+  }
+  .af-switch {
+    gap: 4px;
+  }
+  .af-field input,
+  .af-field select {
+    font-size: 16px;
+  }
+}
+@media print {
+  body:has(.af-preview)
+    *:not(:has(.af-preview)):not(.af-preview):not(.af-preview *) {
+    display: none !important;
+  }
+  body:has(.af-preview) *:has(.af-preview) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    container-type: normal !important;
+  }
+  .af-preview .af-footer,
+  .af-preview .af-status {
+    display: none;
+  }
+  .af-preview .af-print-title {
+    display: block;
+    font-size: 18px;
+    margin: 10px 0;
+  }
+  .af-preview .sd-card {
+    break-inside: avoid;
+    box-shadow: none;
+    margin-bottom: 10px;
+    padding: 12px;
+  }
+  .af-preview .af-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.af-grid .af-field:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.af-source:has(> span:empty:only-child) {
+  display: none;
+}
+.af-source span:not(:empty) {
+  color: #416476;
+}
+.af-preview .af-grid .af-field {
+  padding-bottom: 4px;
+}

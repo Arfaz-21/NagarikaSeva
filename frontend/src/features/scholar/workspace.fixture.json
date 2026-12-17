@@ -1,0 +1,976 @@
+{
+  "profile": {},
+  "sources": {},
+  "work": {},
+  "docs": {},
+  "onboard": true,
+  "rev": 1,
+  "conflicts": [],
+  "groups": {
+    "Personal": "name dob gender address state pin identity",
+    "Contact": "email phone",
+    "Family": "parent income",
+    "Current studies": "level qualification course year branch_name semester sgpa percentage cgpa registration board exam_year total obtained result academic_year",
+    "Institution": "institution",
+    "Category": "category",
+    "Bank": "holder bank branch account ifsc",
+    "SSLC": "sslc_registration sslc_institution sslc_board sslc_exam_year sslc_total sslc_obtained sslc_percentage sslc_result",
+    "PUC or diploma": "puc_registration puc_institution puc_board puc_exam_year puc_total puc_obtained puc_percentage puc_cgpa puc_stream puc_result"
+  },
+  "kinds": {
+    "Identity": "name dob gender address state pin identity",
+    "Income": "name parent income category",
+    "Category": "name category",
+    "SSLC": "name dob registration institution board exam_year total obtained percentage result",
+    "PUC or diploma": "name registration institution board exam_year total obtained percentage cgpa stream result",
+    "Previous year": "name registration institution board exam_year total obtained percentage cgpa qualification course branch_name semester sgpa result",
+    "Bonafide": "name institution course branch_name year registration academic_year",
+    "Admission receipt": "name institution registration course academic_year",
+    "Fee receipt": "name institution registration course academic_year",
+    "Bank passbook": "holder bank branch account ifsc",
+    "Other": "name",
+    "Passport": "name dob gender address",
+    "EWS": "name parent income category",
+    "Non-creamy layer": "name parent category"
+  },
+  "meta": {
+    "Income": "certificate authority issued expires",
+    "Category": "certificate authority issued expires",
+    "Non-creamy layer": "certificate authority issued expires",
+    "EWS": "certificate authority issued expires",
+    "Other": "certificate authority issued expires",
+    "Passport": "issued expires",
+    "Bonafide": "issued expires",
+    "Admission receipt": "receipt amount_paid payment_date payment_status",
+    "Fee receipt": "receipt amount_paid payment_date payment_status"
+  },
+  "mapping": {
+    "Identity": {
+      "name": "name",
+      "dob": "dob",
+      "gender": "gender",
+      "address": "address",
+      "state": "state",
+      "pin": "pin",
+      "identity": "identity"
+    },
+    "Income": {
+      "name": "name",
+      "parent": "parent",
+      "income": "income",
+      "category": "category"
+    },
+    "Category": {
+      "name": "name",
+      "category": "category"
+    },
+    "SSLC": {
+      "name": "name",
+      "dob": "dob",
+      "registration": "sslc_registration",
+      "institution": "sslc_institution",
+      "board": "sslc_board",
+      "exam_year": "sslc_exam_year",
+      "total": "sslc_total",
+      "obtained": "sslc_obtained",
+      "percentage": "sslc_percentage",
+      "result": "sslc_result"
+    },
+    "PUC or diploma": {
+      "name": "name",
+      "registration": "puc_registration",
+      "institution": "puc_institution",
+      "board": "puc_board",
+      "exam_year": "puc_exam_year",
+      "total": "puc_total",
+      "obtained": "puc_obtained",
+      "percentage": "puc_percentage",
+      "cgpa": "puc_cgpa",
+      "stream": "puc_stream",
+      "result": "puc_result"
+    },
+    "Previous year": {
+      "name": "name",
+      "registration": "registration",
+      "institution": "institution",
+      "board": "board",
+      "exam_year": "exam_year",
+      "total": "total",
+      "obtained": "obtained",
+      "percentage": "percentage",
+      "cgpa": "cgpa",
+      "qualification": "qualification",
+      "course": "course",
+      "branch_name": "branch_name",
+      "semester": "semester",
+      "sgpa": "sgpa",
+      "result": "result"
+    },
+    "Bonafide": {
+      "name": "name",
+      "institution": "institution",
+      "course": "course",
+      "branch_name": "branch_name",
+      "year": "year",
+      "registration": "registration",
+      "academic_year": "academic_year"
+    },
+    "Admission receipt": {
+      "name": "name",
+      "institution": "institution",
+      "registration": "registration",
+      "course": "course",
+      "academic_year": "academic_year"
+    },
+    "Fee receipt": {
+      "name": "name",
+      "institution": "institution",
+      "registration": "registration",
+      "course": "course",
+      "academic_year": "academic_year"
+    },
+    "Bank passbook": {
+      "holder": "holder",
+      "bank": "bank",
+      "branch": "branch",
+      "account": "account",
+      "ifsc": "ifsc"
+    },
+    "Other": {
+      "name": "name"
+    },
+    "Passport": {
+      "name": "name",
+      "dob": "dob",
+      "gender": "gender",
+      "address": "address"
+    },
+    "EWS": {
+      "name": "name",
+      "parent": "parent",
+      "income": "income",
+      "category": "category"
+    },
+    "Non-creamy layer": {
+      "name": "name",
+      "parent": "parent",
+      "category": "category"
+    }
+  },
+  "numbers": {
+    "income": 10000000000,
+    "amount_paid": 10000000000,
+    "semester": 20,
+    "sgpa": 10,
+    "percentage": 100,
+    "cgpa": 10,
+    "year": 15,
+    "exam_year": 2200,
+    "total": 100000,
+    "obtained": 100000,
+    "age": 130,
+    "sslc_exam_year": 2200,
+    "sslc_total": 100000,
+    "sslc_obtained": 100000,
+    "sslc_percentage": 100,
+    "puc_exam_year": 2200,
+    "puc_total": 100000,
+    "puc_obtained": 100000,
+    "puc_percentage": 100,
+    "puc_cgpa": 10
+  },
+  "awards": [
+    {
+      "id": "demo-0",
+      "name": "State study grant",
+      "provider": "Example Government Fund",
+      "sector": "Government",
+      "description": "Fictional study support for a year of education.",
+      "amount": 10000,
+      "opens": "2026-11-18",
+      "deadline": "2026-12-30",
+      "jurisdiction": "National",
+      "levels": [],
+      "institute_deadline": null,
+      "correction_deadline": null,
+      "category_income_limits": {},
+      "guidance": false,
+      "overlap": null,
+      "portal": "https://ssp.postmatric.karnataka.gov.in/",
+      "source": "https://ssp.postmatric.karnataka.gov.in/",
+      "verified": null,
+      "instructions": "Review your details. Portal links are for exploration only. These examples have no official application.",
+      "rules": [
+        {
+          "field": "percentage",
+          "op": "min",
+          "values": [
+            "60"
+          ]
+        },
+        {
+          "field": "income",
+          "op": "max",
+          "values": [
+            "250000"
+          ]
+        },
+        {
+          "field": "state",
+          "op": "in",
+          "values": [
+            "Karnataka"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "kind": "Previous year",
+          "when": null,
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        },
+        {
+          "kind": "Income",
+          "when": null,
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        },
+        {
+          "kind": "Category",
+          "when": {
+            "field": "category",
+            "op": "in",
+            "values": [
+              "SC",
+              "ST"
+            ]
+          },
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        }
+      ],
+      "form": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "annual_income",
+          "source": "income",
+          "type": "number",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "category",
+          "source": "category",
+          "type": "select",
+          "options": [
+            "General",
+            "SC",
+            "ST",
+            "OBC",
+            "Other"
+          ],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null
+        }
+      ],
+      "active": true,
+      "demo": true,
+      "cycle": null,
+      "amount_note": "per year",
+      "questions": {},
+      "faq": null,
+      "checks": [
+        null,
+        null,
+        null
+      ],
+      "responses": {},
+      "gender_from_profile": false,
+      "answer_fields": {},
+      "pending_category": false,
+      "age": null,
+      "eligibility": "Eligibility Uncertain",
+      "checklist": [
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Previous year"
+        },
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Income"
+        },
+        {
+          "status": "Verification required",
+          "applies": null,
+          "source_kind": "Category"
+        }
+      ],
+      "readiness": 0,
+      "missing": 3,
+      "fields": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "annual_income",
+          "source": "income",
+          "type": "number",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "category",
+          "source": "category",
+          "type": "select",
+          "options": [
+            "General",
+            "SC",
+            "ST",
+            "OBC",
+            "Other"
+          ],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        }
+      ],
+      "ready": false,
+      "work": {},
+      "submission_issue": "Resolve eligibility and check the application window."
+    },
+    {
+      "id": "demo-1",
+      "name": "Merit bursary",
+      "provider": "Example Private Fund",
+      "sector": "Private",
+      "description": "Fictional study support for a year of education.",
+      "amount": 15000,
+      "opens": "2026-11-18",
+      "deadline": "2027-01-11",
+      "jurisdiction": "National",
+      "levels": [],
+      "institute_deadline": null,
+      "correction_deadline": null,
+      "category_income_limits": {},
+      "guidance": false,
+      "overlap": null,
+      "portal": "https://scholarships.gov.in/",
+      "source": "https://scholarships.gov.in/",
+      "verified": null,
+      "instructions": "Review your details. Portal links are for exploration only. These examples have no official application.",
+      "rules": [
+        {
+          "field": "percentage",
+          "op": "min",
+          "values": [
+            "65"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "kind": "Previous year",
+          "when": null,
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        },
+        {
+          "kind": "Bank passbook",
+          "when": null,
+          "bank": "Example Bank",
+          "issued_since": null,
+          "require_expiry": false
+        }
+      ],
+      "form": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "bank_ifsc",
+          "source": "ifsc",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "residence",
+          "source": null,
+          "type": "radio",
+          "options": [
+            "Hostel",
+            "Home"
+          ],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null
+        }
+      ],
+      "active": true,
+      "demo": true,
+      "cycle": null,
+      "amount_note": "per year",
+      "questions": {},
+      "faq": null,
+      "checks": [
+        null
+      ],
+      "responses": {},
+      "gender_from_profile": false,
+      "answer_fields": {},
+      "pending_category": false,
+      "age": null,
+      "eligibility": "Eligibility Uncertain",
+      "checklist": [
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Previous year"
+        },
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Bank passbook"
+        }
+      ],
+      "readiness": 0,
+      "missing": 2,
+      "fields": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "bank_ifsc",
+          "source": "ifsc",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "residence",
+          "source": null,
+          "type": "radio",
+          "options": [
+            "Hostel",
+            "Home"
+          ],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        }
+      ],
+      "ready": false,
+      "work": {},
+      "submission_issue": "Resolve eligibility and check the application window."
+    },
+    {
+      "id": "demo-2",
+      "name": "Campus award",
+      "provider": "Example Institutional Fund",
+      "sector": "Institutional",
+      "description": "Fictional study support for a year of education.",
+      "amount": 20000,
+      "opens": "2026-11-18",
+      "deadline": "2027-02-16",
+      "jurisdiction": "National",
+      "levels": [],
+      "institute_deadline": null,
+      "correction_deadline": null,
+      "category_income_limits": {},
+      "guidance": false,
+      "overlap": null,
+      "portal": "https://scholarships.gov.in/",
+      "source": "https://scholarships.gov.in/",
+      "verified": null,
+      "instructions": "Review your details. Portal links are for exploration only. These examples have no official application.",
+      "rules": [
+        {
+          "field": "percentage",
+          "op": "min",
+          "values": [
+            "70"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "kind": "Previous year",
+          "when": null,
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        }
+      ],
+      "form": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "institution_name",
+          "source": "institution",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null
+        }
+      ],
+      "active": true,
+      "demo": true,
+      "cycle": null,
+      "amount_note": "per year",
+      "questions": {},
+      "faq": null,
+      "checks": [
+        null
+      ],
+      "responses": {},
+      "gender_from_profile": false,
+      "answer_fields": {},
+      "pending_category": false,
+      "age": null,
+      "eligibility": "Eligibility Uncertain",
+      "checklist": [
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Previous year"
+        }
+      ],
+      "readiness": 0,
+      "missing": 1,
+      "fields": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "institution_name",
+          "source": "institution",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        }
+      ],
+      "ready": false,
+      "work": {},
+      "submission_issue": "Resolve eligibility and check the application window."
+    },
+    {
+      "id": "demo-3",
+      "name": "Learning fund",
+      "provider": "Example NGO Fund",
+      "sector": "NGO",
+      "description": "Fictional study support for a year of education.",
+      "amount": 25000,
+      "opens": "2026-11-18",
+      "deadline": "2026-12-17",
+      "jurisdiction": "National",
+      "levels": [],
+      "institute_deadline": null,
+      "correction_deadline": null,
+      "category_income_limits": {},
+      "guidance": false,
+      "overlap": null,
+      "portal": "https://scholarships.gov.in/",
+      "source": "https://scholarships.gov.in/",
+      "verified": null,
+      "instructions": "Review your details. Portal links are for exploration only. These examples have no official application.",
+      "rules": [
+        {
+          "field": "percentage",
+          "op": "min",
+          "values": [
+            "75"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "kind": "Previous year",
+          "when": null,
+          "bank": null,
+          "issued_since": null,
+          "require_expiry": false
+        }
+      ],
+      "form": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "institution_name",
+          "source": "institution",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null
+        }
+      ],
+      "active": true,
+      "demo": true,
+      "cycle": null,
+      "amount_note": "per year",
+      "questions": {},
+      "faq": null,
+      "checks": [
+        null
+      ],
+      "responses": {},
+      "gender_from_profile": false,
+      "answer_fields": {},
+      "pending_category": false,
+      "age": null,
+      "eligibility": "Applications Closed",
+      "checklist": [
+        {
+          "status": "Missing",
+          "applies": true,
+          "source_kind": "Previous year"
+        }
+      ],
+      "readiness": 0,
+      "missing": 1,
+      "fields": [
+        {
+          "key": "applicant_name",
+          "source": "name",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "birth_date",
+          "source": "dob",
+          "type": "date",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "institution_name",
+          "source": "institution",
+          "type": "text",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        },
+        {
+          "key": "reviewed",
+          "source": null,
+          "type": "checkbox",
+          "options": [],
+          "required": true,
+          "when": null,
+          "value": null,
+          "manual": false,
+          "suggested": null,
+          "origin": null,
+          "blocked": null,
+          "conflict": false,
+          "valid": false,
+          "unresolved": false
+        }
+      ],
+      "ready": false,
+      "work": {},
+      "submission_issue": "Resolve eligibility and check the application window."
+    }
+  ],
+  "alerts": [],
+  "renewals": [],
+  "today": "2026-12-18"
+}

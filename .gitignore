@@ -54,3 +54,12 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.coverage*
+.ruff_cache/
+playwright-report/
+test-results/
+*.sqlite3
+*.db-wal
+*.db-shm
+frontend/dist-e2e/
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
