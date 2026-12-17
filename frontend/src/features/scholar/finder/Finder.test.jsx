@@ -34,9 +34,11 @@ test('skip does not turn missing income into zero', async () => {
   click('SC')
   click('Find scholarships')
   await screen.findByText(/No matches/)
-  expect(post.mock.calls[0][1].level).toBe('PUC')
-  expect(post.mock.calls[0][1].band).toBeUndefined()
-  expect(post.mock.calls[0][1].income).toBeUndefined()
+  const final = post.mock.calls.at(-1)[1]
+  expect(final.level).toBe('PUC')
+  expect(final.category).toBe('SC')
+  expect(final.band).toBeUndefined()
+  expect(final.income).toBeUndefined()
   click('Start over')
   expect(screen.getByRole('button', { name: 'Continue' }).disabled).toBe(true)
 })
@@ -55,8 +57,42 @@ test('changing education clears course and year', async () => {
   click('Continue')
   click('Skip')
   await waitFor(() => expect(post).toHaveBeenCalled())
-  expect(post.mock.calls[0][1].year).toBeUndefined()
-  expect(post.mock.calls[0][1].band).toBe(0)
+  expect(post.mock.calls.at(-1)[1].year).toBeUndefined()
+  expect(post.mock.calls.at(-1)[1].band).toBe(0)
+})
+test('preview refines partial answers and reuses the last result', async () => {
+  const award = {
+    id: 'open',
+    name: 'Study award',
+    window: 'Open',
+    status: 'Needs details',
+    reasons: [{ label: 'Income', met: null }],
+    documents: ['Income'],
+  }
+  const post = vi
+    .spyOn(api, 'post')
+    .mockResolvedValueOnce({
+      data: [
+        award,
+        { ...award, id: 'pending', guidance: true, window: 'Check notice' },
+        { ...award, id: 'closed', window: 'Closed' },
+        { ...award, id: 'excluded', status: 'Excluded' },
+        { ...award, id: 'ka-arya-vysya' },
+      ],
+    })
+    .mockResolvedValue({ data: [award] })
+  mount()
+  expect(post).not.toHaveBeenCalled()
+  click(/PUC Classes/)
+  await screen.findByText('1 open scholarship · 1 awaiting dates')
+  expect(screen.getAllByText('Study award')).toHaveLength(1)
+  click('Continue')
+  click('Up to ₹1 lakh')
+  await screen.findByText('1 open scholarship')
+  click('View matches now')
+  expect(screen.getByText('Needs details')).toBeTruthy()
+  expect(post).toHaveBeenCalledTimes(2)
+  expect(post.mock.calls.at(-1)[1].category).toBeUndefined()
 })
 test('guest can retry a failed catalogue request', async () => {
   vi.spyOn(api, 'post')

@@ -7,7 +7,7 @@
   line-height: 1.55;
 }
 .sf-wizard {
-  max-width: 870px;
+  container-type: inline-size;
 }
 .sf-between,
 .sf-row,
@@ -131,12 +131,108 @@
 }
 .sf-progress span {
   flex: 1;
-  height: 5px;
-  border-radius: 10px;
-  background: #e7edf2;
+  padding-top: 7px;
+  border-top: 4px solid #e7edf2;
+  font-size: 13px;
+  font-weight: 600;
+  color: #51657a;
 }
 .sf-progress .filled {
-  background: #168878;
+  border-color: #168878;
+  color: #116961;
+}
+.sf-preview {
+  background: #f0f8f7;
+  color: #124e50;
+  border: 1px solid #c9e5df;
+  border-radius: 16px;
+  margin-top: 20px;
+  padding: 12px 18px;
+}
+.sf .sf-preview button.sf-pick {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #c9e5df;
+  border-radius: 0;
+  padding: 11px 0;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  overflow-wrap: anywhere;
+}
+.sf-preview > small {
+  margin-bottom: 12px;
+}
+.sf-preview .sf-pick svg {
+  color: #116961;
+}
+.sf-intro {
+  display: none;
+}
+@container (min-width: 900px) {
+  .sf-questions {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .sf-questions .sf-panel {
+    padding: 22px 26px;
+    margin: 0;
+  }
+  .sf-questions .sf-preview {
+    display: block;
+    position: sticky;
+    top: 84px;
+    margin: 0;
+    padding: 22px;
+  }
+  .sf-questions .sf-preview .sf-between {
+    gap: 0;
+  }
+  .sf-preview strong {
+    font-size: 18px;
+  }
+  .sf-questions .sf-preview button.sf-pick {
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .sf-pick small {
+    grid-column: 1;
+  }
+  .sf-pick svg {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .sf-questions h1 {
+    font-size: 26px;
+  }
+  .sf-questions .sf-progress {
+    margin-bottom: 14px;
+  }
+  .sf-questions .sf-options {
+    gap: 10px;
+    margin: 15px 0;
+  }
+  .sf-questions .sf-options button {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 600px) {
+  .sf .sf-preview button.sf-pick {
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .sf-pick small {
+    grid-column: 1;
+  }
+  .sf-pick svg {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .sf-preview .sf-between {
+    gap: 0;
+  }
 }
 .sf-kicker {
   font-size: 12px;

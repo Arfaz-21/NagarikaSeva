@@ -7,12 +7,14 @@ async function wizard(page) {
     .getByRole('combobox', { name: 'Course' })
     .selectOption({ label: 'B.Tech / BE' })
   await page.getByRole('combobox', { name: 'Study year' }).selectOption('1')
+  await expect(button(page, 'View matches now')).toBeVisible()
   await page.screenshot({
     path: test.info().outputPath('education.png'),
     fullPage: true,
   })
   await button(page, 'Continue').click()
   await button(page, 'Up to ₹1 lakh').click()
+  await expect(button(page, 'View matches now')).toBeVisible()
   await button(page, 'Continue').click()
   await button(page, 'Category II-A').click()
   await button(page, 'Find scholarships').click()

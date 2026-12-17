@@ -114,7 +114,7 @@ function Select({ title, values, value, change }) {
     </label>
   )
 }
-function Wizard({ step, setStep, answers, update }) {
+function Wizard({ step, setStep, answers, update, children, browse }) {
   const key = ['level', 'band', 'category'][step]
   const choices = [
     levels,
@@ -122,81 +122,96 @@ function Wizard({ step, setStep, answers, update }) {
     categories.map((c) => [c, c.startsWith('I') ? 'Category ' + c : c]),
   ][step]
   return (
-    <section className="sf-panel">
-      <div className="sf-between">
-        <strong className="sf-kicker">Step {step + 1} of 3</strong>
-        <button className="sf-link" onClick={() => setStep(3)}>
-          Browse all schemes
-        </button>
-      </div>
-      <div className="sf-progress">
-        {titles.map((t, i) => (
-          <span key={t} className={i <= step ? 'filled' : ''} />
-        ))}
-      </div>
-      <h1>{titles[step]}</h1>
-      <p>{hints[step]}</p>
-      <Options
-        choices={choices}
-        value={answers[key]}
-        onChoose={(v) => update(key, v)}
-      />
-      {step === 0 && ['UG', 'Diploma', 'PG'].includes(answers.level) && (
-        <div className="sf-row">
-          {answers.level === 'UG' && (
+    <div className="sf-questions">
+      <section className="sf-panel">
+        <div className="sf-between">
+          <strong className="sf-kicker">Step {step + 1} of 3</strong>
+          <button className="sf-link" onClick={browse}>
+            Browse all schemes
+          </button>
+        </div>
+        <div className="sf-progress" aria-hidden="true">
+          {titles.map((t, i) => (
+            <span key={t} className={i <= step ? 'filled' : ''}>
+              {['Education', 'Income', 'Category'][i]}
+            </span>
+          ))}
+        </div>
+        <h1>{titles[step]}</h1>
+        <p>{hints[step]}</p>
+        <Options
+          choices={choices}
+          value={answers[key]}
+          onChoose={(v) => update(key, v)}
+        />
+        {step === 0 && ['UG', 'Diploma', 'PG'].includes(answers.level) && (
+          <div className="sf-row">
+            {answers.level === 'UG' && (
+              <Select
+                title="Course"
+                values={[
+                  'B.Tech / BE',
+                  'BSc',
+                  'BA',
+                  'BCom',
+                  'BCA',
+                  'MBBS',
+                  'Other',
+                ]}
+                value={answers.course}
+                change={(v) => update('course', v)}
+              />
+            )}
             <Select
-              title="Course"
-              values={[
-                'B.Tech / BE',
-                'BSc',
-                'BA',
-                'BCom',
-                'BCA',
-                'MBBS',
-                'Other',
-              ]}
-              value={answers.course}
-              change={(v) => update('course', v)}
+              title="Study year"
+              values={[1, 2, 3, 4, 5, 6]}
+              value={answers.year}
+              change={(v) => update('year', v ? Number(v) : undefined)}
             />
-          )}
-          <Select
-            title="Study year"
-            values={[1, 2, 3, 4, 5, 6]}
-            value={answers.year}
-            change={(v) => update('year', v ? Number(v) : undefined)}
-          />
-        </div>
-      )}
-      <div className="sf-between sf-actions">
-        {step > 0 ? (
-          <button onClick={() => setStep(step - 1)}>
-            <ArrowLeft size={16} />
-            Back
-          </button>
-        ) : (
-          <span />
+          </div>
         )}
-        <div className="sf-row">
-          <button
-            className="sf-link"
-            onClick={() => {
-              update(key, undefined)
-              setStep(step + 1)
-            }}
-          >
-            Skip
-          </button>
-          <button
-            className="sf-main"
-            disabled={answers[key] === undefined}
-            onClick={() => setStep(step + 1)}
-          >
-            {step === 2 ? 'Find scholarships' : 'Continue'}
-            <ArrowRight size={16} />
-          </button>
+        <div className="sf-between sf-actions">
+          {step > 0 ? (
+            <button onClick={() => setStep(step - 1)}>
+              <ArrowLeft size={16} />
+              Back
+            </button>
+          ) : (
+            <span />
+          )}
+          <div className="sf-row">
+            <button
+              className="sf-link"
+              onClick={() => {
+                update(key, undefined)
+                setStep(step + 1)
+              }}
+            >
+              Skip
+            </button>
+            <button
+              className="sf-main"
+              disabled={answers[key] === undefined}
+              onClick={() => setStep(step + 1)}
+            >
+              {step === 2 ? 'Find scholarships' : 'Continue'}
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      {children || (
+        <aside className="sf-preview sf-intro">
+          <GraduationCap size={30} />
+          <h2>Your shortlist</h2>
+          <p>
+            Choose an answer to see scholarships here. Each question helps
+            narrow the list.
+          </p>
+          <small>You can skip questions and explore without signing in.</small>
+        </aside>
+      )}
+    </div>
   )
 }
 function Compare({ items, open }) {
@@ -335,7 +350,66 @@ function Details({ a, answers, update, back, apply, loading, signedIn }) {
     </section>
   )
 }
+function recommended(a) {
+  return (
+    a.status !== 'Excluded' &&
+    !['Closed', 'Upcoming'].includes(a.window) &&
+    !loan(a)
+  )
+}
+
+function MatchPreview({ items, loading, error, retry, show, inspect }) {
+  const matches = items.filter(recommended)
+  const available = matches.filter((a) => a.window === 'Open' && !a.guidance)
+  const pending = matches.length - available.length
+  const picks = available.length ? available : matches
+  return (
+    <aside className="sf-preview" aria-label="Preliminary matches">
+      {error ? (
+        <div className="sf-between" role="alert">
+          Could not check matches. You can still finish the questions.
+          <button onClick={retry}>Try again</button>
+        </div>
+      ) : loading ? (
+        <strong role="status">Checking your answers…</strong>
+      ) : (
+        <>
+          <div className="sf-between">
+            <strong role="status">
+              {available.length} open{' '}
+              {available.length === 1 ? 'scholarship' : 'scholarships'}
+              {pending > 0 && ' · ' + pending + ' awaiting dates'}
+            </strong>
+            <button className="sf-link" onClick={show}>
+              {matches.length ? 'View matches now' : 'View all listings'}{' '}
+              <ArrowRight size={15} />
+            </button>
+          </div>
+          <small>
+            {matches.length
+              ? 'Based on your answers so far. Check each listing for remaining requirements.'
+              : 'No current matches. Check your answers or explore the full catalogue.'}
+          </small>
+          {picks.slice(0, 2).map((a) => (
+            <button
+              className="sf-pick"
+              key={a.id}
+              onClick={() => inspect(a.id)}
+            >
+              <span>{a.name}</span>
+              <small>{a.guidance ? 'Check notice' : benefit(a)}</small>
+              <ArrowRight size={15} />
+            </button>
+          ))}
+        </>
+      )}
+    </aside>
+  )
+}
+
 function Results({
+  step,
+  setStep,
   signedIn,
   view,
   setView,
@@ -349,9 +423,13 @@ function Results({
 }) {
   const [items, setItems] = useState([])
   const { sort = 'Priority', list = [], compare = false } = view
-  const filter =
-    view.filter ??
-    (Object.values(answers).some((v) => v != null) ? 'Recommended' : 'All')
+  const answered = Object.entries(answers).some(([key, v]) =>
+    key === 'responses'
+      ? Object.values(v || {}).some((x) => x != null)
+      : v != null,
+  )
+  const enabled = answered || step === 3
+  const filter = view.filter ?? (answered ? 'Recommended' : 'All')
   const filterBy = (filter) => setView({ ...view, filter })
   const sortBy = (sort) => setView({ ...view, sort })
   const choose = (list) =>
@@ -360,6 +438,7 @@ function Results({
   const [loading, wait] = useState(true)
   const [attempt, retry] = useState(0)
   useEffect(() => {
+    if (!enabled) return
     const controller = new AbortController()
     wait(true)
     fail(false)
@@ -378,16 +457,39 @@ function Results({
         if (!controller.signal.aborted) wait(false)
       })
     return () => controller.abort()
-  }, [answers, attempt])
+  }, [answers, attempt, enabled])
+  if (step < 3) {
+    function show(filter) {
+      filterBy(filter)
+      setStep(3)
+    }
+    return (
+      <Wizard
+        {...{ step, setStep, answers, update }}
+        browse={() => show('All')}
+      >
+        {answered && (
+          <MatchPreview
+            {...{ items, loading, error }}
+            retry={() => retry(attempt + 1)}
+            show={() => show(items.some(recommended) ? 'Recommended' : 'All')}
+            inspect={(id) => {
+              open(id)
+              show('Recommended')
+            }}
+          />
+        )}
+      </Wizard>
+    )
+  }
   const detail = items.find((a) => a.id === selected)
+  const remaining = ['level', 'band', 'category'].findIndex(
+    (key) => answers[key] == null,
+  )
   const shown = items.filter(
     (a) =>
       filter === 'All' ||
-      (filter === 'Recommended'
-        ? a.status !== 'Excluded' &&
-          !['Closed', 'Upcoming'].includes(a.window) &&
-          !loan(a)
-        : filter === a.jurisdiction),
+      (filter === 'Recommended' ? recommended(a) : filter === a.jurisdiction),
   )
   if (sort === 'Deadline')
     shown.sort((a, b) =>
@@ -422,22 +524,31 @@ function Results({
     <>
       <section className="sf-panel sf-summary">
         <div className="sf-between">
-          <h1>Your matches</h1>
+          <h1>
+            {filter === 'Recommended'
+              ? 'Your matches'
+              : 'Scholarship catalogue'}
+          </h1>
           <button className="sf-link" onClick={reset}>
             Start over
           </button>
         </div>
         <div className="sf-row">
           {[
-            answers.level || 'All levels',
-            bands[answers.band] || 'Income skipped',
-            answers.category || 'Category skipped',
+            answers.level || 'Add education',
+            bands[answers.band] || 'Add income range',
+            answers.category || 'Add category',
           ].map((v, i) => (
             <button key={i} onClick={() => edit(i)}>
               {v} · Edit
             </button>
           ))}
         </div>
+        {answered && remaining >= 0 && (
+          <button className="sf-link" onClick={() => edit(remaining)}>
+            Continue questions <ArrowRight size={16} />
+          </button>
+        )}
         <details>
           <summary>
             <SlidersHorizontal size={16} /> Refine matches
@@ -466,8 +577,9 @@ function Results({
           </div>
         </details>
         <p>
-          Open matches and relevant SSP routes come first. Priority does not
-          predict selection.
+          {filter === 'Recommended'
+            ? 'Matches include listings that need more details. Only the provider can confirm eligibility.'
+            : 'This list includes closed scholarships and listings outside your criteria.'}
         </p>
       </section>
       <div className="sf-between sf-tools">
@@ -679,27 +791,25 @@ export default function Finder() {
             </button>
           </div>
         </div>
-        {step < 3 ? (
-          <Wizard {...{ step, setStep, answers, update }} />
-        ) : (
-          <Results
-            {...{
-              answers,
-              update,
-              reset,
-              selected,
-              open,
-              view,
-              setView,
-              signedIn,
-            }}
-            edit={(i) => {
-              setView({})
-              setStep(i)
-            }}
-            apply={(id) => navigate('/scholarship/apply/' + id)}
-          />
-        )}
+        <Results
+          {...{
+            step,
+            setStep,
+            answers,
+            update,
+            reset,
+            selected,
+            open,
+            view,
+            setView,
+            signedIn,
+          }}
+          edit={(i) => {
+            setView({})
+            setStep(i)
+          }}
+          apply={(id) => navigate('/scholarship/apply/' + id)}
+        />
         <p className="sf-foot">
           <ShieldCheck size={17} /> Finder answers clear on refresh, sign out or
           after 15 minutes of inactivity.
