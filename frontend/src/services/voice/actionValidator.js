@@ -18,7 +18,7 @@ export const APPROVED_ACTIONS = new Set([
   'OPEN_OFFICIAL_URL',
 ])
 
-export const APPROVED_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes'])
+export const APPROVED_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes', '__BACK__'])
 
 export const APPROVED_FORMS = new Set([
   'add-certificate',

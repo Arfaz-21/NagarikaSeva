@@ -17,7 +17,7 @@ const APPROVED_ACTION_TYPES = new Set([
   'OPEN_OFFICIAL_URL',
 ])
 
-const APPROVED_APP_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes'])
+const APPROVED_APP_ROUTES = new Set(['/', '/scholarship', '/certificates', '/schemes', '__BACK__'])
 
 const APPROVED_FORM_IDS = new Set([
   'add-certificate',
@@ -51,6 +51,8 @@ const ROUTE_ALIASES = {
   scheme: '/schemes',
   schemes: '/schemes',
   '/schemes': '/schemes',
+  back: '__BACK__',
+  '__back__': '__BACK__',
 }
 
 function cleanPlainString(val, maxLen = 160) {
@@ -121,7 +123,7 @@ function validateSuggestedAction(rawAction, { serviceKnowledge = null, scholarsh
         valid: true,
         action: {
           type,
-          label: label || `Go to ${route === '/' ? 'Home' : route.slice(1)}`,
+          label: label || (route === '__BACK__' ? 'Go Back' : `Go to ${route === '/' ? 'Home' : route.slice(1)}`),
           payload: { route },
         },
       }

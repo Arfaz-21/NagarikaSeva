@@ -158,7 +158,7 @@ export class SpeechRecognitionProvider {
       if (trimmedFinal) {
         const now = Date.now()
         const isDuplicate =
-          trimmedFinal === this.lastFinalTranscript && now - this.lastFinalAt < 1500
+          trimmedFinal === this.lastFinalTranscript && now - this.lastFinalAt < 2500
         if (!isDuplicate) {
           this.lastFinalTranscript = trimmedFinal
           this.lastFinalAt = now

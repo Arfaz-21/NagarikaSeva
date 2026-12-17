@@ -38,9 +38,9 @@ export const VOICE_LANGUAGES = {
 }
 
 export const VOICE_GREETINGS = {
-  en: 'Hello! Welcome to Jan Setu. I can help you discover scholarships, understand Karnataka government certificates and services, check required documents, and guide you through the website. You can speak to me in English, Kannada, or Hindi. How can I help you today?',
-  kn: 'ನಮಸ್ಕಾರ! ಜನ ಸೇತುಗೆ ಸ್ವಾಗತ. ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಲು, ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ತಿಳಿಯಲು, ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು ವೆಬ್‌ಸೈಟ್ ಬಳಸಲು ನಾನು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ. ನೀವು ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಮಾತನಾಡಬಹುದು. ಇಂದು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?',
-  hi: 'नमस्ते! जन सेतु में आपका स्वागत है। मैं आपको छात्रवृत्ति खोजने, कर्नाटक सरकार के प्रमाणपत्रों और सेवाओं को समझने, आवश्यक दस्तावेज़ जांचने और वेबसाइट उपयोग करने में मदद कर सकती हूँ। आप मुझसे हिंदी, कन्नड़ या अंग्रेज़ी में बात कर सकते हैं। आज मैं आपकी क्या सहायता करूँ?',
+  en: "Hi! I'm Jan Setu. How can I help you today?",
+  kn: 'ನಮಸ್ಕಾರ! ನಾನು ಜನ ಸೇತು. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?',
+  hi: 'नमस्ते! मैं जन सेतु हूँ। आज मैं आपकी क्या मदद करूँ?',
 }
 
 /**

@@ -6,6 +6,7 @@
 
 import { SpeechRecognitionProvider } from './SpeechRecognitionProvider.js'
 import { SpeechSynthesisProvider } from './SpeechSynthesisProvider.js'
+import { AudioBargeInDetector } from './AudioBargeInDetector.js'
 import {
   VOICE_GREETINGS,
   VOICE_LANGUAGES,
@@ -34,6 +35,8 @@ export class VoiceSessionManager {
   } = {}) {
     this.recognition = new SpeechRecognitionProvider()
     this.synthesis = new SpeechSynthesisProvider()
+    this.bargeInDetector = new AudioBargeInDetector()
+    this.hasGreeted = false
     this.responder = responder
     this.healthChecker = healthChecker
     this.onClearSession = onClearSession
@@ -221,9 +224,11 @@ export class VoiceSessionManager {
     this.lastFailedTurn = null
     this.lastErrorCanRetry = false
     this._abortActiveRequest()
+    this.bargeInDetector.stop()
     this.recognition.abort()
     this.synthesis.cancel()
     this._resolvePendingSpeak()
+    this.hasGreeted = false
     this._setState(VOICE_STATES.IDLE)
   }
 
@@ -256,6 +261,7 @@ export class VoiceSessionManager {
     this.turnId += 1
     this._abortActiveRequest()
     this.synthesis.cancel()
+    this.bargeInDetector.stop()
     this._resolvePendingSpeak()
     this.interimTranscript = ''
     this._setState(VOICE_STATES.INTERRUPTED)
@@ -347,6 +353,12 @@ export class VoiceSessionManager {
   }
 
   async _speakGreeting() {
+    if (this.hasGreeted) {
+      this._resumeListeningIfActive()
+      return
+    }
+    this.hasGreeted = true
+
     const greeting = VOICE_GREETINGS[this.language] || VOICE_GREETINGS.en
     const currentTurn = this.turnId
 
@@ -621,6 +633,14 @@ export class VoiceSessionManager {
       this.recognition.abort()
       this._setState(VOICE_STATES.SPEAKING)
 
+      if (!this.isMuted && AudioBargeInDetector.isSupported()) {
+        this.bargeInDetector.start(() => {
+          if (this.turnId === turn && this.sessionActive && this.state === VOICE_STATES.SPEAKING) {
+            this.interrupt()
+          }
+        })
+      }
+
       const started = this.synthesis.speak(text, {
         langCode,
         onStart: () => {
@@ -629,12 +649,14 @@ export class VoiceSessionManager {
           }
         },
         onEnd: () => {
+          this.bargeInDetector.stop()
           if (this.turnId === turn && this.sessionActive) {
             this._resumeListeningIfActive()
           }
           finish()
         },
         onError: (err) => {
+          this.bargeInDetector.stop()
           if (this.turnId === turn && this.sessionActive) {
             this.statusNotice = err.message
             this._resumeListeningIfActive()
@@ -644,6 +666,7 @@ export class VoiceSessionManager {
       })
 
       if (!started) {
+        this.bargeInDetector.stop()
         this._resumeListeningIfActive()
         finish()
       }

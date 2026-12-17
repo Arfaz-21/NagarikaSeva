@@ -161,9 +161,9 @@ class OllamaProvider {
           },
           keep_alive: '15m',
           options: {
-            temperature: 0.4,
-            num_predict: 450,
-            num_ctx: 3072,
+            temperature: 0.35,
+            num_predict: 260,
+            num_ctx: 2048,
           },
         },
         {

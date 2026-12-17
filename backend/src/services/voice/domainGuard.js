@@ -21,7 +21,9 @@ const IN_DOMAIN_KEYWORDS = [
   'dashboard', 'form', 'field', 'autofill', 'service centre', 'service center', 'student',
   'hello', 'hi', 'hey', 'namaste', 'namaskara', 'help', 'thank', 'thanks', 'kannada', 'hindi', 'english',
   'ವಿದ್ಯಾರ್ಥಿವೇತನ', 'ಪ್ರಮಾಣಪತ್ರ', 'ಆದಾಯ', 'ಜಾತಿ', 'ವಾಸಸ್ಥಳ', 'ದಾಖಲೆ', 'ಅರ್ಜಿ', 'ಯೋಜನೆ', 'ಕರ್ನಾಟಕ', 'ಸರ್ಕಾರ', 'ನಮಸ್ಕಾರ', 'ಸಹಾಯ',
-  'छात्रवृत्ति', 'प्रमाणपत्र', 'आय', 'जाति', 'निवास', 'दस्तावेज', 'आवेदन', 'योजना', 'कर्नाटक', 'सरकार', 'नमस्ते', 'मदद',
+  'छात्रवृत्ति', 'स्कॉलरशिप', 'प्रमाणपत्र', 'सर्टिफिकेट', 'आय', 'जाति', 'निवास', 'दस्तावेज', 'आवेदन', 'योजना', 'योजनाएं', 'कर्नाटक', 'सरकार', 'नमस्ते', 'मदद',
+  'खोलो', 'दिखाओ', 'वापस', 'जाओ', 'होम', 'kholo', 'dikhao', 'wapas', 'jao', 'meri',
+  'seva sindhu', 'सेवा सिंधु', 'ಸೇವಾ ಸಿಂಧು', 'राशन कार्ड', 'ration card', 'ರೇಷನ್ ಕಾರ್ಡ್',
 ]
 
 const CLEARLY_OFF_TOPIC_PATTERNS = [
@@ -52,7 +54,7 @@ function detectLanguage(text, fallback = 'en') {
   if (/[\u0900-\u097F]/.test(text)) return 'hi'
 
   const lower = text.toLowerCase()
-  if (/\b(mujhe|chahiye|kya|kaise|namaste|batao|mera|yojana|pramanpatra)\b/.test(lower)) {
+  if (/\b(mujhe|chahiye|kya|kaise|namaste|batao|mera|meri|yojana|pramanpatra|kholo|dikhao|wapas|jao)\b/.test(lower)) {
     return 'hi'
   }
   if (/\b(nanage|beku|hege|namaskara|vidyarthi|yavudu|maadi)\b/.test(lower)) {

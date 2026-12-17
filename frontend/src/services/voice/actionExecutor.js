@@ -56,8 +56,13 @@ export function executeVoiceAction(rawAction, { navigate, syncContext, setActive
   try {
     switch (type) {
       case 'NAVIGATE':
-        navigate?.(payload.route)
-        result.message = `Navigated to ${payload.route}.`
+        if (payload.route === '__BACK__') {
+          navigate?.(-1)
+          result.message = 'Navigated back to the previous page.'
+        } else {
+          navigate?.(payload.route)
+          result.message = `Navigated to ${payload.route}.`
+        }
         break
 
       case 'OPEN_SCHOLARSHIP':

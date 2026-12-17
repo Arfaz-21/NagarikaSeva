@@ -5,15 +5,16 @@ import {
   CheckCircle2,
   ExternalLink,
   Hand,
+  HelpCircle,
   Loader2,
   MapPin,
+  Maximize2,
   Mic,
   MicOff,
   Minimize2,
   PhoneOff,
   RotateCcw,
   Send,
-  ShieldAlert,
   Sparkles,
   User,
   Volume2,
@@ -99,7 +100,7 @@ export default function VoiceChat({ floating = true }) {
         }
       },
       onClearSession: (sessionId) => {
-        voiceAPI.clearSession(sessionId).catch(() => {})
+        voiceAPI.clearSession(sessionId).catch(() => { })
       },
       responder: async (text, { language, sessionId, context, signal }) => {
         try {
@@ -127,8 +128,9 @@ export default function VoiceChat({ floating = true }) {
 
   const [snapshot, setSnapshot] = useState(() => managerRef.current.getSnapshot())
   const [isOpen, setIsOpen] = useState(!floating)
+  const [isExpanded, setIsExpanded] = useState(false)
   const [textInput, setTextInput] = useState('')
-  const [showPrivacyNotice, setShowPrivacyNotice] = useState(true)
+  const [showPrivacyHelp, setShowPrivacyHelp] = useState(false)
   const [proactiveDismissed, setProactiveDismissed] = useState(false)
   const [centreDistrict, setCentreDistrict] = useState('')
   const [centreStatus, setCentreStatus] = useState('')
@@ -256,14 +258,14 @@ export default function VoiceChat({ floating = true }) {
       ? null
       : contextState.activeForm === 'add-certificate'
         ? {
-            text: 'Tip: You are logging an existing certificate. Need help with Certificate Number or dates?',
-            prompt: 'What should I enter here?',
-          }
+          text: 'Tip: You are logging an existing certificate. Need help with Certificate Number or dates?',
+          prompt: 'What should I enter here?',
+        }
         : contextState.page === '/scholarship'
           ? {
-              text: 'Tip: Ask me to check your scholarship eligibility or required documents.',
-              prompt: 'Find scholarships for me',
-            }
+            text: 'Tip: Ask me to check your scholarship eligibility or required documents.',
+            prompt: 'Find scholarships for me',
+          }
           : null
 
   const stateMeta = STATE_BADGE_MAP[snapshot.state] || STATE_BADGE_MAP[VOICE_STATES.IDLE]
@@ -272,19 +274,15 @@ export default function VoiceChat({ floating = true }) {
     (snapshot.state === VOICE_STATES.SPEAKING || snapshot.state === VOICE_STATES.PROCESSING)
   const currentLangCapabilities = snapshot.capabilities.languages[snapshot.language]
 
-  const baseLlmSummary = !snapshot.llmStatus.checked
-    ? 'Checking local AI…'
-    : snapshot.llmStatus.ok
-      ? `Ollama (${snapshot.llmStatus.model}) • Ready`
-      : snapshot.llmStatus.code === 'MODEL_NOT_INSTALLED'
-        ? `Model missing (${snapshot.llmStatus.model})`
-        : 'Local AI unavailable'
-
-  const llmSummary = !snapshot.capabilities.isOnline
+  const assistantStatusText = !snapshot.capabilities.isOnline
     ? snapshot.llmStatus.ok
-      ? `No internet • ${baseLlmSummary}`
+      ? 'No internet • Text mode ready'
       : 'Offline'
-    : baseLlmSummary
+    : !snapshot.llmStatus.checked
+      ? 'Jan Setu Assistant • Connecting…'
+      : snapshot.llmStatus.ok
+        ? 'Jan Setu Assistant • Ready'
+        : 'Jan Setu Assistant • Unavailable'
 
   const panelContent = (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden h-full">
@@ -310,12 +308,32 @@ export default function VoiceChat({ floating = true }) {
               ) : (
                 <WifiOff className="w-3 h-3 text-amber-300 flex-shrink-0" />
               )}
-              <span className="truncate">{llmSummary}</span>
+              <span className="truncate">{assistantStatusText}</span>
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setShowPrivacyHelp((v) => !v)}
+            title="Privacy & help"
+            aria-label="Toggle privacy and help info"
+            className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors"
+          >
+            <HelpCircle className="w-4 h-4" />
+          </button>
+          {floating && (
+            <button
+              type="button"
+              onClick={() => setIsExpanded((v) => !v)}
+              title={isExpanded ? 'Compact size' : 'Expand view'}
+              aria-label={isExpanded ? 'Compact voice panel' : 'Expand voice panel'}
+              className="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          )}
           {snapshot.sessionActive && (
             <button
               type="button"
@@ -359,11 +377,10 @@ export default function VoiceChat({ floating = true }) {
                     ? `${lang.label}: speech output voice unavailable in this browser (text works)`
                     : `${lang.label} (${lang.bcp47})`
                 }
-                className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors flex items-center gap-1 ${
-                  active
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
-                }`}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors flex items-center gap-1 ${active
+                  ? 'bg-primary-600 text-white'
+                  : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
+                  }`}
               >
                 <span>{lang.nativeLabel}</span>
                 {ttsMissing && (
@@ -381,19 +398,17 @@ export default function VoiceChat({ floating = true }) {
         </span>
       </div>
 
-      {/* Privacy Warning Banner */}
-      {showPrivacyNotice && (
-        <div className="px-3 py-2 bg-amber-50 border-b border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
-          <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-          <p className="flex-1 leading-snug">
-            Browser voice recognition may use your browser/OS speech service. Do not dictate
-            Aadhaar numbers, bank details, passwords, or OTPs — use text input for sensitive info.
+      {/* Optional Privacy & Help Info (hidden by default) */}
+      {showPrivacyHelp && (
+        <div className="px-4 py-2.5 bg-slate-50 border-b border-gray-200 text-gray-700 text-xs flex items-start gap-2">
+          <p className="flex-1 leading-relaxed">
+            Browser voice recognition may use your browser/OS speech service. Please avoid dictating Aadhaar numbers, bank details, passwords, or OTPs — use text input for sensitive details.
           </p>
           <button
             type="button"
-            onClick={() => setShowPrivacyNotice(false)}
-            aria-label="Dismiss privacy notice"
-            className="text-amber-700 hover:text-amber-900 p-0.5"
+            onClick={() => setShowPrivacyHelp(false)}
+            aria-label="Close privacy info"
+            className="text-gray-500 hover:text-gray-800 p-0.5"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -407,34 +422,33 @@ export default function VoiceChat({ floating = true }) {
         (currentLangCapabilities?.voicesLoaded &&
           !currentLangCapabilities?.supported &&
           snapshot.language !== 'en')) && (
-        <div
-          className={`px-3 py-2 text-xs border-b flex items-start justify-between gap-2 ${
-            snapshot.errorMessage
+          <div
+            className={`px-3 py-2 text-xs border-b flex items-start justify-between gap-2 ${snapshot.errorMessage
               ? 'bg-red-50 border-red-200 text-red-800'
               : 'bg-blue-50 border-blue-200 text-blue-800'
-          }`}
-        >
-          <div className="flex items-start gap-2 flex-1 min-w-0">
-            <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-            <p className="leading-snug">
-              {snapshot.errorMessage ||
-                snapshot.statusNotice ||
-                (!snapshot.llmStatus.ok && snapshot.llmStatus.message) ||
-                currentLangCapabilities?.reason}
-            </p>
+              }`}
+          >
+            <div className="flex items-start gap-2 flex-1 min-w-0">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+              <p className="leading-snug">
+                {snapshot.errorMessage ||
+                  snapshot.statusNotice ||
+                  (!snapshot.llmStatus.ok && snapshot.llmStatus.message) ||
+                  currentLangCapabilities?.reason}
+              </p>
+            </div>
+            {snapshot.lastErrorCanRetry && (
+              <button
+                type="button"
+                onClick={() => managerRef.current.retryLastMessage()}
+                className="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-medium flex items-center gap-1 flex-shrink-0"
+              >
+                <RotateCcw className="w-3 h-3" />
+                Retry
+              </button>
+            )}
           </div>
-          {snapshot.lastErrorCanRetry && (
-            <button
-              type="button"
-              onClick={() => managerRef.current.retryLastMessage()}
-              className="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-medium flex items-center gap-1 flex-shrink-0"
-            >
-              <RotateCcw className="w-3 h-3" />
-              Retry
-            </button>
-          )}
-        </div>
-      )}
+        )}
 
       {/* Live Voice Stage */}
       <div className="px-4 py-3 bg-slate-50 border-b border-gray-200 flex items-center justify-between gap-3">
@@ -466,14 +480,14 @@ export default function VoiceChat({ floating = true }) {
               snapshot.state === VOICE_STATES.INTERRUPTED ||
               snapshot.state === VOICE_STATES.ERROR ||
               snapshot.state === VOICE_STATES.DISCONNECTED) && (
-              <p className="text-xs text-gray-600 truncate">
-                {!snapshot.sessionActive
-                  ? 'Click Start Voice or type below'
-                  : snapshot.isMuted
-                    ? 'Microphone muted — tap Unmute or type'
-                    : 'Ready'}
-              </p>
-            )}
+                <p className="text-xs text-gray-600 truncate">
+                  {!snapshot.sessionActive
+                    ? 'Click Start Voice or type below'
+                    : snapshot.isMuted
+                      ? 'Microphone muted — tap Unmute or type'
+                      : 'Ready'}
+                </p>
+              )}
           </div>
         </div>
 
@@ -490,7 +504,7 @@ export default function VoiceChat({ floating = true }) {
       </div>
 
       {/* Conversation History / Captions */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-white min-h-[120px]">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white min-h-[180px]">
         {snapshot.messages.map((msg) => {
           const isUser = msg.role === 'user'
           return (
@@ -505,11 +519,10 @@ export default function VoiceChat({ floating = true }) {
               )}
 
               <div
-                className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                  isUser
-                    ? 'bg-primary-600 text-white rounded-br-sm'
-                    : 'bg-gray-100 text-gray-800 rounded-bl-sm'
-                }`}
+                className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${isUser
+                  ? 'bg-primary-600 text-white rounded-br-sm'
+                  : 'bg-gray-100 text-gray-800 rounded-bl-sm'
+                  }`}
               >
                 <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                 {!isUser && Array.isArray(msg.groundedServices) && msg.groundedServices.length > 0 && (
@@ -559,27 +572,20 @@ export default function VoiceChat({ floating = true }) {
                 )}
                 {!isUser && msg.actionResult && (
                   <div
-                    className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium ${
-                      msg.actionResult.ok
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-amber-50 text-amber-800'
-                    }`}
+                    className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium ${msg.actionResult.ok
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-amber-50 text-amber-800'
+                      }`}
                   >
                     <CheckCircle2 className="w-3 h-3" />
                     <span>{msg.actionResult.message}</span>
                   </div>
                 )}
                 <div
-                  className={`flex items-center gap-2 mt-1 text-[10px] ${
-                    isUser ? 'text-primary-100 justify-end' : 'text-gray-400'
-                  }`}
+                  className={`flex items-center gap-2 mt-1 text-[10px] ${isUser ? 'text-primary-100 justify-end' : 'text-gray-400'
+                    }`}
                 >
                   <span className="uppercase">{msg.language || 'en'}</span>
-                  {msg.model && !isUser && (
-                    <span className="px-1.5 bg-gray-200 text-gray-600 rounded">
-                      {msg.model}
-                    </span>
-                  )}
                   <span>{msg.timestamp}</span>
                 </div>
               </div>
@@ -597,7 +603,7 @@ export default function VoiceChat({ floating = true }) {
 
       {/* Active Structured Action Card (Checklist / Steps / Centres / Field Help) */}
       {activeActionCard && (
-        <div className="px-3.5 py-2.5 bg-indigo-50 border-t border-indigo-200 text-xs text-gray-800 max-h-40 overflow-y-auto">
+        <div className="px-4 py-3 bg-indigo-50 border-t border-indigo-200 text-xs text-gray-800 max-h-60 overflow-y-auto">
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <span className="font-semibold text-indigo-900">
               {activeActionCard.payload?.title || activeActionCard.label}
@@ -758,11 +764,10 @@ export default function VoiceChat({ floating = true }) {
                 type="button"
                 onClick={() => managerRef.current.toggleMute()}
                 disabled={!snapshot.capabilities.sttSupported}
-                className={`flex-1 py-2 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
-                  snapshot.isMuted
-                    ? 'bg-primary-600 hover:bg-primary-700 text-white'
-                    : 'bg-white border border-gray-300 hover:bg-gray-100 text-gray-700'
-                } disabled:opacity-50 disabled:cursor-not-allowed`}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${snapshot.isMuted
+                  ? 'bg-primary-600 hover:bg-primary-700 text-white'
+                  : 'bg-white border border-gray-300 hover:bg-gray-100 text-gray-700'
+                  } disabled:opacity-50 disabled:cursor-not-allowed`}
               >
                 {snapshot.isMuted ? (
                   <>
@@ -826,7 +831,9 @@ export default function VoiceChat({ floating = true }) {
     <>
       {isOpen && (
         <div
-          className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[540px] max-h-[75vh] animate-fade-in"
+          className={`fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] ${
+            isExpanded ? 'sm:w-[680px] md:w-[760px] h-[85vh]' : 'sm:w-[460px] md:w-[500px] h-[620px] max-h-[82vh]'
+          } animate-fade-in transition-all duration-200`}
           role="dialog"
           aria-label="Jan Setu Voice Assistant"
         >

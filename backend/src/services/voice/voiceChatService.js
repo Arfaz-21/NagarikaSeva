@@ -15,9 +15,9 @@ const {
 } = require('./domainGuard')
 
 const LANGUAGE_INSTRUCTIONS = {
-  en: 'Respond in clear, natural English.',
-  kn: 'Respond in natural Kannada (ಕನ್ನಡ script). Keep government terms clear and easy to understand.',
-  hi: 'Respond in natural Hindi (देवनागरी script). Keep government terms clear and easy to understand.',
+  en: 'Respond strictly in clear, natural English.',
+  kn: 'Respond strictly in natural Kannada (ಕನ್ನಡ script ONLY — do not reply in English). Keep government terms clear.',
+  hi: 'Respond strictly in natural Hindi (देवनागरी script ONLY — do not reply in English). Keep government terms clear.',
 }
 
 function inferTopic(text, previousTopic, pageContext) {
@@ -120,6 +120,43 @@ function resolveActionIntent(text, { matchedServices = [], scholarshipResult = n
   const lower = text.toLowerCase()
   const primaryService = matchedServices[0] || null
 
+  const hasPortalOpenVerb =
+    /\b(open|visit|launch|go\s+to|show|kholo|dikhao)\b/i.test(lower) ||
+    /(खोलो|दिखाओ|ತೆರೆಯಿರಿ|ತೋರಿಸಿ)/.test(text)
+
+  if (
+    hasPortalOpenVerb &&
+    (/\b(seva\s*sindhu|sevasindhu)\b/i.test(lower) || /(सेवा\s*सिंधु|ಸೇವಾ\s*ಸಿಂಧು)/.test(text))
+  ) {
+    return {
+      type: 'OPEN_OFFICIAL_URL',
+      label: 'Open Seva Sindhu',
+      payload: { url: 'https://sevasindhu.karnataka.gov.in' },
+    }
+  }
+
+  if (
+    hasPortalOpenVerb &&
+    (/\b(nadakacheri|ajsk)\b/i.test(lower) || /(नाडकाचेरी|ನಡಕಚೇರಿ|ನಾಡಕಚೇರಿ)/.test(text))
+  ) {
+    return {
+      type: 'OPEN_OFFICIAL_URL',
+      label: 'Open Nadakacheri',
+      payload: { url: 'https://nadakacheri.karnataka.gov.in' },
+    }
+  }
+
+  if (
+    hasPortalOpenVerb &&
+    (/\b(ssp)\b/i.test(lower) || /(एसएसपी|ಎಸ್‌ಎಸ್‌ಪಿ)/.test(text))
+  ) {
+    return {
+      type: 'OPEN_OFFICIAL_URL',
+      label: 'Open SSP Portal',
+      payload: { url: 'https://ssp.postmatric.karnataka.gov.in' },
+    }
+  }
+
   if (/\b(official\s+(website|portal|site|link)|open\s+official|visit\s+portal)\b/i.test(lower)) {
     const url =
       primaryService?.officialWebsite ||
@@ -145,15 +182,23 @@ function resolveActionIntent(text, { matchedServices = [], scholarshipResult = n
         explanation: isHighlight
           ? undefined
           : getFieldExplanation(
-              pageContext.activeForm,
-              pageContext.currentField,
-              pageContext.currentFieldLabel
-            ),
+            pageContext.activeForm,
+            pageContext.currentField,
+            pageContext.currentFieldLabel
+          ),
       },
     }
   }
 
-  if (/\b(open|show|go\s+to|take\s+me\s+to|navigate\s+to)\b/i.test(lower)) {
+  if (/\b(go\s+back|back|wapas\s+jao|peeche\s+jao)\b/i.test(lower) || /(वापस\s*जाओ|पीछे\s*जाओ)/.test(text)) {
+    return { type: 'NAVIGATE', payload: { route: '__BACK__' } }
+  }
+
+  const hasNavVerb =
+    /\b(open|show|go\s+to|take\s+me\s+to|navigate\s+to|kholo|dikhao|chalo)\b/i.test(lower) ||
+    /(खोलो|दिखाओ|जाओ|ತೆರೆಯಿರಿ|ತೋರಿಸಿ)/.test(text)
+
+  if (hasNavVerb) {
     if (/\b(add\s+certificate|certificate\s+form)\b/i.test(lower)) {
       return { type: 'OPEN_FORM', payload: { formId: 'add-certificate' } }
     }
@@ -166,16 +211,16 @@ function resolveActionIntent(text, { matchedServices = [], scholarshipResult = n
     if (primaryService && /\b(service|certificate|page|details)\b/i.test(lower)) {
       return { type: 'OPEN_SERVICE', payload: { serviceId: primaryService.id } }
     }
-    if (/\b(scholarships?|ssp|nsp)\b/i.test(lower)) {
+    if (/\b(scholarships?|ssp|nsp)\b/i.test(lower) || /(छात्रवृत्ति|स्कॉलरशिप|ವಿದ್ಯಾರ್ಥಿವೇತನ)/.test(text)) {
       return { type: 'NAVIGATE', payload: { route: '/scholarship' } }
     }
-    if (/\b(certificates?)\b/i.test(lower)) {
+    if (/\b(certificates?)\b/i.test(lower) || /(सर्टिफिकेट|प्रमाणपत्र|ಪ್ರಮಾಣಪತ್ರ)/.test(text)) {
       return { type: 'NAVIGATE', payload: { route: '/certificates' } }
     }
-    if (/\b(schemes?|yojana)\b/i.test(lower)) {
+    if (/\b(schemes?|yojana|yojanayein)\b/i.test(lower) || /(योजना|योजनाएं|ಯೋಜನೆ)/.test(text)) {
       return { type: 'NAVIGATE', payload: { route: '/schemes' } }
     }
-    if (/\b(home|main\s+page)\b/i.test(lower)) {
+    if (/\b(home|main\s+page)\b/i.test(lower) || /(होम|ಮುಖಪುಟ)/.test(text)) {
       return { type: 'NAVIGATE', payload: { route: '/' } }
     }
   }
@@ -234,11 +279,12 @@ function buildSystemPrompt({
   }
 
   return [
-    'You are Jan Setu (NagarikaSeva), a helpful voice assistant for Karnataka students covering scholarships, Karnataka government certificates, schemes, documents, and service centres.',
-    `${langInstruction} Keep replies concise (2-4 short sentences for voice playback) without markdown tables.`,
+    'You are Jan Setu (NagarikaSeva), a live voice assistant for Karnataka students covering scholarships, Karnataka certificates, schemes, and service centres.',
+    `${langInstruction} Reply in 1-3 short, natural sentences suitable for voice. Answer directly without repeating the question or filler like "Sure" or "Certainly".`,
+    'Never say you are in a mock environment or cannot open websites; Jan Setu opens approved portals and dashboards directly.',
     'Only assist with Jan Setu, scholarships, and Karnataka government services; politely redirect unrelated topics.',
-    'Use the verified service reference and website context below when answering. Never invent fees, processing days, helpline numbers, deadlines, or URLs; if marked unverified or mock, state that clearly and direct students to check official portals (nadakacheri.karnataka.gov.in, sevasindhu.karnataka.gov.in, ssp.postmatric.karnataka.gov.in). Never ask for Aadhaar numbers, bank passwords, or OTPs.',
-    'Respond as JSON with string field "reply" and optional "actionType" (one of NAVIGATE, OPEN_SCHOLARSHIP, OPEN_SERVICE, SHOW_CHECKLIST, SHOW_APPLICATION_STEPS, OPEN_FORM, HIGHLIGHT_FIELD, EXPLAIN_FIELD, SHOW_APPLICATION_STATUS, SHOW_SERVICE_CENTRES, OPEN_OFFICIAL_URL) and optional "actionTarget".',
+    'Use the verified service reference below when answering. Never invent fees, processing days, or deadlines; advise checking official portals (nadakacheri.karnataka.gov.in, sevasindhu.karnataka.gov.in, ssp.postmatric.karnataka.gov.in) when exact details are needed. Never ask for Aadhaar numbers, bank passwords, or OTPs.',
+    'Respond as JSON with string field "reply" and optional "actionType" (NAVIGATE, OPEN_SCHOLARSHIP, OPEN_SERVICE, SHOW_CHECKLIST, SHOW_APPLICATION_STEPS, OPEN_FORM, HIGHLIGHT_FIELD, EXPLAIN_FIELD, SHOW_APPLICATION_STATUS, SHOW_SERVICE_CENTRES, OPEN_OFFICIAL_URL) and optional "actionTarget".',
     ...contextParts,
   ].join(' ')
 }
@@ -329,20 +375,31 @@ class VoiceChatService {
       pageContext: safeContext,
     })
 
-    // Fast-path pure navigation commands (<50ms) for snappy live-demo responsiveness
-    if (deterministicCandidate?.type === 'NAVIGATE') {
+    // Fast-path pure navigation & official portal commands (<50ms)
+    if (deterministicCandidate?.type === 'NAVIGATE' || deterministicCandidate?.type === 'OPEN_OFFICIAL_URL') {
       const navValidation = validateSuggestedAction(deterministicCandidate, {
         serviceKnowledge: this.serviceKnowledge,
         scholarshipAdapter: this.scholarshipAdapter,
       })
       if (navValidation.valid) {
-        const navLabels = {
-          '/': { en: 'Opening the Home page.', kn: 'ಮುಖಪುಟವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'होम पेज खोला जा रहा है।' },
-          '/scholarship': { en: 'Opening the Scholarships dashboard.', kn: 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'छात्रवृत्ति डैशबोर्ड खोला जा रहा है।' },
-          '/certificates': { en: 'Opening the Certificates dashboard.', kn: 'ಪ್ರಮಾಣಪತ್ರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'प्रमाणपत्र डैशबोर्ड खोला जा रहा है।' },
-          '/schemes': { en: 'Opening the Government Schemes dashboard.', kn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'सरकारी योजना डैशबोर्ड खोला जा रहा है।' },
+        let quickReply = 'Opening that now.'
+        if (navValidation.action.type === 'NAVIGATE') {
+          const navLabels = {
+            '/': { en: 'Opening Home.', kn: 'ಮುಖಪುಟವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'होम पेज खोल रही हूँ।' },
+            '/scholarship': { en: 'Opening Scholarships.', kn: 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'छात्रवृत्ति पेज खोल रही हूँ।' },
+            '/certificates': { en: 'Opening Certificates.', kn: 'ಪ್ರಮಾಣಪತ್ರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'प्रमाणपत्र पेज खोल रही हूँ।' },
+            '/schemes': { en: 'Opening Government Schemes.', kn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ.', hi: 'सरकारी योजनाएं खोल रही हूँ।' },
+            __BACK__: { en: 'Going back.', kn: 'ಹಿಂದಿನ ಪುಟಕ್ಕೆ ಹೋಗಲಾಗುತ್ತಿದೆ.', hi: 'वापस जा रही हूँ।' },
+          }
+          quickReply = navLabels[navValidation.action.payload.route]?.[activeLang] || 'Opening that page now.'
+        } else {
+          const portalLabels = {
+            en: `Opening ${navValidation.action.label || 'the official portal'} in a new tab.`,
+            kn: 'ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ.',
+            hi: 'आधिकारिक सरकारी पोर्टल नए टैब में खोल रही हूँ।',
+          }
+          quickReply = portalLabels[activeLang] || portalLabels.en
         }
-        const quickReply = navLabels[navValidation.action.payload.route]?.[activeLang] || 'Opening that page now.'
         this.sessionStore.appendTurn(session.id, safeUserText, quickReply, {
           language: activeLang,
           topic: nextTopic,
