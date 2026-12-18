@@ -38,9 +38,9 @@ export const VOICE_LANGUAGES = {
 }
 
 export const VOICE_GREETINGS = {
-  en: "Hi! I'm Jan Setu. How can I help you today?",
-  kn: 'ನಮಸ್ಕಾರ! ನಾನು ಜನ ಸೇತು. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?',
-  hi: 'नमस्ते! मैं जन सेतु हूँ। आज मैं आपकी क्या मदद करूँ?',
+  en: "Hi! I'm SevaMitra. How can I help you today?",
+  kn: 'ನಮಸ್ಕಾರ! ನಾನು ಸೇವಾಮಿತ್ರ. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?',
+  hi: 'नमस्ते! मैं सेवामित्र हूँ। आज मैं आपकी क्या मदद करूँ?',
 }
 
 /**
@@ -83,7 +83,7 @@ export function containsSensitiveDataHint(text) {
   return aadhaarPattern.test(text) || /\d{12}/.test(cleaned) || sensitiveKeywords.test(text)
 }
 
-export const WAKE_PHRASES = ['hey jan setu', 'jan setu']
+export const WAKE_PHRASES = ['hey sevamitra', 'sevamitra', 'hey seva mitra', 'seva mitra']
 
 /**
  * Normalize case, whitespace, and punctuation to detect configured wake phrases

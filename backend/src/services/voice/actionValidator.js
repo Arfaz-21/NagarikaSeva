@@ -1,5 +1,5 @@
 /**
- * Strict backend schema and allowlist validator for Jan Setu website actions.
+ * Strict backend schema and allowlist validator for SevaMitra website actions.
  * Prevents arbitrary JavaScript, unapproved routes, or unverified external URLs.
  */
 

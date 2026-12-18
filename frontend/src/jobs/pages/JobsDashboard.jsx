@@ -17,7 +17,8 @@ import JobDetailsModal from '../components/JobDetailsModal'
 
 export default function JobsDashboard() {
   const location = useLocation()
-  const { t } = useJobT()
+  const { t, language } = useJobT()
+  const isKn = language === 'kn'
   const isCentral = location.pathname.includes('/jobs/central')
   const [jobs, setJobs] = useState([])
   const [loading, setLoading] = useState(true)
@@ -124,7 +125,7 @@ export default function JobsDashboard() {
               className="flex-1 py-2 bg-primary-50 text-primary-700 rounded-lg font-semibold text-sm hover:bg-primary-100 transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <Eye className="w-4 h-4" />
-              <span>View Details</span>
+              <span>{isKn ? 'ವಿವರಗಳನ್ನು ನೋಡಿ' : 'View Details'}</span>
             </button>
 
             <a
@@ -138,7 +139,7 @@ export default function JobsDashboard() {
                   : 'bg-primary-600 text-white hover:bg-primary-700'
               }`}
             >
-              <span>{isClosed ? 'Portal' : 'Apply'}</span>
+              <span>{isClosed ? (isKn ? 'ಪೋರ್ಟಲ್' : 'Portal') : (isKn ? 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Apply')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -153,15 +154,19 @@ export default function JobsDashboard() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-xs font-bold uppercase tracking-wider">
             {isCentral ? <Building2 className="w-4 h-4" /> : <Landmark className="w-4 h-4" />}
-            <span>{isCentral ? 'Central Government' : 'Karnataka State'}</span>
+            <span>{isCentral ? (isKn ? 'ಕೇಂದ್ರ ಸರ್ಕಾರ' : 'Central Government') : (isKn ? 'ಕರ್ನಾಟಕ ರಾಜ್ಯ' : 'Karnataka State')}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
             {isCentral ? t('central_jobs') : t('karnataka_jobs')}
           </h2>
           <p className="text-gray-600 text-sm">
             {isCentral
-              ? 'Browse active banking, railways, defence, and sports quota recruitments, inspect full details, and apply on official portals.'
-              : 'Browse active KEA, Forest, School Education, Judiciary, and KPTCL Karnataka state recruitments, inspect full details, and apply on official portals.'}
+              ? (isKn
+                ? 'ಸಕ್ರಿಯ ಬ್ಯಾಂಕಿಂಗ್, ರೈಲ್ವೆ, ರಕ್ಷಣಾ ಮತ್ತು ಕ್ರೀಡಾ ಕೋಟಾ ನೇಮಕಾತಿಗಳನ್ನು ನೋಡಿ, ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.'
+                : 'Browse active banking, railways, defence, and sports quota recruitments, inspect full details, and apply on official portals.')
+              : (isKn
+                ? 'ಸಕ್ರಿಯ KEA, ಅರಣ್ಯ, ಶಾಲಾ ಶಿಕ್ಷಣ, ನ್ಯಾಯಾಂಗ ಮತ್ತು KPTCL ಕರ್ನಾಟಕ ರಾಜ್ಯ ನೇಮಕಾತಿಗಳನ್ನು ನೋಡಿ, ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.'
+                : 'Browse active KEA, Forest, School Education, Judiciary, and KPTCL Karnataka state recruitments, inspect full details, and apply on official portals.')}
           </p>
         </div>
         <Link
@@ -183,8 +188,8 @@ export default function JobsDashboard() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isCentral
-                  ? 'Search by exam, bank, railway, or post...'
-                  : 'Search by exam, KEA, KPTCL, court, or post...'
+                  ? (isKn ? 'ಪರೀಕ್ಷೆ, ಬ್ಯಾಂಕ್, ರೈಲ್ವೆ ಅಥವಾ ಹುದ್ದೆಯ ಮೂಲಕ ಹುಡುಕಿ...' : 'Search by exam, bank, railway, or post...')
+                  : (isKn ? 'ಪರೀಕ್ಷೆ, KEA, KPTCL, ನ್ಯಾಯಾಲಯ ಅಥವಾ ಹುದ್ದೆಯ ಮೂಲಕ ಹುಡುಕಿ...' : 'Search by exam, KEA, KPTCL, court, or post...')
               }
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
             />
@@ -196,21 +201,21 @@ export default function JobsDashboard() {
               onChange={(e) => setCategoryFilter(e.target.value)}
               className="w-full pl-3.5 pr-9 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none appearance-none cursor-pointer"
             >
-              <option value="all">All ({levelJobs.length})</option>
+              <option value="all">{isKn ? 'ಎಲ್ಲಾ' : 'All'} ({levelJobs.length})</option>
               {isCentral ? (
                 <>
-                  <option value="banking">Banking</option>
-                  <option value="railways">Railways</option>
-                  <option value="police-defence">Defence</option>
-                  <option value="sports">Sports Quota</option>
+                  <option value="banking">{isKn ? 'ಬ್ಯಾಂಕಿಂಗ್' : 'Banking'}</option>
+                  <option value="railways">{isKn ? 'ರೈಲ್ವೆ' : 'Railways'}</option>
+                  <option value="police-defence">{isKn ? 'ರಕ್ಷಣಾ' : 'Defence'}</option>
+                  <option value="sports">{isKn ? 'ಕ್ರೀಡಾ ಕೋಟಾ' : 'Sports Quota'}</option>
                 </>
               ) : (
                 <>
-                  <option value="fire-services">Fire &amp; Emergency</option>
-                  <option value="forest">Forest Department</option>
-                  <option value="education">School Education</option>
-                  <option value="judiciary">Judiciary / Courts</option>
-                  <option value="energy">Power / KPTCL</option>
+                  <option value="fire-services">{isKn ? 'ಅಗ್ನಿಶಾಮಕ ಮತ್ತು ತುರ್ತು ಸೇವೆ' : 'Fire & Emergency'}</option>
+                  <option value="forest">{isKn ? 'ಅರಣ್ಯ ಇಲಾಖೆ' : 'Forest Department'}</option>
+                  <option value="education">{isKn ? 'ಶಾಲಾ ಶಿಕ್ಷಣ' : 'School Education'}</option>
+                  <option value="judiciary">{isKn ? 'ನ್ಯಾಯಾಂಗ / ನ್ಯಾಯಾಲಯಗಳು' : 'Judiciary / Courts'}</option>
+                  <option value="energy">{isKn ? 'ವಿದ್ಯುತ್ / KPTCL' : 'Power / KPTCL'}</option>
                 </>
               )}
             </select>
@@ -223,9 +228,9 @@ export default function JobsDashboard() {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="w-full pl-3.5 pr-9 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none appearance-none cursor-pointer"
             >
-              <option value="all">All Dates ({baseFilteredJobs.length})</option>
-              <option value="active">Active &amp; Upcoming ({activeJobs.length})</option>
-              <option value="expired">Already Expired ({expiredJobs.length})</option>
+              <option value="all">{isKn ? 'ಎಲ್ಲಾ ದಿನಾಂಕಗಳು' : 'All Dates'} ({baseFilteredJobs.length})</option>
+              <option value="active">{isKn ? 'ಸಕ್ರಿಯ ಮತ್ತು ಮುಂಬರುವ' : 'Active & Upcoming'} ({activeJobs.length})</option>
+              <option value="expired">{isKn ? 'ಅವಧಿ ಮುಗಿದವು' : 'Already Expired'} ({expiredJobs.length})</option>
             </select>
             <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -264,10 +269,10 @@ export default function JobsDashboard() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-200">
                 <h3 className="text-base font-bold text-gray-700">
-                  Already Expired Exams ({visibleExpiredJobs.length})
+                  {isKn ? `ಅವಧಿ ಮುಗಿದ ಪರೀಕ್ಷೆಗಳು (${visibleExpiredJobs.length})` : `Already Expired Exams (${visibleExpiredJobs.length})`}
                 </h3>
                 <span className="text-xs font-medium text-gray-500">
-                  Closing date before {today}
+                  {isKn ? `${today} ಕ್ಕಿಂತ ಮುಂಚಿನ ಕೊನೆಯ ದಿನಾಂಕ` : `Closing date before ${today}`}
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

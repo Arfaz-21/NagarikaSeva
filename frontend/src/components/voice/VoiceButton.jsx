@@ -53,8 +53,8 @@ export default function VoiceButton({
     <button
       type="button"
       onClick={onClick}
-      aria-label={isOpen ? 'Toggle Jan Setu Voice Assistant panel' : 'Open Jan Setu Voice Assistant'}
-      title="Jan Setu Voice Assistant"
+      aria-label={isOpen ? 'Toggle SevaMitra Voice Assistant panel' : 'Open SevaMitra Voice Assistant'}
+      title="SevaMitra Voice Assistant"
       className={`relative w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl focus:outline-none focus:ring-4 focus:ring-primary-300 ${getButtonStyles()}`}
     >
       {renderIcon()}

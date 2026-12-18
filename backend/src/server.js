@@ -17,7 +17,7 @@ function triggerWarmup() {
 const ipv4Server = http.createServer(app)
 ipv4Server.listen(config.port, '127.0.0.1', () => {
   console.log(
-    `Jan Setu backend listening on http://127.0.0.1:${config.port} (provider=${config.llmProvider}, model=${config.ollamaModel})`
+    `SevaMitra backend listening on http://127.0.0.1:${config.port} (provider=${config.llmProvider}, model=${config.ollamaModel})`
   )
   triggerWarmup()
 })
@@ -27,6 +27,6 @@ ipv6Server.on('error', () => {
   // Ignore if IPv6 loopback is unavailable or already bound on this host.
 })
 ipv6Server.listen(config.port, '::1', () => {
-  console.log(`Jan Setu backend also listening on http://[::1]:${config.port}`)
+  console.log(`SevaMitra backend also listening on http://[::1]:${config.port}`)
   triggerWarmup()
 })

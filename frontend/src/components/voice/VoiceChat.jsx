@@ -58,7 +58,7 @@ function formatBackendError(err) {
   }
 
   const networkErr = new Error(
-    'Unable to reach the Jan Setu backend server. Make sure the backend is running and retry.'
+    'Unable to reach the SevaMitra backend server. Make sure the backend is running and retry.'
   )
   networkErr.code = 'BACKEND_UNREACHABLE'
   networkErr.retryable = true
@@ -280,10 +280,10 @@ export default function VoiceChat({ floating = true }) {
       ? 'No internet • Text mode ready'
       : 'Offline'
     : !snapshot.llmStatus.checked
-      ? 'Jan Setu Assistant • Connecting…'
+      ? 'SevaMitra Assistant • Connecting…'
       : snapshot.llmStatus.ok
-        ? 'Jan Setu Assistant • Ready'
-        : 'Jan Setu Assistant • Unavailable'
+        ? 'SevaMitra Assistant • Ready'
+        : 'SevaMitra Assistant • Unavailable'
 
   const panelContent = (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden h-full">
@@ -295,7 +295,7 @@ export default function VoiceChat({ floating = true }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-semibold truncate">Jan Setu Voice</h3>
+              <h3 className="text-sm font-semibold truncate">SevaMitra Voice</h3>
               <span
                 className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${stateMeta.badge}`}
               >
@@ -921,7 +921,7 @@ export default function VoiceChat({ floating = true }) {
               }
             }}
             placeholder="Type your question (text fallback)..."
-            aria-label="Type your message to Jan Setu Voice Assistant"
+            aria-label="Type your message to SevaMitra Voice Assistant"
             className="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm"
           />
           <button
@@ -949,7 +949,7 @@ export default function VoiceChat({ floating = true }) {
           className={`fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] ${isExpanded ? 'sm:w-[680px] md:w-[760px] h-[85vh]' : 'sm:w-[460px] md:w-[500px] h-[620px] max-h-[82vh]'
             } animate-fade-in transition-all duration-200`}
           role="dialog"
-          aria-label="Jan Setu Voice Assistant"
+          aria-label="SevaMitra Voice Assistant"
         >
           {panelContent}
         </div>

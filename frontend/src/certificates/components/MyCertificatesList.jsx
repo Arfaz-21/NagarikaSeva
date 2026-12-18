@@ -1,19 +1,27 @@
 import { Plus, Calendar, AlertTriangle, CheckCircle, Building2, Trash2 } from 'lucide-react'
+import { useLanguage } from '../../context/AppContext'
 
 function MyCertificatesList({ userCertificates, onOpenAddModal, onDeleteCertificate }) {
+  const language = useLanguage()
+  const isKn = language === 'kn'
+
   return (
     <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">My Certificates</h2>
-          <p className="text-xs text-gray-500">Track expiry dates and renewal alerts</p>
+          <h2 className="text-lg font-bold text-gray-900">
+            {isKn ? 'ನನ್ನ ಪ್ರಮಾಣಪತ್ರಗಳು' : 'My Certificates'}
+          </h2>
+          <p className="text-xs text-gray-500">
+            {isKn ? 'ಮುಕ್ತಾಯ ದಿನಾಂಕ ಮತ್ತು ನವೀಕರಣ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ' : 'Track expiry dates and renewal alerts'}
+          </p>
         </div>
         <button
           onClick={onOpenAddModal}
           className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors text-xs font-semibold shadow-sm"
         >
           <Plus className="w-4 h-4" />
-          Add
+          {isKn ? 'ಸೇರಿಸಿ' : 'Add'}
         </button>
       </div>
 

@@ -10,6 +10,11 @@ export const useApp = () => {
   return context
 }
 
+export const useLanguage = () => {
+  const context = useContext(AppContext)
+  return context?.language === 'kn' ? 'kn' : 'en'
+}
+
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [language, setLanguage] = useState('en') // 'en' or 'kn'
@@ -24,10 +29,16 @@ export const AppProvider = ({ children }) => {
     }
 
     const savedLanguage = localStorage.getItem('language')
-    if (savedLanguage) {
+    if (savedLanguage === 'en' || savedLanguage === 'kn') {
       setLanguage(savedLanguage)
     }
   }, [])
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language
+    }
+  }, [language])
 
   const login = (userData) => {
     setUser(userData)

@@ -2,12 +2,14 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Search, TrendingUp, Building2, Landmark, HelpCircle, ChevronRight } from 'lucide-react'
 import { useT } from '../i18n/useT'
+import { useLanguage } from '../../context/AppContext'
 import schemesDataRaw from '../data/schemes.json'
 
 const schemesData = schemesDataRaw.schemes
 
 const ExplorePage = () => {
   const { t } = useT()
+  const language = useLanguage()
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTab, setActiveTab] = useState('category')
@@ -24,7 +26,7 @@ const ExplorePage = () => {
 
   // Featured schemes
   const featuredSchemes = useMemo(() => {
-    return schemesData.filter(s => s.featured === true).slice(0, 5)
+    return schemesData.filter(s => s.featured === true).slice(0, 4)
   }, [])
 
   // Categories data
@@ -95,24 +97,17 @@ const ExplorePage = () => {
     <div className="max-w-7xl mx-auto space-y-6 animate-fade-in pb-12">
       {/* Featured Banner */}
       <section className="relative h-[300px] sm:h-[340px] rounded-2xl overflow-hidden shadow-sm">
-        <FeaturedCarousel schemes={featuredSchemes} t={t} />
+        <FeaturedCarousel schemes={featuredSchemes} t={t} language={language} />
       </section>
 
       {/* Hero Strip */}
       <section className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 text-center shadow-sm">
         <div className="flex flex-col items-center gap-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-primary-50 text-primary-700 rounded-full text-xs font-semibold tracking-wider uppercase">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>#{t('government_schemes').replace(/\s+/g, '')} / #{t('find_schemes').replace(/\s+/g, '')}</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
             {t('hero_title')}
           </h2>
-          <p className="text-gray-500 max-w-2xl text-base">
-            {t('hero_subtitle')}
-          </p>
 
-          <div className="w-full max-w-2xl mt-4 flex flex-col md:flex-row gap-3">
+          <div className="w-full max-w-2xl mt-2 flex flex-col md:flex-row gap-3">
             <Link
               to="/schemes/find"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium text-base transition-colors"
@@ -141,8 +136,12 @@ const ExplorePage = () => {
                       to={`/schemes/results?scheme=${scheme.id}`}
                       className="flex items-center justify-between px-4 py-3 hover:bg-primary-50 transition-colors border-b border-gray-100 last:border-0"
                     >
-                      <span className="text-gray-800 text-sm font-medium truncate">{scheme.name_en}</span>
-                      <span className="text-xs px-2 py-0.5 bg-gray-100 rounded text-gray-500 uppercase">{scheme.level}</span>
+                      <span className="text-gray-800 text-sm font-medium truncate">
+                        {language === 'kn' ? (scheme.name_kn || scheme.name_en) : scheme.name_en}
+                      </span>
+                      <span className="text-xs px-2 py-0.5 bg-gray-100 rounded text-gray-500 uppercase">
+                        {language === 'kn' ? (scheme.level === 'central' ? 'ಕೇಂದ್ರ' : 'ರಾಜ್ಯ') : scheme.level}
+                      </span>
                     </Link>
                   ))}
                   <button
@@ -177,7 +176,7 @@ const ExplorePage = () => {
           onClick={() => navigate('/schemes/results?level=central')}
         />
         <StatCard
-          title="Karnataka Schemes"
+          title={language === 'kn' ? 'ಕರ್ನಾಟಕ ಯೋಜನೆಗಳು' : 'Karnataka Schemes'}
           value={stats.state}
           icon={<Landmark className="w-6 h-6" />}
           color="bg-orange-600"
@@ -194,28 +193,28 @@ const ExplorePage = () => {
               onClick={() => setActiveTab('category')}
               className={`flex-1 py-4 font-semibold text-sm sm:text-base transition-colors ${activeTab === 'category' ? 'text-primary-700 border-b-2 border-primary-600 bg-primary-50/50' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
             >
-              Categories
+              {language === 'kn' ? 'ವರ್ಗಗಳು' : 'Categories'}
             </button>
             <button
               onClick={() => setActiveTab('ministry')}
               className={`flex-1 py-4 font-semibold text-sm sm:text-base transition-colors ${activeTab === 'ministry' ? 'text-primary-700 border-b-2 border-primary-600 bg-primary-50/50' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
             >
-              Central Ministries
+              {language === 'kn' ? 'ಕೇಂದ್ರ ಸಚಿವಾಲಯಗಳು' : 'Central Ministries'}
             </button>
             <button
               onClick={() => setActiveTab('department')}
               className={`flex-1 py-4 font-semibold text-sm sm:text-base transition-colors ${activeTab === 'department' ? 'text-primary-700 border-b-2 border-primary-600 bg-primary-50/50' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
             >
-              Karnataka Departments
+              {language === 'kn' ? 'ಕರ್ನಾಟಕ ಇಲಾಖೆಗಳು' : 'Karnataka Departments'}
             </button>
           </div>
 
           <div className="p-6 sm:p-8">
             <div className="mb-6 text-center">
               <h3 className="text-xl font-bold text-gray-800">
-                {activeTab === 'category' && 'Find schemes based on categories'}
-                {activeTab === 'ministry' && 'Find schemes by Central Ministry'}
-                {activeTab === 'department' && 'Find schemes by Karnataka Department'}
+                {activeTab === 'category' && (language === 'kn' ? 'ವರ್ಗಗಳ ಆಧಾರದ ಮೇಲೆ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ' : 'Find schemes based on categories')}
+                {activeTab === 'ministry' && (language === 'kn' ? 'ಕೇಂದ್ರ ಸಚಿವಾಲಯದ ಪ್ರಕಾರ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ' : 'Find schemes by Central Ministry')}
+                {activeTab === 'department' && (language === 'kn' ? 'ಕರ್ನಾಟಕ ಇಲಾಖೆಯ ಪ್ರಕಾರ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ' : 'Find schemes by Karnataka Department')}
               </h3>
             </div>
 
@@ -245,7 +244,7 @@ const ExplorePage = () => {
 }
 
 // Sub-components
-const FeaturedCarousel = ({ schemes, t }) => {
+const FeaturedCarousel = ({ schemes, t, language }) => {
   const [current, setCurrent] = useState(0)
 
   useEffect(() => {
@@ -272,10 +271,10 @@ const FeaturedCarousel = ({ schemes, t }) => {
               {t('featured_scheme')}
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold leading-tight">
-              {scheme.name_en}
+              {language === 'kn' ? (scheme.name_kn || scheme.name_en) : scheme.name_en}
             </h2>
             <p className="text-base lg:text-lg text-primary-100 leading-relaxed max-w-xl">
-              {scheme.benefits_en}
+              {language === 'kn' ? (scheme.benefits_kn || scheme.benefits_en) : scheme.benefits_en}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <Link
@@ -285,7 +284,9 @@ const FeaturedCarousel = ({ schemes, t }) => {
                 {t('view_details')}
               </Link>
               <span className="px-4 py-2.5 border border-primary-400 text-white rounded-lg text-sm font-medium">
-                {scheme.level === 'central' ? 'Central Scheme' : 'Karnataka State'}
+                {language === 'kn'
+                  ? (scheme.level === 'central' ? 'ಕೇಂದ್ರ ಯೋಜನೆ' : 'ಕರ್ನಾಟಕ ರಾಜ್ಯ')
+                  : (scheme.level === 'central' ? 'Central Scheme' : 'Karnataka State')}
               </span>
             </div>
           </div>

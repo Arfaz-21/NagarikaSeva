@@ -8,7 +8,7 @@ const FORM_DEFINITIONS = {
     formId: 'add-certificate',
     title: 'Add Existing Certificate (Expiry Tracker)',
     purpose:
-      'Used to log an ALREADY-ISSUED government certificate into Jan Setu so the student can track its validity and receive renewal reminders. This is NOT an application for a new certificate.',
+      'Used to log an ALREADY-ISSUED government certificate into SevaMitra so the student can track its validity and receive renewal reminders. This is NOT an application for a new certificate.',
     fields: {
       certificateNumber: {
         label: 'Certificate Number',
@@ -114,7 +114,7 @@ function buildConsentAutofillPreview(formId, authorizedProfile = {}) {
     matchedFields,
     missingFields,
     requiresExplicitApproval: true,
-    disclaimer: 'Review and edit all values before applying. Jan Setu will never auto-submit without your explicit approval.',
+    disclaimer: 'Review and edit all values before applying. SevaMitra will never auto-submit without your explicit approval.',
   }
 }
 

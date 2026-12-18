@@ -1,4 +1,4 @@
-# Jan Setu (NagarikaSeva) — AI Voice Assistant Guide
+# SevaMitra (NagarikaSeva) — AI Voice Assistant Guide
 
 ## 1. Architecture Overview
 - **Frontend (`frontend/`)**: React + Vite + Tailwind CSS.
@@ -7,7 +7,7 @@
   - `WebsiteContext.jsx`, `actionValidator.js`, `actionExecutor.js`: Syncs page/form/field context and independently validates all 11 approved website actions before execution.
 - **Backend (`backend/`)**: Express server bound to local loopback (`127.0.0.1` and `::1`).
   - `ollamaProvider.js`: Connects strictly to local Ollama (`LLM_PROVIDER=ollama`, `OLLAMA_MODEL=qwen3:4b`) with structured JSON output and **no cloud LLM fallback**.
-  - `domainGuard.js`: Enforces Jan Setu domain restriction, blocks prompt-injection, and redacts Aadhaar-like 12-digit IDs, OTPs, passwords, PINs, CVVs, and IFSCs before LLM calls or history storage.
+  - `domainGuard.js`: Enforces SevaMitra domain restriction, blocks prompt-injection, and redacts Aadhaar-like 12-digit IDs, OTPs, passwords, PINs, CVVs, and IFSCs before LLM calls or history storage.
   - `serviceKnowledgeRepository.js` & `karnatakaServices.json`: Grounded Karnataka service knowledge (Income, Caste, Residence, EWS) with verified official portals (`nadakacheri.karnataka.gov.in`, `sevasindhu.karnataka.gov.in`) and explicit `unverifiedFields` (`applicableFees`, `processingTime`).
   - `scholarshipAdapter.js`: Clean adapter (`setEngine(fn)`) for connecting the real scholarship eligibility engine; uses clearly labelled `mock_development` data until connected.
   - `formKnowledge.js` & `featureAdapters.js`: Smart form explanations, consent-based autofill previews, evidence-based document checklists, application tracker separation, and district/taluk service centre lookup.

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useLanguage } from '../context/AppContext'
 import {
   FileText,
   Search,
@@ -26,6 +27,8 @@ import MyCertificatesList from './components/MyCertificatesList'
 import AddCertificateModal from './components/AddCertificateModal'
 
 function CertificateDashboard() {
+  const language = useLanguage()
+  const isKn = language === 'kn'
   const [searchParams, setSearchParams] = useSearchParams()
   const requestedDoc = searchParams.get('doc') || ''
   const [searchQuery, setSearchQuery] = useState('')
@@ -195,10 +198,12 @@ function CertificateDashboard() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                Certificate Dashboard
+                {isKn ? 'ಪ್ರಮಾಣಪತ್ರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' : 'Certificate Dashboard'}
               </h1>
               <p className="text-emerald-50/90 mt-1.5 max-w-xl text-sm sm:text-base leading-relaxed">
-                Browse official government certificates &amp; IDs, check required documents, follow online or offline application steps, and track your renewals.
+                {isKn
+                  ? 'ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿಗಳನ್ನು ನೋಡಿ, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಹಾಗೂ ಆನ್‌ಲೈನ್/ಆಫ್‌ಲೈನ್ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ ಮತ್ತು ನವೀಕರಣಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.'
+                  : 'Browse official government certificates & IDs, check required documents, follow online or offline application steps, and track your renewals.'}
               </p>
             </div>
           </div>
@@ -209,7 +214,9 @@ function CertificateDashboard() {
                 <Layers className="w-4 h-4 text-emerald-100" />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-emerald-100/80 font-medium">Services</p>
+                <p className="text-[11px] uppercase tracking-wider text-emerald-100/80 font-medium">
+                  {isKn ? 'ಸೇವೆಗಳು' : 'Services'}
+                </p>
                 <p className="text-xl font-bold leading-tight">{certificates.length}</p>
               </div>
             </div>
@@ -219,7 +226,9 @@ function CertificateDashboard() {
                 <BookmarkCheck className="w-4 h-4 text-emerald-100" />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-emerald-100/80 font-medium">Tracked</p>
+                <p className="text-[11px] uppercase tracking-wider text-emerald-100/80 font-medium">
+                  {isKn ? 'ಟ್ರ್ಯಾಕ್ ಮಾಡಿದವು' : 'Tracked'}
+                </p>
                 <p className="text-xl font-bold leading-tight">{userCertificates.length}</p>
               </div>
             </div>
@@ -252,10 +261,10 @@ function CertificateDashboard() {
             <div>
               <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                Government Certificates &amp; IDs
+                {isKn ? 'ಸರ್ಕಾರಿ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿಗಳು' : 'Government Certificates & IDs'}
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">
-                Showing {filteredCertificates.length} of {certificates.length} services
+                {isKn ? `${certificates.length} ರಲ್ಲಿ ${filteredCertificates.length} ಸೇವೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ` : `Showing ${filteredCertificates.length} of ${certificates.length} services`}
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -287,7 +296,11 @@ function CertificateDashboard() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name (e.g., PAN, Ration, Birth), category, or required document..."
+              placeholder={
+                isKn
+                  ? 'ಹೆಸರು (ಉದಾ., PAN, ರೇಷನ್, ಆದಾಯ) ಅಥವಾ ಅಗತ್ಯ ದಾಖಲೆಯ ಮೂಲಕ ಹುಡುಕಿ...'
+                  : 'Search by name (e.g., PAN, Ration, Birth), category, or required document...'
+              }
               className="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
             />
             {searchQuery && (
@@ -502,7 +515,7 @@ function CertificateDashboard() {
                 onClick={() => handleAutoTrackCertificate(focusedCertificate)}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all"
               >
-                <span>Apply Here — Official Portal</span>
+                <span>{isKn ? 'ಇಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ — ಅಧಿಕೃತ ಪೋರ್ಟಲ್' : 'Apply Here — Official Portal'}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
 
@@ -512,14 +525,14 @@ function CertificateDashboard() {
                   onClick={clearDocFocus}
                   className="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-100 transition-colors"
                 >
-                  View All Certificates
+                  {isKn ? 'ಎಲ್ಲಾ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನೋಡಿ' : 'View All Certificates'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFocusedCertificate(null)}
                   className="px-4 py-2.5 bg-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-300 transition-colors"
                 >
-                  Close
+                  {isKn ? 'ಮುಚ್ಚಿ' : 'Close'}
                 </button>
               </div>
             </div>

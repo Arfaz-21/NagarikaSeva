@@ -2,11 +2,11 @@
  * Kannada translations for the Government Jobs module
  */
 export const translations = {
-  jobs_title: 'सरकारी ఉద్యోగాలు',
-  central_jobs: 'ಕೇಂದ್ರ ಸರ್ಕಾರದ ఉద్యోగాలు',
-  karnataka_jobs: 'ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ఉద్యోగాలు',
+  jobs_title: 'ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳು',
+  central_jobs: 'ಕೇಂದ್ರ ಸರ್ಕಾರದ ಉದ್ಯೋಗಗಳು',
+  karnataka_jobs: 'ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಉದ್ಯೋಗಗಳು',
   explore_jobs: 'ಸರ್ಕಾರಿ ನೇಮಕಾತಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ',
-  find_jobs: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವ ఉద్యోగాలు',
+  find_jobs: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಉದ್ಯೋಗಗಳು',
   check_eligibility: 'ನನ್ನ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ',
   application_tracker: 'ಉದ್ಯೋಗ ಅರ್ಜಿ ಟ್ರ್ಯಾಕರ್',
   search_placeholder: 'ಉದ್ಯೋಗಗಳು, ಸಂಸ್ಥೆಗಳು ಅಥವಾ ಹುದ್ದೆಗಳನ್ನು ಹುಡುಕಿ...',

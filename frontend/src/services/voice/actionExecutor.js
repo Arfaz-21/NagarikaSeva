@@ -1,5 +1,5 @@
 /**
- * Safely executes validated Jan Setu website actions and reports
+ * Safely executes validated SevaMitra website actions and reports
  * explicit success/failure status back to WebsiteContext.
  */
 

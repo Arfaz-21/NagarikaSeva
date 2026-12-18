@@ -1,16 +1,16 @@
 /**
  * Domain restriction, language detection, prompt-injection protection,
- * and sensitive-data redaction for Jan Setu voice conversations.
+ * and sensitive-data redaction for SevaMitra voice conversations.
  */
 
 const REDIRECT_MESSAGES = {
-  en: "I'm designed to help with Jan Setu services, scholarships, and Karnataka government-related assistance. What would you like help with?",
-  kn: 'ನಾನು ಜನ ಸೇತು ಸೇವೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಪ್ರಮಾಣಪತ್ರಗಳು ಹಾಗೂ ಯೋಜನೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಸಹಾಯ ಮಾಡಲು ವಿನ್ಯಾಸಗೊಳಿಸಲ್ಪಟ್ಟಿದ್ದೇನೆ. ನಿಮಗೆ ಯಾವ ಸೇವೆಯಲ್ಲಿ ಸಹಾಯ ಬೇಕು?',
-  hi: 'मैं जन सेतु सेवाओं, छात्रवृत्ति और कर्नाटक सरकार के प्रमाणपत्रों व योजनाओं से जुड़ी सहायता के लिए बनाई गई हूँ। आप किस सेवा के बारे में जानना चाहते हैं?',
+  en: "I'm designed to help with SevaMitra services, scholarships, and Karnataka government-related assistance. What would you like help with?",
+  kn: 'ನಾನು ಸೇವಾಮಿತ್ರ ಸೇವೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಪ್ರಮಾಣಪತ್ರಗಳು ಹಾಗೂ ಯೋಜನೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಸಹಾಯ ಮಾಡಲು ವಿನ್ಯಾಸಗೊಳಿಸಲ್ಪಟ್ಟಿದ್ದೇನೆ. ನಿಮಗೆ ಯಾವ ಸೇವೆಯಲ್ಲಿ ಸಹಾಯ ಬೇಕು?',
+  hi: 'मैं सेवामित्र सेवाओं, छात्रवृत्ति और कर्नाटक सरकार के प्रमाणपत्रों व योजनाओं से जुड़ी सहायता के लिए बनाई गई हूँ। आप किस सेवा के बारे में जानना चाहते हैं?',
 }
 
 const IN_DOMAIN_KEYWORDS = [
-  'jan setu', 'jansetu', 'nagarikaseva', 'nagarika seva',
+  'seva mitra', 'sevamitra', 'nagarikaseva', 'nagarika seva',
   'scholarship', 'scholarships', 'ssp', 'nsp', 'vidyasiri', 'post matric', 'pre matric',
   'certificate', 'certificates', 'income', 'caste', 'residence', 'domicile', 'ews',
   'nadakacheri', 'seva sindhu', 'sevasindhu', 'karnataka', 'karnatakaone', 'bangaloreone',
@@ -141,7 +141,7 @@ function classifyDomainIntent(text, { hasActiveTopic = false } = {}) {
     return { allowed: false, reason: 'off_topic' }
   }
 
-  // Allow short contextual follow-ups when an active Jan Setu session topic exists.
+  // Allow short contextual follow-ups when an active SevaMitra session topic exists.
   if (!hasInDomainTerm && hasActiveTopic && text.length <= 140) {
     return { allowed: true, reason: 'follow_up' }
   }
@@ -157,7 +157,7 @@ function sanitizeAssistantOutput(text, lang) {
   if (!text || typeof text !== 'string') return getRedirectMessage(lang)
   const cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
   if (!cleaned) return getRedirectMessage(lang)
-  if (/you are jan setu ai voice assistant|mandatory rules:/i.test(cleaned)) {
+  if (/you are sevamitra ai voice assistant|mandatory rules:/i.test(cleaned)) {
     return getRedirectMessage(lang)
   }
   return cleaned

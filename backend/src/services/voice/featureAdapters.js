@@ -1,7 +1,7 @@
 /**
  * Phase E Feature Services:
  * 1. Smart Document Checklist (evidence-based comparison)
- * 2. Application Progress Tracker (distinguishes Jan Setu internal vs official gov status)
+ * 2. Application Progress Tracker (distinguishes SevaMitra internal vs official gov status)
  * 3. Nearby Government Service Centres (district/taluk or coordinates, no fabricated hours)
  */
 
@@ -63,7 +63,7 @@ function getApplicationTrackerSummary(records = []) {
       officialGovernmentStatus: 'Not connected — check official portal with your RD/acknowledgement number',
     })),
     officialTrackingNote:
-      'Jan Setu tracks your internal preparation status only. Live official government status must be checked on Nadakacheri, Seva Sindhu, or SSP.',
+      'SevaMitra tracks your internal preparation status only. Live official government status must be checked on Nadakacheri, Seva Sindhu, or SSP.',
   }
 }
 

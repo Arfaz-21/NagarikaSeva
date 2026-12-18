@@ -14,11 +14,11 @@ import { useApp } from '../../context/AppContext'
 import VoiceChat from '../voice/VoiceChat'
 
 const navItems = [
-  { path: '/', label: 'Home', icon: Home },
-  { path: '/scholarship', label: 'Scholarships', icon: GraduationCap },
-  { path: '/certificates', label: 'Certificates', icon: FileText },
-  { path: '/schemes', label: 'Gov Schemes', icon: Building2 },
-  { path: '/jobs', label: 'Government Job', icon: BriefcaseBusiness },
+  { path: '/', labelEn: 'Home', labelKn: 'ಮುಖಪುಟ', icon: Home },
+  { path: '/scholarship', labelEn: 'Scholarships', labelKn: 'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು', icon: GraduationCap },
+  { path: '/certificates', labelEn: 'Certificates', labelKn: 'ಪ್ರಮಾಣಪತ್ರಗಳು', icon: FileText },
+  { path: '/schemes', labelEn: 'Gov Schemes', labelKn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', icon: Building2 },
+  { path: '/jobs', labelEn: 'Government Job', labelKn: 'ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳು', icon: BriefcaseBusiness },
 ]
 
 function Layout() {
@@ -73,7 +73,7 @@ function Layout() {
               }
             >
               <item.icon className="w-5 h-5" />
-              {item.label}
+              {language === 'kn' ? item.labelKn : item.labelEn}
             </NavLink>
           ))}
         </nav>
@@ -82,7 +82,9 @@ function Layout() {
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
           <div className="text-xs text-gray-500 text-center">
             <p>ನಾಗರಿಕ ಸೇವೆ</p>
-            <p className="mt-1">Citizen Services Platform</p>
+            <p className="mt-1">
+              {language === 'kn' ? 'ನಾಗರಿಕ ಸೇವಾ ವೇದಿಕೆ' : 'Citizen Services Platform'}
+            </p>
           </div>
         </div>
       </aside>
@@ -100,24 +102,21 @@ function Layout() {
 
           <div className="flex-1 lg:flex-none">
             <h1 className="text-lg font-semibold text-gray-800 hidden lg:block">
-              NagarikaSeva Platform
+              {language === 'kn' ? 'ನಾಗರಿಕ ಸೇವೆ ವೇದಿಕೆ' : 'NagarikaSeva Platform'}
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
             {/* Language Toggle */}
             <button
+              type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+              title={language === 'en' ? 'Switch to Kannada (ಕನ್ನಡ)' : 'Switch to English'}
+              className="flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
             >
-              <Globe className="w-4 h-4" />
-              {language === 'en' ? 'English' : 'ಕನ್ನಡ'}
+              <Globe className="w-4 h-4 text-primary-600" />
+              <span>{language === 'en' ? 'English' : 'ಕನ್ನಡ'}</span>
             </button>
-
-            {/* User avatar */}
-            <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-700 font-medium text-sm">U</span>
-            </div>
           </div>
         </header>
 
@@ -127,7 +126,7 @@ function Layout() {
         </main>
       </div>
 
-      {/* Floating Jan Setu Voice Assistant */}
+      {/* Floating SevaMitra Voice Assistant */}
       <VoiceChat floating />
     </div>
   )

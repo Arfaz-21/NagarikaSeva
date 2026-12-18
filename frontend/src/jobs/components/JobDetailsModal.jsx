@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from '../../context/AppContext'
 import {
   X,
   ExternalLink,
@@ -14,14 +15,16 @@ import {
 } from 'lucide-react'
 
 const MODAL_TABS = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'qualification', label: 'Qualification & Age Limit' },
-  { id: 'documents', label: 'Required Documents' },
-  { id: 'apply', label: 'How to Apply' },
+  { id: 'overview', labelEn: 'Overview', labelKn: 'ಅವಲೋಕನ' },
+  { id: 'qualification', labelEn: 'Qualification & Age Limit', labelKn: 'ವಿದ್ಯಾರ್ಹತೆ ಮತ್ತು ವಯೋಮಿತಿ' },
+  { id: 'documents', labelEn: 'Required Documents', labelKn: 'ಅಗತ್ಯ ದಾಖಲೆಗಳು' },
+  { id: 'apply', labelEn: 'How to Apply', labelKn: 'ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ' },
 ]
 
 export default function JobDetailsModal({ job, onClose }) {
   const navigate = useNavigate()
+  const language = useLanguage()
+  const isKn = language === 'kn'
   const [activeTab, setActiveTab] = useState('overview')
 
   useEffect(() => {
@@ -113,7 +116,7 @@ export default function JobDetailsModal({ job, onClose }) {
                     : 'border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300'
                 }`}
               >
-                {tab.label}
+                {isKn ? tab.labelKn : tab.labelEn}
               </button>
             )
           })}
@@ -286,7 +289,7 @@ export default function JobDetailsModal({ job, onClose }) {
                         }}
                         className="text-primary-700 bg-primary-50 hover:bg-primary-100 px-2.5 py-1 rounded-md font-semibold whitespace-nowrap"
                       >
-                        Get Certificate →
+                        {isKn ? 'ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ →' : 'Get Certificate →'}
                       </button>
                     </div>
                   ))}
@@ -331,7 +334,11 @@ export default function JobDetailsModal({ job, onClose }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors"
               >
-                <span>{isClosed ? 'Check Status / Portal' : 'Apply on Official Platform'}</span>
+                <span>
+                  {isClosed
+                    ? (isKn ? 'ಸ್ಥಿತಿ / ಪೋರ್ಟಲ್ ಪರಿಶೀಲಿಸಿ' : 'Check Status / Portal')
+                    : (isKn ? 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Apply on Official Platform')}
+                </span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -342,7 +349,7 @@ export default function JobDetailsModal({ job, onClose }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
               >
-                <span>Notification</span>
+                <span>{isKn ? 'ಅಧಿಸೂಚನೆ' : 'Notification'}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -353,7 +360,7 @@ export default function JobDetailsModal({ job, onClose }) {
             onClick={onClose}
             className="px-5 py-2.5 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300 transition-colors"
           >
-            Close
+            {isKn ? 'ಮುಚ್ಚಿ' : 'Close'}
           </button>
         </div>
       </div>

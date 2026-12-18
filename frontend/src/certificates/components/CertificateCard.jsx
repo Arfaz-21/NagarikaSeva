@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../../context/AppContext'
 import {
   FileText,
   ExternalLink,
@@ -53,6 +54,8 @@ const CERTIFICATE_ICONS = {
 const DEFAULT_ICON = { Icon: FileText, bg: 'bg-emerald-100', color: 'text-emerald-600' }
 
 function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, isHighlighted = false }) {
+  const language = useLanguage()
+  const isKn = language === 'kn'
   const [showDetails, setShowDetails] = useState(defaultExpanded)
   const [procedureMode, setProcedureMode] = useState('online')
 
@@ -78,10 +81,14 @@ function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, is
           </div>
           <div>
             <h3 className="font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">
-              {certificate.name}
+              {isKn && certificate.nameKn ? certificate.nameKn : certificate.name}
             </h3>
-            {certificate.nameKn && (
-              <p className="text-xs text-gray-500 mt-0.5">{certificate.nameKn}</p>
+            {isKn ? (
+              <p className="text-xs text-gray-500 mt-0.5">{certificate.name}</p>
+            ) : (
+              certificate.nameKn && (
+                <p className="text-xs text-gray-500 mt-0.5">{certificate.nameKn}</p>
+              )
             )}
             <div className="flex flex-wrap items-center gap-2 mt-1.5">
               <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 bg-gray-100 text-gray-700 rounded-full">
@@ -103,7 +110,9 @@ function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, is
           className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all flex-shrink-0"
         >
           <ExternalLink className="w-4 h-4" />
-          {isHighlighted ? 'Apply Here' : 'Visit Site'}
+          {isHighlighted
+            ? (isKn ? 'ಇಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Apply Here')
+            : (isKn ? 'ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ' : 'Visit Site')}
         </a>
       </div>
 
@@ -135,7 +144,9 @@ function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, is
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors flex-shrink-0 whitespace-nowrap"
         >
           <ListChecks className="w-4 h-4" />
-          {showDetails ? 'Hide Docs & Procedure' : 'Docs & Procedure'}
+          {showDetails
+            ? (isKn ? 'ದಾಖಲೆ ಮತ್ತು ವಿಧಾನ ಮರೆಮಾಡಿ' : 'Hide Docs & Procedure')
+            : (isKn ? 'ದಾಖಲೆಗಳು ಮತ್ತು ವಿಧಾನ' : 'Docs & Procedure')}
           {showDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
         </button>
       </div>

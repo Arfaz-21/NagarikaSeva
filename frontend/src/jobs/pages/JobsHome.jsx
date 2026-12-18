@@ -5,7 +5,8 @@ import { useJobT } from '../i18n/useJobT'
 import { getJobs } from '../services/jobsService'
 
 export default function JobsHome() {
-  const { t } = useJobT()
+  const { t, language } = useJobT()
+  const isKn = language === 'kn'
   const [jobs, setJobs] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -43,7 +44,9 @@ export default function JobsHome() {
             {t('explore_jobs')}
           </h2>
           <p className="text-primary-100 text-base lg:text-lg leading-relaxed">
-            Discover Central and Karnataka State government recruitment notifications and check your personalized eligibility instantly.
+            {isKn
+              ? 'ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ರಾಜ್ಯ ಸರ್ಕಾರದ ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಹುಡುಕಿ ಮತ್ತು ನಿಮ್ಮ ಅರ್ಹತೆಯನ್ನು ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ.'
+              : 'Discover Central and Karnataka State government recruitment notifications and check your personalized eligibility instantly.'}
           </p>
           <div className="pt-2 flex flex-wrap gap-4">
             <Link
@@ -84,9 +87,11 @@ export default function JobsHome() {
               <Building2 className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-bold text-gray-900 group-hover:text-primary-700 transition-colors">{t('central_jobs')}</h3>
-            <p className="text-gray-500 text-sm">Railways, SSC, UPSC, Banking, Defence &amp; Central PSUs</p>
+            <p className="text-gray-500 text-sm">
+              {isKn ? 'ರೈಲ್ವೆ, ಬ್ಯಾಂಕಿಂಗ್, ರಕ್ಷಣಾ ಮತ್ತು ಕ್ರೀಡಾ ಕೋಟಾ ನೇಮಕಾತಿಗಳು' : 'Railways, SSC, UPSC, Banking, Defence & Central PSUs'}
+            </p>
             <div className="inline-block px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-black uppercase rounded-full">
-              {loading ? 'Loading...' : `${centralCount} Open Recruitments`}
+              {loading ? (isKn ? 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...' : 'Loading...') : `${centralCount} ${isKn ? 'ನೇಮಕಾತಿಗಳು' : 'Open Recruitments'}`}
             </div>
           </div>
           <ArrowRight className="w-6 h-6 text-gray-400 group-hover:text-primary-600 group-hover:translate-x-1 transition-all" />
@@ -101,9 +106,11 @@ export default function JobsHome() {
               <Landmark className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-bold text-gray-900 group-hover:text-primary-700 transition-colors">{t('karnataka_jobs')}</h3>
-            <p className="text-gray-500 text-sm">KPSC, KEA, Karnataka Police &amp; State Departments</p>
+            <p className="text-gray-500 text-sm">
+              {isKn ? 'KEA, ಅರಣ್ಯ ಇಲಾಖೆ, ಶಾಲಾ ಶಿಕ್ಷಣ, ನ್ಯಾಯಾಂಗ ಮತ್ತು KPTCL' : 'KPSC, KEA, Karnataka Police & State Departments'}
+            </p>
             <div className="inline-block px-3 py-1 bg-orange-50 text-orange-800 text-xs font-black uppercase rounded-full">
-              {loading ? 'Loading...' : `${karnatakaCount} Open Recruitments`}
+              {loading ? (isKn ? 'ಲೋಡ್ ಆಗುತ್ತಿದೆ...' : 'Loading...') : `${karnatakaCount} ${isKn ? 'ನೇಮಕಾತಿಗಳು' : 'Open Recruitments'}`}
             </div>
           </div>
           <ArrowRight className="w-6 h-6 text-gray-400 group-hover:text-primary-600 group-hover:translate-x-1 transition-all" />
@@ -113,7 +120,7 @@ export default function JobsHome() {
       {/* Safety Notice */}
       <section className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-amber-900 text-sm flex items-center gap-3">
         <ShieldCheck className="w-6 h-6 text-amber-700 flex-shrink-0" />
-        <p><strong>Safety Notice:</strong> {t('safety_notice')}</p>
+        <p><strong>{isKn ? 'ಸುರಕ್ಷತಾ ಸೂಚನೆ:' : 'Safety Notice:'}</strong> {t('safety_notice')}</p>
       </section>
     </div>
   )

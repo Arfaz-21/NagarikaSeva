@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { Search, Filter, CheckCircle2, XCircle, HelpCircle, ExternalLink, ArrowRight, ShieldCheck, ChevronDown, ChevronUp, Phone, Globe } from 'lucide-react'
 import { useT } from '../i18n/useT'
+import { useLanguage } from '../../context/AppContext'
 import schemesDataRaw from '../data/schemes.json'
 import { getProfile, hasProfileAnswers } from '../services/profileStorage'
 import { matchSchemes } from '../engine/matchSchemes'
@@ -11,6 +12,8 @@ const allSchemes = schemesDataRaw.schemes
 
 export default function ResultsPage() {
   const { t } = useT()
+  const language = useLanguage()
+  const isKn = language === 'kn'
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -119,35 +122,43 @@ export default function ResultsPage() {
           <div className="flex items-center gap-4">
             <HelpCircle className="w-9 h-9 text-primary-100 flex-shrink-0" />
             <div>
-              <h3 className="text-lg font-bold">Discover Scholarships You're Eligible For</h3>
-              <p className="text-primary-100 text-sm mt-0.5">Answer a few simple questions to find matching government schemes.</p>
+              <h3 className="text-lg font-bold">
+                {isKn ? 'ನಿಮಗೆ ಅರ್ಹವಿರುವ ಯೋಜನೆಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಿ' : "Discover Schemes You're Eligible For"}
+              </h3>
+              <p className="text-primary-100 text-sm mt-0.5">
+                {isKn
+                  ? 'ನಿಮ್ಮ ಅರ್ಹತೆಗೆ ಹೊಂದುವ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಲು ಕೆಲವು ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.'
+                  : 'Answer a few simple questions to find matching government schemes.'}
+              </p>
             </div>
           </div>
           <Link
             to="/schemes/find"
             className="px-5 py-2.5 bg-white text-primary-700 rounded-lg font-medium hover:bg-primary-50 transition-colors whitespace-nowrap"
           >
-            Find Schemes for Me
+            {t('find_schemes')}
           </Link>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase px-3 py-1 bg-green-100 text-green-800 rounded-full">
-              Eligibility Results
+              {isKn ? 'ಅರ್ಹತಾ ಫಲಿತಾಂಶಗಳು' : 'Eligibility Results'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">
-              Matching Government Schemes
+              {isKn ? 'ಹೊಂದಾಣಿಕೆಯಾಗುವ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು' : 'Matching Government Schemes'}
             </h2>
             <p className="text-gray-600 text-sm mt-1">
-              Showing {filteredSchemes.length} schemes evaluated against your saved answers.
+              {isKn
+                ? `ನಿಮ್ಮ ಉಳಿಸಿದ ಉತ್ತರಗಳ ಆಧಾರದ ಮೇಲೆ ${filteredSchemes.length} ಯೋಜನೆಗಳನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗಿದೆ.`
+                : `Showing ${filteredSchemes.length} schemes evaluated against your saved answers.`}
             </p>
           </div>
           <Link
             to="/schemes/find?step=6"
             className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition-colors whitespace-nowrap text-center"
           >
-            Update Answers
+            {isKn ? 'ಉತ್ತರಗಳನ್ನು ನವೀಕರಿಸಿ' : 'Update Answers'}
           </Link>
         </div>
       )}
@@ -161,7 +172,7 @@ export default function ResultsPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search schemes by name, keyword, or ministry..."
+              placeholder={isKn ? 'ಯೋಜನೆಯ ಹೆಸರು, ಕೀವರ್ಡ್ ಅಥವಾ ಸಚಿವಾಲಯದ ಮೂಲಕ ಹುಡುಕಿ...' : 'Search schemes by name, keyword, or ministry...'}
               className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm"
             />
           </div>
@@ -172,9 +183,9 @@ export default function ResultsPage() {
               onChange={(e) => setSelectedLevel(e.target.value)}
               className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
             >
-              <option value="all">All Levels</option>
-              <option value="central">Central Schemes</option>
-              <option value="state">Karnataka Schemes</option>
+              <option value="all">{isKn ? 'ಎಲ್ಲಾ ಹಂತಗಳು' : 'All Levels'}</option>
+              <option value="central">{isKn ? 'ಕೇಂದ್ರ ಯೋಜನೆಗಳು' : 'Central Schemes'}</option>
+              <option value="state">{isKn ? 'ಕರ್ನಾಟಕ ಯೋಜನೆಗಳು' : 'Karnataka Schemes'}</option>
             </select>
 
             <select
@@ -182,7 +193,7 @@ export default function ResultsPage() {
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
             >
-              <option value="">All Categories</option>
+              <option value="">{isKn ? 'ಎಲ್ಲಾ ವರ್ಗಗಳು' : 'All Categories'}</option>
               {categoriesData.categories.map(cat => (
                 <option key={cat} value={cat}>{cat.replace('-', ' ').toUpperCase()}</option>
               ))}
@@ -193,8 +204,8 @@ export default function ResultsPage() {
               onChange={(e) => setSortBy(e.target.value)}
               className="px-3.5 py-2.5 border border-gray-300 rounded-lg bg-white text-sm font-medium text-gray-700 outline-none focus:ring-2 focus:ring-primary-500"
             >
-              <option value="best">Best Match</option>
-              <option value="alphabetical">A - Z</option>
+              <option value="best">{isKn ? 'ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ' : 'Best Match'}</option>
+              <option value="alphabetical">{isKn ? 'ಅ - ಆ (A - Z)' : 'A - Z'}</option>
             </select>
           </div>
         </div>
@@ -207,7 +218,7 @@ export default function ResultsPage() {
                 onClick={clearAllFilters}
                 className="text-xs font-semibold text-red-600 bg-red-50 px-3 py-1.5 rounded-lg hover:bg-red-100 transition-colors"
               >
-                Clear all filters
+                {t('clear_all')}
               </button>
             )}
             {selectedLevel !== 'all' && (
@@ -235,7 +246,7 @@ export default function ResultsPage() {
                 onChange={(e) => setShowNotEligible(e.target.checked)}
                 className="w-4 h-4 text-primary-600 rounded focus:ring-primary-500"
               />
-              <span>Show not eligible schemes</span>
+              <span>{isKn ? 'ಅರ್ಹವಲ್ಲದ ಯೋಜನೆಗಳನ್ನೂ ತೋರಿಸಿ' : 'Show not eligible schemes'}</span>
             </label>
           )}
         </div>
@@ -245,12 +256,14 @@ export default function ResultsPage() {
       {paginatedSchemes.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-gray-200 shadow-sm space-y-4">
           <HelpCircle className="w-12 h-12 text-gray-300 mx-auto" />
-          <h3 className="text-lg font-semibold text-gray-800">No schemes match. Try changing filters.</h3>
+          <h3 className="text-lg font-semibold text-gray-800">
+            {isKn ? 'ಯಾವುದೇ ಯೋಜನೆಗಳು ಹೊಂದಾಣಿಕೆಯಾಗಲಿಲ್ಲ. ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ ನೋಡಿ.' : 'No schemes match. Try changing filters.'}
+          </h3>
           <button
             onClick={clearAllFilters}
             className="px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
           >
-            Reset Filters
+            {isKn ? 'ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ' : 'Reset Filters'}
           </button>
         </div>
       ) : (
@@ -270,7 +283,9 @@ export default function ResultsPage() {
                     <span className={`text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full ${
                       s.level === 'central' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700'
                     }`}>
-                      {s.level === 'central' ? 'Central Scheme' : 'Karnataka State'}
+                      {isKn
+                        ? (s.level === 'central' ? 'ಕೇಂದ್ರ ಯೋಜನೆ' : 'ಕರ್ನಾಟಕ ರಾಜ್ಯ')
+                        : (s.level === 'central' ? 'Central Scheme' : 'Karnataka State')}
                     </span>
                     <span className="text-[11px] font-medium uppercase tracking-wider text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-full">
                       {s.category}
@@ -278,15 +293,15 @@ export default function ResultsPage() {
                   </div>
 
                   <h4 className="text-lg font-semibold text-gray-800 group-hover:text-primary-700 transition-colors mb-1 leading-snug">
-                    {s.name_en}
+                    {isKn ? (s.name_kn || s.name_en) : s.name_en}
                   </h4>
 
                   <p className="text-xs font-medium text-gray-500 mb-3">
-                    {s.ministry || 'Government of India / Karnataka'}
+                    {s.ministry || (isKn ? 'ಭಾರತ ಸರ್ಕಾರ / ಕರ್ನಾಟಕ ಸರ್ಕಾರ' : 'Government of India / Karnataka')}
                   </p>
 
                   <p className="text-gray-600 text-sm line-clamp-2 leading-relaxed mb-4">
-                    {s.benefits_en}
+                    {isKn ? (s.benefits_kn || s.benefits_en) : s.benefits_en}
                   </p>
                 </div>
 
@@ -307,12 +322,16 @@ export default function ResultsPage() {
                           <span className={
                             item.status === 'eligible' ? 'text-green-700' : item.status === 'partial' ? 'text-amber-600' : 'text-red-600'
                           }>
-                            {item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible'}
+                            {isKn
+                              ? (item.status === 'eligible' ? 'ಅರ್ಹರು' : item.status === 'partial' ? 'ಭಾಗಶಃ ಅರ್ಹರು' : 'ಅರ್ಹರಲ್ಲ')
+                              : (item.status === 'eligible' ? 'Eligible' : item.status === 'partial' ? 'Partially Eligible' : 'Not Eligible')}
                           </span>
                           <span className="text-gray-600">
                             {total === 0
-                              ? 'Open to all'
-                              : `${met} met · ${toCheck} to check · ${failed} failed`}
+                              ? (isKn ? 'ಎಲ್ಲರಿಗೂ ಮುಕ್ತವಾಗಿದೆ' : 'Open to all')
+                              : (isKn
+                                  ? `${met} ಪೂರೈಸಿದೆ · ${toCheck} ಪರಿಶೀಲಿಸಬೇಕು · ${failed} ವಿಫಲವಾಗಿದೆ`
+                                  : `${met} met · ${toCheck} to check · ${failed} failed`)}
                           </span>
                         </div>
                         <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
@@ -339,7 +358,7 @@ export default function ResultsPage() {
                       }}
                       className="flex-1 py-2 bg-primary-50 text-primary-700 rounded-lg font-medium text-sm hover:bg-primary-100 transition-colors text-center"
                     >
-                      View Details
+                      {t('view_details')}
                     </button>
                     <button
                       onClick={(e) => {
@@ -348,7 +367,7 @@ export default function ResultsPage() {
                       }}
                       className="px-4 py-2 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-1.5 bg-primary-600 text-white hover:bg-primary-700"
                     >
-                      <span>Apply</span>
+                      <span>{isKn ? 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Apply'}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -366,7 +385,9 @@ export default function ResultsPage() {
             onClick={() => setPage(p => p + 1)}
             className="px-6 py-2.5 bg-white border border-primary-600 text-primary-600 rounded-lg font-medium hover:bg-primary-600 hover:text-white transition-colors"
           >
-            Load More Schemes ({filteredSchemes.length - paginatedSchemes.length} remaining)
+            {isKn
+              ? `ಇನ್ನಷ್ಟು ಯೋಜನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ (${filteredSchemes.length - paginatedSchemes.length} ಬಾಕಿ ಇದೆ)`
+              : `Load More Schemes (${filteredSchemes.length - paginatedSchemes.length} remaining)`}
           </button>
         </div>
       )}
@@ -383,6 +404,7 @@ export default function ResultsPage() {
           }}
           hasAnswers={hasAnswers}
           navigate={navigate}
+          isKn={isKn}
         />
       )}
     </div>
@@ -390,9 +412,12 @@ export default function ResultsPage() {
 }
 
 // Scheme Details Modal Component
-function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAnswers, navigate }) {
+function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAnswers, navigate, isKn }) {
   const s = item.scheme
   const [activeTab, setActiveTab] = useState(initialTab)
+  const tabLabels = isKn
+    ? { overview: 'ಸಾರಾಂಶ', eligibility: 'ಅರ್ಹತೆ', documents: 'ದಾಖಲೆಗಳು', apply: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' }
+    : { overview: 'overview', eligibility: 'eligibility', documents: 'documents', apply: 'apply' }
 
   useEffect(() => {
     setActiveTab(initialTab)
@@ -422,14 +447,17 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
               <span className="text-xs font-semibold uppercase px-3 py-0.5 bg-white/15 rounded-full">
-                {s.level === 'central' ? 'Central Scheme' : 'Karnataka State'}
+                {isKn
+                  ? (s.level === 'central' ? 'ಕೇಂದ್ರ ಯೋಜನೆ' : 'ಕರ್ನಾಟಕ ರಾಜ್ಯ')
+                  : (s.level === 'central' ? 'Central Scheme' : 'Karnataka State')}
               </span>
               <span className="text-xs font-medium uppercase tracking-wider text-primary-100">
                 {s.category}
               </span>
             </div>
-            <h2 className="text-2xl font-bold leading-tight">{s.name_en}</h2>
-            {s.name_kn && <h3 className="text-base font-medium text-primary-100">{s.name_kn}</h3>}
+            <h2 className="text-2xl font-bold leading-tight">{isKn ? (s.name_kn || s.name_en) : s.name_en}</h2>
+            {!isKn && s.name_kn && <h3 className="text-base font-medium text-primary-100">{s.name_kn}</h3>}
+            {isKn && s.name_kn && s.name_en && <h3 className="text-base font-medium text-primary-100">{s.name_en}</h3>}
           </div>
           <button
             onClick={onClose}
@@ -451,7 +479,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              {tab}
+              {tabLabels[tab]}
             </button>
           ))}
         </div>
@@ -472,48 +500,62 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Benefits Summary</h4>
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">
+                  {isKn ? 'ಪ್ರಯೋಜನಗಳ ಸಾರಾಂಶ' : 'Benefits Summary'}
+                </h4>
                 <p className="text-base font-medium text-gray-900 leading-relaxed bg-primary-50 p-5 rounded-xl border border-primary-100">
-                  {s.benefits_en}
+                  {isKn ? (s.benefits_kn || s.benefits_en) : s.benefits_en}
                 </p>
-                {s.benefits_kn && (
+                {!isKn && s.benefits_kn && (
                   <p className="text-sm text-primary-700 mt-2 px-1">{s.benefits_kn}</p>
                 )}
               </div>
 
               <div className="grid grid-cols-1 gap-6">
                 <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-2">
-                  <span className="text-xs font-bold text-gray-400 uppercase">Ministry / Department</span>
-                  <p className="font-bold text-gray-800 text-lg">{s.ministry || 'Government of India / Karnataka'}</p>
+                  <span className="text-xs font-bold text-gray-400 uppercase">
+                    {isKn ? 'ಸಚಿವಾಲಯ / ಇಲಾಖೆ' : 'Ministry / Department'}
+                  </span>
+                  <p className="font-bold text-gray-800 text-lg">
+                    {s.ministry || (isKn ? 'ಭಾರತ ಸರ್ಕಾರ / ಕರ್ನಾಟಕ ಸರ್ಕಾರ' : 'Government of India / Karnataka')}
+                  </p>
                 </div>
               </div>
 
               {/* Quick Eligibility & Key Details */}
               <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-3">
-                <span className="text-xs font-bold text-gray-400 uppercase block">Key Coverage & Highlights</span>
+                <span className="text-xs font-bold text-gray-400 uppercase block">
+                  {isKn ? 'ಪ್ರಮುಖ ವ್ಯಾಪ್ತಿ ಮತ್ತು ಮುಖ್ಯಾಂಶಗಳು' : 'Key Coverage & Highlights'}
+                </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className="bg-white p-3 rounded-xl border border-gray-200">
-                    <span className="text-gray-400 uppercase block">Coverage</span>
+                    <span className="text-gray-400 uppercase block">{isKn ? 'ವ್ಯಾಪ್ತಿ' : 'Coverage'}</span>
                     <span className="font-bold text-gray-800">
-                      {s.level === 'central' ? 'All India' : 'Karnataka'}
+                      {isKn
+                        ? (s.level === 'central' ? 'ಭಾರತದಾದ್ಯಂತ' : 'ಕರ್ನಾಟಕ')
+                        : (s.level === 'central' ? 'All India' : 'Karnataka')}
                     </span>
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-gray-200">
-                    <span className="text-gray-400 uppercase block">Age Limit</span>
+                    <span className="text-gray-400 uppercase block">{isKn ? 'ವಯೋಮಿತಿ' : 'Age Limit'}</span>
                     <span className="font-bold text-gray-800">
                       {s.eligibility?.minAge || s.eligibility?.maxAge
-                        ? `${s.eligibility?.minAge ?? 0}–${s.eligibility?.maxAge ?? 'Any'} yrs`
-                        : 'All ages'}
+                        ? `${s.eligibility?.minAge ?? 0}–${s.eligibility?.maxAge ?? (isKn ? 'ಯಾವುದೇ' : 'Any')} ${isKn ? 'ವರ್ಷ' : 'yrs'}`
+                        : (isKn ? 'ಎಲ್ಲಾ ವಯಸ್ಸಿನವರು' : 'All ages')}
                     </span>
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-gray-200">
-                    <span className="text-gray-400 uppercase block">Documents</span>
-                    <span className="font-bold text-gray-800">{s.documents?.length || 0} required</span>
+                    <span className="text-gray-400 uppercase block">{isKn ? 'ದಾಖಲೆಗಳು' : 'Documents'}</span>
+                    <span className="font-bold text-gray-800">
+                      {s.documents?.length || 0} {isKn ? 'ಅಗತ್ಯವಿದೆ' : 'required'}
+                    </span>
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-gray-200">
-                    <span className="text-gray-400 uppercase block">Apply Mode</span>
+                    <span className="text-gray-400 uppercase block">{isKn ? 'ಅರ್ಜಿ ವಿಧಾನ' : 'Apply Mode'}</span>
                     <span className="font-bold text-gray-800">
-                      {s.apply_url ? 'Online Portal' : 'Portal / CSC'}
+                      {isKn
+                        ? (s.apply_url ? 'ಆನ್‌ಲೈನ್ ಪೋರ್ಟಲ್' : 'ಪೋರ್ಟಲ್ / ಸಿಎಸ್‌ಸಿ')
+                        : (s.apply_url ? 'Online Portal' : 'Portal / CSC')}
                     </span>
                   </div>
                 </div>
@@ -562,17 +604,25 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
 
           {activeTab === 'eligibility' && (
             <div className="space-y-6 animate-fade-in">
-              <h4 className="text-lg font-bold text-gray-900">Eligibility Breakdown</h4>
+              <h4 className="text-lg font-bold text-gray-900">
+                {isKn ? 'ಅರ್ಹತಾ ವಿವರಣೆ' : 'Eligibility Breakdown'}
+              </h4>
 
               {!hasAnswers ? (
                 <div className="bg-amber-50 border border-amber-200 p-6 rounded-2xl text-center space-y-3">
-                  <p className="font-bold text-amber-900">Complete the profile assessment to see your personalized eligibility breakdown.</p>
+                  <p className="font-bold text-amber-900">
+                    {isKn
+                      ? 'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಅರ್ಹತಾ ವಿವರಣೆಯನ್ನು ನೋಡಲು ಪ್ರೊಫೈಲ್ ಮೌಲ್ಯಮಾಪನವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.'
+                      : 'Complete the profile assessment to see your personalized eligibility breakdown.'}
+                  </p>
                   <Link to="/schemes/find" className="inline-block px-6 py-2.5 bg-amber-600 text-white rounded-xl font-bold shadow-md">
-                    Find Schemes For You
+                    {isKn ? 'ನಿಮಗಾಗಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ' : 'Find Schemes For You'}
                   </Link>
                 </div>
               ) : item.matched.length + item.failed.length + item.unknown.length === 0 ? (
-                <p className="text-gray-500">This scheme has no specific eligibility criteria defined.</p>
+                <p className="text-gray-500">
+                  {isKn ? 'ಈ ಯೋಜನೆಗೆ ಯಾವುದೇ ನಿರ್ದಿಷ್ಟ ಅರ್ಹತಾ ಮಾನದಂಡಗಳನ್ನು ನಿಗದಿಪಡಿಸಿಲ್ಲ.' : 'This scheme has no specific eligibility criteria defined.'}
+                </p>
               ) : (
                 <div className="space-y-3">
                   {item.matched.map((m, i) => (
@@ -620,9 +670,13 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
 
           {activeTab === 'documents' && (
             <div className="space-y-6 animate-fade-in">
-              <h4 className="text-lg font-bold text-gray-900">Documents Required</h4>
+              <h4 className="text-lg font-bold text-gray-900">
+                {isKn ? 'ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು' : 'Documents Required'}
+              </h4>
               {!s.documents || s.documents.length === 0 ? (
-                <p className="text-gray-500">No specific documents listed.</p>
+                <p className="text-gray-500">
+                  {isKn ? 'ಯಾವುದೇ ನಿರ್ದಿಷ್ಟ ದಾಖಲೆಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಲಾಗಿಲ್ಲ.' : 'No specific documents listed.'}
+                </p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {s.documents.map((doc, i) => {
@@ -648,7 +702,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
                             }}
                             className="text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
                           >
-                            Get Certificate →
+                            {isKn ? 'ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ →' : 'Get Certificate →'}
                           </button>
                         )}
                       </div>
@@ -662,19 +716,27 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
           {activeTab === 'apply' && (
             <div className="space-y-5 animate-fade-in">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h4 className="text-lg font-semibold text-gray-800">How to Apply</h4>
+                <h4 className="text-lg font-semibold text-gray-800">
+                  {isKn ? 'ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ' : 'How to Apply'}
+                </h4>
                 <a
                   href={portalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors"
                 >
-                  <span>{s.apply_url ? 'Apply on Official Portal' : 'Apply via Portal'}</span>
+                  <span>
+                    {isKn
+                      ? (s.apply_url ? 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'ಪೋರ್ಟಲ್ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ')
+                      : (s.apply_url ? 'Apply on Official Portal' : 'Apply via Portal')}
+                  </span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
               {!s.steps || s.steps.length === 0 ? (
-                <p className="text-gray-500">Application steps not specified.</p>
+                <p className="text-gray-500">
+                  {isKn ? 'ಅರ್ಜಿ ಹಂತಗಳನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಲಾಗಿಲ್ಲ.' : 'Application steps not specified.'}
+                </p>
               ) : (
                 <div className="space-y-3">
                   {s.steps.map((step, i) => (
@@ -700,7 +762,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
             >
-              <span>Apply Now</span>
+              <span>{isKn ? 'ಈಗಲೇ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Apply Now'}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
             {activeTab !== 'apply' && (
@@ -708,7 +770,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
                 onClick={() => setActiveTab('apply')}
                 className="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-100 transition-colors"
               >
-                How to Apply
+                {isKn ? 'ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ' : 'How to Apply'}
               </button>
             )}
           </div>
@@ -717,7 +779,7 @@ function SchemeModal({ item, initialTab = 'overview', portalUrl, onClose, hasAns
             onClick={onClose}
             className="px-5 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition-colors"
           >
-            Close
+            {isKn ? 'ಮುಚ್ಚಿ' : 'Close'}
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # NagarikaSeva (ನಾಗರಿಕ ಸೇವೆ) — AI-Powered Citizen Services Platform
 
-A unified bilingual (**English + ಕನ್ನಡ**, plus **Hindi** in the Voice Assistant) React platform that helps Indian citizens — with a focus on **Karnataka State** and **Central Government** services — discover **Government Schemes**, explore **Government Exams & Recruitments**, find **Scholarships** via **ScholarEase** (OCR & auto-fill), track **Certificates**, and interact using the **Jan Setu Voice Assistant**.
+A unified bilingual (**English + ಕನ್ನಡ**, plus **Hindi** in the Voice Assistant) React platform that helps Indian citizens — with a focus on **Karnataka State** and **Central Government** services — discover **Government Schemes**, explore **Government Exams & Recruitments**, find **Scholarships** via **ScholarEase** (OCR & auto-fill), track **Certificates**, and interact using the **SevaMitra Voice Assistant**.
 
 **[Run ScholarEase locally](docs/Quickstart.md)** · **[ScholarEase Architecture & Tests](docs/ScholarEase.md)** · **[API Reference](docs/API_DOCUMENTATION.md)**
 
@@ -20,7 +20,7 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
   - **English / ಕನ್ನಡ** language toggle synced across the app (`AppContext`)
   - User profile avatar
 - **Floating Assistant**:
-  - **Jan Setu Voice Assistant** (`VoiceChat.jsx`) available across all dashboards
+  - **SevaMitra Voice Assistant** (`VoiceChat.jsx`) available across all dashboards
 
 ---
 
@@ -50,7 +50,7 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
   3. Prepare, validate, and save a draft application before visiting the official scholarship portal.
 - Powered by the Python FastAPI backend (`backend/main.py`, `backend/scholar_api.py`, `backend/scholar_extract.py`, `backend/scholar_rules.py`) on port `8000`.
 
-### Module 5: Jan Setu Voice Assistant (`frontend/src/components/voice/` + `services/voice/` + `backend/src/`)
+### Module 5: SevaMitra Voice Assistant (`frontend/src/components/voice/` + `services/voice/` + `backend/src/`)
 - Supports **English (`en`)**, **Kannada (`kn`)**, and **Hindi (`hi`)** with browser Speech-to-Text, Text-to-Speech, and audio barge-in (`AudioBargeInDetector.js`).
 - Context-aware Q&A (`WebsiteContext`) backed by Express (`backend/src/server.js`, port `3000`), domain guardrails + PII redaction (`domainGuard.js`), safe UI navigation/field highlighting (`actionExecutor.js`), and local Ollama (`qwen3:4b`).
 
@@ -75,7 +75,7 @@ NagarikaSeva/
 │   └── package.json
 ├── backend/
 │   ├── certificates/                # Certificates REST endpoints (Express :3000)
-│   ├── src/                         # Jan Setu Voice Assistant Express API (:3000) + Ollama
+│   ├── src/                         # SevaMitra Voice Assistant Express API (:3000) + Ollama
 │   ├── main.py                      # ScholarEase FastAPI server (:8000)
 │   ├── scholar_*.py / ocr.py        # ScholarEase OCR, rules engine, & autofill
 │   └── package.json / requirements.txt

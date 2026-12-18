@@ -33,7 +33,7 @@ function createApp(options = {}) {
   app.get('/api/health', (_req, res) => {
     res.status(200).json({
       status: 'ok',
-      service: 'jan-setu-backend',
+      service: 'sevamitra-backend',
       llmProvider: config.llmProvider,
       llmModel: config.ollamaModel,
     })
