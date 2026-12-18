@@ -47,7 +47,7 @@ export default function ScholarEase({
     reviewed.current.add(intent)
     setOffer(false)
   }
-  const [examples, showExamples] = useState(!!portal?.demo)
+  const examples = !!portal?.demo
   const [token, setToken] = useScholarAccess()
   const [data, setData] = useState()
   const [eligibilityFilter, setEligibilityFilter] = useState(null)
@@ -63,7 +63,6 @@ export default function ScholarEase({
   function clear() {
     setOffer(false)
     if (token) forget?.()
-    showExamples(false)
     setEligibilityFilter(null)
     setRegister(false)
     setData(null)
@@ -97,8 +96,8 @@ export default function ScholarEase({
       timeout: 12000,
     })
   }
-  async function refresh(demo = examples) {
-    const { data: current } = await snapshot(token, demo)
+  async function refresh() {
+    const { data: current } = await snapshot(token, examples)
     setData(current)
     return current
   }
@@ -426,7 +425,7 @@ export default function ScholarEase({
             refresh={() => run(() => refresh())}
             signOut={signOut}
           />
-        ) : (
+        ) : data || portal ? (
           <header className="flex items-center gap-3 flex-wrap mb-5">
             <GraduationCap size={30} className="text-teal-700" />
             <h1 className="text-xl font-bold mr-auto">ScholarEase</h1>
@@ -441,7 +440,7 @@ export default function ScholarEase({
               </>
             )}
           </header>
-        )}
+        ) : null}
         {notice && (
           <div
             role="status"
@@ -460,75 +459,88 @@ export default function ScholarEase({
 
         <fieldset disabled={busy} className="min-w-0">
           {!data ? (
-            <form
-              onSubmit={sign}
-              className="panel max-w-md mx-auto mt-10 grid gap-4"
-            >
-              <h2>{register ? 'Create a student account' : 'Welcome back'}</h2>
-              {intent && (
-                <p>
-                  Sign in to continue with the selected scholarship. You can
-                  review your answers before saving them.
-                </p>
+            <div className={portal ? '' : 'ns-login-layout'}>
+              {!portal && (
+                <section className="ns-login-art">
+                  <div className="px-6 sm:px-10">
+                    <GraduationCap className="text-teal-700 mb-3" size={36} />
+                    <h1>ScholarEase</h1>
+                    <p>
+                      {t(
+                        'Find scholarships, check your eligibility and keep your documents ready for each application.',
+                        'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ, ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಅರ್ಜಿಗೆ ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ.',
+                      )}
+                    </p>
+                  </div>
+                  <img src="/bengaluru.svg" alt="" />
+                </section>
               )}
-              <p>
-                Use fictional information and synthetic documents only. Your
-                session lasts one hour. Sign in again after refreshing the
-                browser.
-              </p>
-              <label>
-                Username
-                <input
-                  name="username"
-                  minLength={3}
-                  maxLength={48}
-                  pattern="[a-zA-Z0-9_.\-]+"
-                  required
-                  autoComplete="username"
-                />
-              </label>
-              <label>
-                Password · 12 or more characters
-                <input
-                  type="password"
-                  minLength={12}
-                  maxLength={128}
-                  required
-                  name="password"
-                  autoComplete={register ? 'new-password' : 'current-password'}
-                />
-              </label>
-              <button className="primary">
-                {register ? 'Register' : 'Sign in'}
-              </button>
-              <button type="button" onClick={() => setRegister(!register)}>
-                {register ? 'Use existing account' : 'Create account'}
-              </button>
-            </form>
+              <form
+                onSubmit={sign}
+                className={
+                  portal
+                    ? 'panel max-w-md mx-auto mt-10 grid gap-4'
+                    : 'panel ns-login grid gap-4'
+                }
+              >
+                <h2>
+                  {register
+                    ? t('Create a student account', 'ವಿದ್ಯಾರ್ಥಿ ಖಾತೆ ತೆರೆಯಿರಿ')
+                    : t('Welcome back', 'ಸ್ವಾಗತ')}
+                </h2>
+                {intent && (
+                  <p>
+                    Sign in to continue with the selected scholarship. You can
+                    review your answers before saving them.
+                  </p>
+                )}
+                <p>
+                  {t(
+                    'Use fictional details and sample documents only. Sign in again after an hour or a page refresh.',
+                    'ಕಾಲ್ಪನಿಕ ವಿವರಗಳು ಮತ್ತು ಮಾದರಿ ದಾಖಲೆಗಳನ್ನು ಮಾತ್ರ ಬಳಸಿ. ಒಂದು ಗಂಟೆಯ ನಂತರ ಅಥವಾ ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿದಾಗ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.',
+                  )}
+                </p>
+                <label>
+                  {t('Username', 'ಬಳಕೆದಾರ ಹೆಸರು')}
+                  <input
+                    name="username"
+                    minLength={3}
+                    maxLength={48}
+                    pattern="[a-zA-Z0-9_.\-]+"
+                    required
+                    autoComplete="username"
+                  />
+                </label>
+                <label>
+                  {t(
+                    'Password · 12 or more characters',
+                    'ಪಾಸ್‌ವರ್ಡ್ · ಕನಿಷ್ಠ 12 ಅಕ್ಷರಗಳು',
+                  )}
+                  <input
+                    type="password"
+                    minLength={12}
+                    maxLength={128}
+                    required
+                    name="password"
+                    autoComplete={
+                      register ? 'new-password' : 'current-password'
+                    }
+                  />
+                </label>
+                <button className="primary">
+                  {register ? t('Register', 'ನೋಂದಾಯಿಸಿ') : t('Sign in', 'ಸೈನ್ ಇನ್')}
+                </button>
+                <button type="button" onClick={() => setRegister(!register)}>
+                  {register
+                    ? t('Use existing account', 'ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಖಾತೆ ಬಳಸಿ')
+                    : t('Create account', 'ಖಾತೆ ತೆರೆಯಿರಿ')}
+                </button>
+              </form>
+            </div>
           ) : data.admin ? (
             <Admin />
           ) : (
             <>
-              {['Discover', 'Saved', 'Tracker'].includes(page) && (
-                <div className="row mb-4">
-                  <strong>
-                    {examples
-                      ? 'Includes fictional examples'
-                      : 'Real scholarships'}
-                  </strong>
-                  <button
-                    onClick={() =>
-                      run(async () => {
-                        await refresh(!examples)
-                        showExamples(!examples)
-                        select('')
-                      })
-                    }
-                  >
-                    {examples ? 'Hide demos' : 'Include demos'}
-                  </button>
-                </div>
-              )}
               {['Discover', 'Documents', 'Verify'].includes(page) && (
                 <Conflicts conflicts={data.conflicts} />
               )}

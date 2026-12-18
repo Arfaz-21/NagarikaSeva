@@ -111,6 +111,8 @@ test('login opens student workspace and navigates to discovery', async () => {
   fireEvent.submit(document.querySelector('form'))
   await screen.findByRole('button', { name: 'Scholarships' })
   expect(screen.queryByText('Dashboard')).toBeNull()
+  expect(screen.queryByText('Real scholarships')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Include demos' })).toBeNull()
   expect(screen.getAllByText('View details').length).toBe(data.awards.length)
 })
 

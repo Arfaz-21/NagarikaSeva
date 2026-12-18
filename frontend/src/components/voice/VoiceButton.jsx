@@ -27,7 +27,7 @@ export default function VoiceButton({
     if (isActive || isOpen) {
       return 'bg-primary-700 text-white ring-4 ring-primary-200'
     }
-    return 'bg-primary-600 text-white hover:bg-primary-700'
+    return 'bg-teal-700 text-white hover:bg-teal-800'
   }
 
   const renderIcon = () => {

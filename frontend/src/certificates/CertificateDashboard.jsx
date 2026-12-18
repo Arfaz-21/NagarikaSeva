@@ -110,7 +110,7 @@ function CertificateDashboard() {
   return (
     <div className="animate-fade-in space-y-6">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 via-teal-700 to-cyan-700 p-6 sm:p-8 text-white shadow-xl ring-1 ring-black/5">
+      <div className="ns-banner p-6 sm:p-10 text-white">
         {/* Decorative background accents */}
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
@@ -134,7 +134,7 @@ function CertificateDashboard() {
               <p className="text-emerald-50/90 mt-1.5 max-w-xl text-sm sm:text-base leading-relaxed">
                 {isKn
                   ? 'ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು ಗುರುತಿನ ಚೀಟಿಗಳನ್ನು ನೋಡಿ, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಹಾಗೂ ಆನ್‌ಲೈನ್/ಆಫ್‌ಲೈನ್ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ ಮತ್ತು ನವೀಕರಣಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.'
-                  : 'Browse official government certificates & IDs, check required documents, follow online or offline application steps, and track your renewals.'}
+                  : 'Find the documents you need, follow application steps and track renewals for certificates and IDs.'}
               </p>
             </div>
           </div>

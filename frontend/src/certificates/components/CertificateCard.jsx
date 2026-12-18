@@ -74,9 +74,9 @@ function CertificateCard({ certificate, defaultExpanded = false, isHighlighted =
           : 'border-gray-200/90 hover:border-emerald-300'
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-3">
         <div className="flex items-start gap-3.5">
-          <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm ring-1 ring-black/5`}>
+          <div className={`w-10 h-10 sm:w-12 sm:h-12 ${bg} rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm ring-1 ring-black/5`}>
             <IconComponent className={`w-6 h-6 ${color}`} />
           </div>
           <div>
@@ -106,7 +106,7 @@ function CertificateCard({ certificate, defaultExpanded = false, isHighlighted =
           href={certificate.website}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all flex-shrink-0"
+          className="inline-flex items-center justify-center w-full sm:w-auto gap-1.5 px-3.5 py-2 bg-teal-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all flex-shrink-0"
         >
           <ExternalLink className="w-4 h-4" />
           {isHighlighted

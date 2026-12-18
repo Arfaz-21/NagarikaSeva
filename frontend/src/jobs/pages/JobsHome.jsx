@@ -34,11 +34,11 @@ export default function JobsHome() {
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-fade-in pb-12">
       {/* Hero Strip */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-8 text-white shadow-lg">
+      <section className="ns-banner p-6 sm:p-10 text-white">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-white/20 rounded-full text-xs font-semibold tracking-wider uppercase">
             <Briefcase className="w-4 h-4" />
-            <span>#{t('jobs_title').replace(/\s+/g, '')}</span>
+            <span>{t('jobs_title')}</span>
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold">
             {t('explore_jobs')}
@@ -46,7 +46,7 @@ export default function JobsHome() {
           <p className="text-primary-100 text-base lg:text-lg leading-relaxed">
             {isKn
               ? 'ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ರಾಜ್ಯ ಸರ್ಕಾರದ ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಹುಡುಕಿ ಮತ್ತು ನಿಮ್ಮ ಅರ್ಹತೆಯನ್ನು ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ.'
-              : 'Discover Central and Karnataka State government recruitment notifications and check your personalized eligibility instantly.'}
+              : 'Browse central and Karnataka government vacancies and check which roles fit your qualifications.'}
           </p>
           <div className="pt-2 flex flex-wrap gap-4">
             <Link
@@ -80,7 +80,7 @@ export default function JobsHome() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
           to="/jobs/central"
-          className="group bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-primary-300 transition-all flex items-center justify-between"
+          className="group bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-primary-300 transition-all flex items-center justify-between"
         >
           <div className="space-y-3">
             <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
@@ -99,7 +99,7 @@ export default function JobsHome() {
 
         <Link
           to="/jobs/karnataka"
-          className="group bg-white p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-primary-300 transition-all flex items-center justify-between"
+          className="group bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-primary-300 transition-all flex items-center justify-between"
         >
           <div className="space-y-3">
             <div className="w-14 h-14 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">

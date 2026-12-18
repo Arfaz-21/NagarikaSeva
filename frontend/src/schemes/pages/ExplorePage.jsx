@@ -96,7 +96,7 @@ const ExplorePage = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 animate-fade-in pb-12">
       {/* Featured Banner */}
-      <section className="relative h-[300px] sm:h-[340px] rounded-2xl overflow-hidden shadow-sm">
+      <section className="relative">
         <FeaturedCarousel schemes={featuredSchemes} t={t} language={language} />
       </section>
 
@@ -257,11 +257,11 @@ const FeaturedCarousel = ({ schemes, t, language }) => {
   if (!schemes.length) return null
 
   return (
-    <div className="relative h-full w-full bg-gradient-to-r from-primary-600 to-primary-800">
+    <div className="ns-banner w-full">
       {schemes.map((scheme, index) => (
         <div
           key={scheme.id}
-          className={`absolute inset-0 transition-all duration-700 ease-in-out flex items-center p-8 lg:p-14 ${
+          className={`relative min-h-[330px] transition-all duration-700 ease-in-out flex items-center pt-6 px-6 pb-16 sm:px-10 sm:pt-10 ${
             index === current ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
           }`}
           style={{ display: index === current ? 'flex' : 'none' }}
@@ -276,14 +276,14 @@ const FeaturedCarousel = ({ schemes, t, language }) => {
             <p className="text-base lg:text-lg text-primary-100 leading-relaxed max-w-xl">
               {language === 'kn' ? (scheme.benefits_kn || scheme.benefits_en) : scheme.benefits_en}
             </p>
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center flex-wrap gap-3 pt-2">
               <Link
                 to={`/schemes/results?scheme=${scheme.id}`}
                 className="px-6 py-2.5 bg-white text-primary-700 rounded-lg font-medium hover:bg-primary-50 transition-colors"
               >
                 {t('view_details')}
               </Link>
-              <span className="px-4 py-2.5 border border-primary-400 text-white rounded-lg text-sm font-medium">
+              <span className="px-4 py-2.5 border border-white/40 text-white rounded-lg text-sm font-medium">
                 {language === 'kn'
                   ? (scheme.level === 'central' ? 'ಕೇಂದ್ರ ಯೋಜನೆ' : 'ಕರ್ನಾಟಕ ರಾಜ್ಯ')
                   : (scheme.level === 'central' ? 'Central Scheme' : 'Karnataka State')}
@@ -298,10 +298,11 @@ const FeaturedCarousel = ({ schemes, t, language }) => {
       ))}
 
       {/* Controls */}
-      <div className="absolute bottom-6 left-8 lg:left-14 flex gap-2 z-30">
+      <div className="absolute bottom-6 left-6 sm:left-10 flex gap-2 z-30">
         {schemes.map((_, i) => (
           <button
             key={i}
+            aria-label={(language === "kn" ? "ಯೋಜನೆ " : "Featured scheme ") + (i+1)}
             onClick={() => setCurrent(i)}
             className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-10 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'}`}
           />
