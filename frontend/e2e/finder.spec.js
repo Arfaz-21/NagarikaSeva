@@ -171,43 +171,40 @@ test('sign in first, screen the full catalogue, edit answers and clear the filte
   await page.setViewportSize({ width: 390, height: 844 })
   await button(page, 'Check my eligibility').click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('Study level').selectOption('UG')
-  await dialog.getByLabel('Current study year').fill('1')
-  await dialog.getByLabel('Annual family income').fill('80000')
-  await dialog.getByLabel('Category', { exact: true }).fill('II-A')
-  await dialog
-    .getByLabel('Are you domiciled in Karnataka?')
-    .selectOption('true')
-  await dialog.getByText('Scholarship-specific questions (optional)').click()
-  const fresh = dialog
-    .locator('details')
-    .filter({
-      has: page.locator('summary', { hasText: 'PM-USP CSSS · Fresh' }),
-    })
-    .last()
-  await fresh.locator('summary').click()
-  await expect(fresh.locator('select')).toHaveCount(4)
-  for (const select of await fresh.locator('select').all())
-    await select.selectOption('true')
-  await button(page, 'Save and show results').click()
+  await dialog.getByRole('button', { name: /UG Undergraduate/ }).click()
+  await dialog.getByLabel('Course').selectOption('B.Tech / BE')
+  await dialog.getByLabel('Study year').selectOption('1')
+  await button(dialog, 'Continue').click()
+  await button(dialog, 'Up to ₹1 lakh').click()
+  await button(dialog, 'Continue').click()
+  await button(dialog, 'Category II-A').click()
+  await button(dialog, 'Show matching scholarships').click()
   await expect(dialog).toHaveCount(0)
-  await expect(cards).toHaveCount(1)
-  await expect(cards).toContainText(['PM-USP CSSS · Fresh'])
+  const fresh = cards.filter({ hasText: 'PM-USP CSSS · Fresh' })
+  await expect(fresh).toBeVisible()
+  await expect(cards.filter({ hasText: 'SSP · ST' })).toHaveCount(0)
   await expect(
-    page.getByRole('button', { name: /Potentially eligible / }),
+    page.getByRole('button', { name: /Matching scholarships / }),
   ).toHaveAttribute('aria-pressed', 'true')
-  await button(page, 'Applications').click()
-  await expect(page.getByText(/Your drafts and applied/)).toBeVisible()
-  await button(page, 'Scholarships').click()
   await button(page, 'Edit eligibility').click()
-  await dialog.getByText(/Review or edit saved/).click()
-  await expect(dialog.getByLabel('Annual family income')).toHaveValue('80000')
-  await dialog.getByLabel('Annual family income').fill('500000')
-  await button(page, 'Save and show results').click()
+  await expect(dialog.getByLabel('Study year')).toHaveValue('1')
+  await button(dialog, 'Continue').click()
+  await expect(button(dialog, 'Up to ₹1 lakh')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await button(dialog, 'Above ₹10 lakh').click()
+  await button(dialog, 'Continue').click()
+  await expect(button(dialog, 'Category II-A')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await button(dialog, 'Show matching scholarships').click()
+  await expect(dialog).toHaveCount(0)
+  await expect(fresh).toHaveCount(0)
   await page.getByRole('button', { name: /^Not eligible / }).click()
-  const csss = cards.filter({ hasText: 'PM-USP CSSS · Fresh' })
-  await csss.getByText('Why am I not eligible?').click()
-  await expect(csss.getByText(/Annual family income/)).toBeVisible()
+  await fresh.getByText('Why am I not eligible?').click()
+  await expect(fresh.getByText(/Income ≤/)).toBeVisible()
   await button(page, 'Clear filter').click()
   await expect(cards).toHaveCount(14)
   expect(
@@ -215,4 +212,6 @@ test('sign in first, screen the full catalogue, edit answers and clear the filte
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true)
+  await button(page, 'Profile').click()
+  await expect(page.getByLabel(/Income.*annual/).first()).toHaveValue('')
 })

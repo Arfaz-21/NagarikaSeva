@@ -71,3 +71,20 @@
   background: #08655f;
   color: white;
 }
+
+.ease .eligibility-dialog .sf-panel {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.ease .eligibility-dialog .sf-wizard { padding-bottom: 12px; }
+.ease .eligibility-dialog .sf-options button[aria-pressed="true"],
+.ease .eligibility-dialog .sf-main {
+  background: #08655f;
+  border-color: #08655f;
+  color: white;
+}
+.ease .eligibility-dialog .sf-options button[aria-pressed="true"] small { color: white; }
+
+.ease .eligibility-dialog .sf-options button[aria-pressed="true"] svg { color: white; }

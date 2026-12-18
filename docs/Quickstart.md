@@ -28,7 +28,7 @@ Open [Scholarships](http://localhost:5173/scholarship). If Vite chooses another 
 
 ## 3. Check the finder
 
-Register or sign in with a practice account. Select Check my eligibility beside Search. Try UG, B.Tech / BE, year 1, annual income ₹90,000 and category II-A. Save and show results, inspect a scholarship’s criteria and clear the filter to return to the catalogue. Answers remain saved.
+Register or sign in with a practice account. Select Check my eligibility beside Search. Try UG, B.Tech / BE, year 1, income up to ₹1 lakh and category II-A. Select Show matching scholarships, inspect a scholarship’s criteria and clear the filter to return to the catalogue. This check leaves your saved profile unchanged.
 
 If the catalogue fails to load, check the API terminal and confirm that `VITE_API_BASE_URL` points to `http://localhost:8000/api/v1` if set.
 

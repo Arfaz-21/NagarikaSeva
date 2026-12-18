@@ -1,6 +1,6 @@
 # ScholarEase
 
-Open /scholarship to register or sign in. Scholarships initially lists the full catalogue. Check my eligibility beside Search uses saved profile values and confirmed documents. Add missing details and optional scheme answers to filter the catalogue. Clear filter keeps your answers. Compare scholarships opens the separate comparison tool. /scholarship/workspace and /onboarding open the existing login directly. /scholarship/apply/:awardId keeps only the public award identifier in the URL. Set VITE_SCHOLAR_FINDER=off and rebuild to disable comparison. Restart the backend to seed newly added catalogue IDs. Existing records are preserved with INSERT OR IGNORE.
+Open /scholarship to register or sign in. Scholarships initially lists the full catalogue. Check my eligibility beside Search uses saved profile values and confirmed documents. Review education, family income range and category. Each step can be skipped. Show matching scholarships filters the catalogue for this session. Clear filter discards the temporary selections. The check leaves your profile and individual scholarship answers unchanged. Compare scholarships opens the separate comparison tool. /scholarship/workspace and /onboarding open the existing login directly. /scholarship/apply/:awardId keeps only the public award identifier in the URL. Set VITE_SCHOLAR_FINDER=off and rebuild to disable comparison. Restart the backend to seed newly added catalogue IDs. Existing records are preserved with INSERT OR IGNORE.
 
 ## Vault and simulated applications
 

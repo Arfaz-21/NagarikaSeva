@@ -45,7 +45,7 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
 
 ### Module 4: Scholarships — ScholarEase (`frontend/src/features/scholar/` + FastAPI `backend/`)
 - **Student Workflow (`/scholarship/*`, `/onboarding`)**:
-  1. Open `/scholarship` and register or sign in to browse the catalogue. Select **Check my eligibility** beside Search to filter by your profile and scholarship answers.
+  1. Open `/scholarship` and register or sign in to browse the catalogue. Select **Check my eligibility** beside Search to filter by education, family income range and category.
   2. Use Document Vault to upload documents (Aadhaar, Income & Caste Certificate, Marks Card), review OCR-extracted fields, and track expiry/renewal alerts.
   3. Choose **Apply now** to prepare, validate, and save a draft application before visiting the official scholarship portal.
 - Powered by the Python FastAPI backend (`backend/main.py`, `backend/scholar_api.py`, `backend/scholar_extract.py`, `backend/scholar_rules.py`) on port `8000`.

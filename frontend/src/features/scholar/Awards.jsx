@@ -2,7 +2,6 @@ import {
   EligibilityButton,
   EligibilityFilters,
   eligibilityGroup,
-  activeGroup,
   Reasons,
 } from './EligibilityCheck'
 import { Application } from './Autofill'
@@ -53,10 +52,13 @@ export function Discover() {
       .toLowerCase()
       .includes(query)
   })
-  const active = page === 'Discover' && activeGroup(matches, eligibilityFilter)
+  const active = page === 'Discover' && eligibilityFilter?.group
   const list = matches
     .filter(
-      (a) => !active || active === 'All' || eligibilityGroup(a) === active,
+      (a) =>
+        !active ||
+        active === 'All' ||
+        eligibilityGroup(eligibilityFilter.results[a.id]) === active,
     )
     .sort((a, b) => {
       switch (sort) {
@@ -195,10 +197,16 @@ export function Discover() {
                       {displayDate(a.deadline)}
                     </div>
                     <p className="font-semibold my-2">
-                      {active ? eligibilityGroup(a) : a.eligibility}
+                      {active
+                        ? eligibilityGroup(eligibilityFilter.results[a.id]) ===
+                          'Matching scholarships'
+                          ? 'Potential match'
+                          : eligibilityGroup(eligibilityFilter.results[a.id])
+                        : a.eligibility}
                     </p>
-                    {active && <Reasons award={a} />}
-                    {!a.demo ? (
+                    {active ? (
+                      <Reasons result={eligibilityFilter.results[a.id]} />
+                    ) : !a.demo ? (
                       <Summary a={a} />
                     ) : (
                       <>
