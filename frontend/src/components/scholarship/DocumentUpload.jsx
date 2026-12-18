@@ -24,6 +24,7 @@ export default function DocumentUpload({ onFilesChange }) {
   const handleFileSelect = useCallback((e) => {
     const files = Array.from(e.target.files)
     processFiles(files)
+    e.target.value = ''
   }, [])
 
   const processFiles = (files) => {
@@ -36,7 +37,7 @@ export default function DocumentUpload({ onFilesChange }) {
       status: 'pending',
       extractedData: null
     }))
-    if (onFilesChange) onFilesChange(newFiles)
+    if (onFilesChange) onFilesChange(prev => [...prev, ...newFiles])
   }
 
   return (

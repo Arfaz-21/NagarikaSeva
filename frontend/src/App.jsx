@@ -1,7 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
+import Finder from './features/scholar/finder/Finder'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
-import ScholarshipDashboard from './pages/ScholarshipDashboard'
+import ScholarEase from './pages/ScholarEase'
 import CertificateDashboard from './certificates/CertificateDashboard'
 import SchemesDashboard from './pages/SchemesDashboard'
 import ExplorePage from './schemes/pages/ExplorePage'
@@ -21,7 +22,17 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="scholarship" element={<ScholarshipDashboard />} />
+          <Route path="onboarding" element={<ScholarEase />} />
+          <Route
+            path="scholarship/*"
+            element={
+              import.meta.env.VITE_SCHOLAR_FINDER === 'off' ? (
+                <ScholarEase />
+              ) : (
+                <Finder />
+              )
+            }
+          />
           <Route path="certificates" element={<CertificateDashboard />} />
           <Route path="schemes" element={<SchemesDashboard />}>
             <Route index element={<ExplorePage />} />

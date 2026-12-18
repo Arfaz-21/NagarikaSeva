@@ -1,0 +1,120 @@
+.sw-nav {
+  container-type: inline-size;
+  color: #183448;
+  margin: 0 0 20px;
+}
+.sw-toolbar,
+.sw-tools,
+.sw-context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sw-toolbar {
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.sw-tools {
+  margin-left: auto;
+}
+.sw-nav svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.ease .sw-nav button {
+  min-height: 40px;
+  min-width: 40px;
+  border: 0;
+  border-radius: 9px;
+  color: #435b6f;
+  background: transparent;
+  padding: 8px 10px;
+  line-height: 1.3;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 7px;
+}
+.ease .sw-nav .sw-return,
+.ease .sw-context button {
+  color: #08655f;
+  padding-left: 0;
+  text-align: left;
+}
+.sw-context {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.sw-context:empty {
+  display: none;
+}
+.sw-tools button[title='Alerts'] span {
+  color: white;
+  background: #0d6e68;
+  border-radius: 20px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.sw-tools button:last-child {
+  border-left: 1px solid #d3e0e6;
+  border-radius: 0;
+  padding-left: 16px;
+}
+.sw-nav nav {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  background: white;
+  border: 1px solid #d8e4eb;
+  border-radius: 15px;
+  padding: 5px;
+  gap: 3px;
+  box-shadow: 0 2px 5px #10384b06;
+}
+.ease .sw-nav nav button {
+  min-height: 44px;
+}
+.ease .sw-nav button:hover:not(:disabled) {
+  background: #eff6f7;
+  color: #0b615d;
+}
+.ease .sw-nav button[aria-current] {
+  background: #e1f4ef;
+  color: #085d57;
+  box-shadow: inset 0 -3px #128276;
+}
+@container (max-width: 870px) {
+  .ease .sw-nav nav button {
+    flex-direction: column;
+    font-size: 13px;
+    padding: 8px 3px;
+    gap: 4px;
+  }
+}
+@container (max-width: 610px) {
+  .sw-nav nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sw-toolbar {
+    margin-bottom: 6px;
+  }
+  .sw-tools {
+    gap: 0;
+  }
+  .ease .sw-tools button {
+    padding: 7px;
+  }
+  .sw-tools button:last-child span {
+    display: none;
+  }
+  .ease .sw-nav nav button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 6px 0;
+  }
+  .ease .sw-nav .sw-return {
+    padding-right: 0;
+    gap: 4px;
+    font-size: 13px;
+  }
+}
