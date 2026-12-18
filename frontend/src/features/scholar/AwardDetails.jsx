@@ -17,8 +17,15 @@ import {
 } from 'lucide-react'
 import { useScholar, money, pageLabels } from './session'
 import { AwardHelp, displayDate } from './AwardHelp'
+import { useCopy } from './documentChecklist'
 
-const steps = ['Overview', 'Eligibility', 'Documents', 'Autofill']
+const steps = [
+  'Overview',
+  'Eligibility',
+  'Documents',
+  'Application Form',
+  'Preview',
+]
 
 function Header({ a, today, save }) {
   const closed = a.deadline && today > a.deadline
@@ -228,7 +235,7 @@ function Progress({ a, index, jump, today, importing }) {
         ? 'Review documents'
         : saved
           ? 'Continue draft'
-          : 'Start autofill'
+          : 'Open application form'
   return (
     <aside className="sd-card sd-progress" aria-label="Your progress">
       <h3>Your progress</h3>
@@ -263,7 +270,7 @@ function Progress({ a, index, jump, today, importing }) {
         </div>
         <div>
           <PenLine />
-          <span>Autofill</span>
+          <span>Application Form</span>
           <b>{draft}</b>
         </div>
       </div>
@@ -282,7 +289,7 @@ function Progress({ a, index, jump, today, importing }) {
           Check provider guidelines <ExternalLink size={14} />
         </a>
       )}
-      {!importing && index !== 3 && (target !== 3 || a.fields.length > 0) && (
+      {!importing && index < 3 && (target !== 3 || a.fields.length > 0) && (
         <button className="sd-action" onClick={() => jump(target)}>
           {closed ? 'Review ' + steps[target].toLowerCase() : prompt}
           <ArrowRight size={17} />
@@ -298,7 +305,9 @@ function Progress({ a, index, jump, today, importing }) {
   )
 }
 
-export function AwardDetails({ children, offer, dirty }) {
+export function AwardDetails({ children, offer, dirty, editing }) {
+  const t = useCopy()
+  const titles = t(steps, ['ಅವಲೋಕನ', 'ಅರ್ಹತೆ', 'ದಾಖಲೆಗಳು', 'ಅರ್ಜಿ ನಮೂನೆ', 'ಮುನ್ನೋಟ'])
   const {
     award: a,
     work,
@@ -310,7 +319,9 @@ export function AwardDetails({ children, offer, dirty }) {
     returnPage = 'Discover',
     hasResults,
   } = useScholar()
-  const index = page === 'Form' || page === 'Preview' ? 3 : detailStep
+  const index = page === 'Preview' ? 4 : page === 'Form' ? 3 : detailStep
+  const previewReady =
+    !editing && !!a.work.draft && a.fields.every((f) => f.valid && !f.conflict)
   const top = useRef(null)
   useEffect(() => {
     if (
@@ -327,8 +338,8 @@ export function AwardDetails({ children, offer, dirty }) {
     )
       return
     dirty.current = false
-    setDetailStep?.(i === 3 ? 0 : i)
-    go(i === 3 ? 'Form' : 'Details')
+    setDetailStep?.(i >= 3 ? 0 : i)
+    go(i === 4 ? 'Preview' : i === 3 ? 'Form' : 'Details')
   }
   function back() {
     if (
@@ -357,12 +368,14 @@ export function AwardDetails({ children, offer, dirty }) {
         save={() => work(a, { saved: !a.work.saved })}
       />
       <nav className="sd-steps" aria-label="Scholarship preparation">
-        {steps.map((title, i) => (
+        {titles.map((title, i) => (
           <button
             key={title}
-            aria-label={'Step ' + (i + 1) + ' ' + title}
+            aria-label={t('Step ', 'ಹಂತ ') + (i + 1) + ' ' + title}
             aria-current={index === i ? 'step' : undefined}
-            disabled={i === 3 && !a.fields.length}
+            disabled={
+              (i === 3 && !a.fields.length) || (i === 4 && !previewReady)
+            }
             onClick={() => jump(i)}
           >
             <span>{i + 1}</span>

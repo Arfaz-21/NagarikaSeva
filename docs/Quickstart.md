@@ -24,11 +24,11 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [the guest finder](http://localhost:5173/scholarship). If Vite chooses another port, append `/scholarship` to the URL it prints.
+Open [Scholarships](http://localhost:5173/scholarship). If Vite chooses another port, append `/scholarship` to the URL it prints.
 
 ## 3. Check the finder
 
-Try UG, B.Tech / BE, year 1, income up to ₹1 lakh and category II-A. Open an award and change an optional answer. Check how the condition is displayed. Refresh to clear guest answers.
+Register or sign in with a practice account. Select Check my eligibility beside Search. Try UG, B.Tech / BE, year 1, annual income ₹90,000 and category II-A. Save and show results, inspect a scholarship’s criteria and clear the filter to return to the catalogue. Answers remain saved.
 
 If the catalogue fails to load, check the API terminal and confirm that `VITE_API_BASE_URL` points to `http://localhost:8000/api/v1` if set.
 

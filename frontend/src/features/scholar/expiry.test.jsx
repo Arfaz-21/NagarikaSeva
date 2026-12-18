@@ -2,6 +2,7 @@ import { test, expect, afterEach, vi } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { Validity, Renewals, ReminderPreview, reminderDate } from './Expiry'
 import { Session } from './session'
+import { MemoryRouter } from 'react-router-dom'
 
 afterEach(cleanup)
 test.each([
@@ -66,7 +67,7 @@ test.each([
   }
   render(
     <Session.Provider value={value}>
-      <Renewals />
+      <MemoryRouter><Renewals /></MemoryRouter>
     </Session.Provider>,
   )
   expect(screen.getByText('EWS · ' + text)).toBeTruthy()

@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react'
-import { useT } from '../i18n/useT'
 import { getProfile, saveProfile, resetProfile, isStepComplete } from '../services/profileStorage'
-import statesDataRaw from '../data/states.json'
 
 const ALL_STATES_AND_UTS = [
   { code: 'AP', name: 'Andhra Pradesh' },
@@ -46,7 +44,6 @@ const ALL_STATES_AND_UTS = [
 ].sort((a, b) => a.name.localeCompare(b.name))
 
 export default function WizardPage() {
-  const { t } = useT()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [profile, setProfile] = useState(getProfile())

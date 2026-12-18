@@ -53,7 +53,7 @@ const CERTIFICATE_ICONS = {
 
 const DEFAULT_ICON = { Icon: FileText, bg: 'bg-emerald-100', color: 'text-emerald-600' }
 
-function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, isHighlighted = false }) {
+function CertificateCard({ certificate, defaultExpanded = false, isHighlighted = false }) {
   const language = useLanguage()
   const isKn = language === 'kn'
   const [showDetails, setShowDetails] = useState(defaultExpanded)
@@ -106,7 +106,6 @@ function CertificateCard({ certificate, onVisitSite, defaultExpanded = false, is
           href={certificate.website}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => onVisitSite?.(certificate)}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all flex-shrink-0"
         >
           <ExternalLink className="w-4 h-4" />

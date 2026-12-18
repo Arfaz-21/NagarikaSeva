@@ -1,7 +1,9 @@
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-import uuid
 import json
 import os
+import uuid
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+
 from database import get_db_connection
 from ocr import ocr_processor
 

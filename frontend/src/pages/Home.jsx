@@ -14,8 +14,8 @@ import { useLanguage } from '../context/AppContext'
 
 const dashboardCards = [
   {
-    title: 'Scholarship Dashboard',
-    titleKn: 'ವಿದ್ಯಾರ್ಥಿವೇತನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+    title: 'Scholarships',
+    titleKn: 'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು',
     description: 'Upload documents, check eligibility, find matching scholarships',
     descriptionKn: 'ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ, ಸೂಕ್ತ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹುಡುಕಿ',
     icon: GraduationCap,
@@ -73,13 +73,13 @@ const HOW_IT_WORKS_TABS = [
     cta: 'Go to Scholarships',
     ctaKn: 'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳಿಗೆ ಹೋಗಿ',
     steps: [
-      'Answer 3 quick profile questions as a guest to preview matching scholarships.',
-      'Sign in and upload Aadhaar, Income/Caste Certificate, and Marks Card once — OCR extracts your details automatically.',
+      'Register or sign in to browse all scholarships. Choose Check my eligibility beside Search to filter the list.',
+      'Upload Aadhaar, Income/Caste Certificate, and Marks Card once — OCR extracts your details automatically.',
       'Auto-fill your scholarship draft, review extracted fields, and submit on the official portal.'
     ],
     stepsKn: [
-      'ಹೊಂದಾಣಿಕೆಯಾಗುವ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ನೋಡಲು ಅತಿಥಿಯಾಗಿ 3 ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.',
-      'ಸೈನ್ ಇನ್ ಮಾಡಿ ಆಧಾರ್, ಆದಾಯ/ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಅಂಕಪಟ್ಟಿಯನ್ನು ಒಮ್ಮೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ — OCR ವಿವರಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಓದುತ್ತದೆ.',
+      'ಎಲ್ಲಾ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ನೋಡಲು ನೋಂದಾಯಿಸಿ ಅಥವಾ ಸೈನ್ ಇನ್ ಮಾಡಿ. ಪಟ್ಟಿಯನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಲು ನನ್ನ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ ಆಯ್ಕೆಮಾಡಿ.',
+      'ಆಧಾರ್, ಆದಾಯ ಮತ್ತು ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಹಾಗೂ ಅಂಕಪಟ್ಟಿಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪಡೆಯಲಾಗುತ್ತದೆ.',
       'ನಿಮ್ಮ ಅರ್ಜಿಯನ್ನು ಸ್ವಯಂ-ಭರ್ತಿ ಮಾಡಿ, ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಸಲ್ಲಿಸಿ.'
     ]
   },
@@ -98,12 +98,12 @@ const HOW_IT_WORKS_TABS = [
     steps: [
       'Search Karnataka & Central certificates, or click "Get Certificate" directly from any Scheme or Govt Job.',
       'Check required documents, processing time, online/offline steps, and open the official portal (Nadakacheri / Seva Sindhu).',
-      'Save already-issued certificates in My Certificates to track validity and 30-day renewal reminders.'
+      'My Certificates shows expiry dates confirmed in ScholarEase. Select a reminder to open the relevant guide.'
     ],
     stepsKn: [
       'ಕರ್ನಾಟಕ ಮತ್ತು ಕೇಂದ್ರ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಹುಡುಕಿ, ಅಥವಾ ಯಾವುದೇ ಯೋಜನೆ/ಉದ್ಯೋಗದಿಂದ ನೇರವಾಗಿ "ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಿರಿ" ಕ್ಲಿಕ್ ಮಾಡಿ.',
       'ಅಗತ್ಯ ದಾಖಲೆಗಳು, ಪ್ರಕ್ರಿಯೆಯ ಸಮಯ, ಆನ್‌ಲೈನ್/ಆಫ್‌ಲೈನ್ ಹಂತಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ.',
-      'ಮಾನ್ಯತೆ ಮತ್ತು 30 ದಿನಗಳ ನವೀಕರಣ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪಡೆಯಲು ನಿಮ್ಮ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಉಳಿಸಿ.'
+      'ScholarEase ನಲ್ಲಿ ದೃಢೀಕರಿಸಿದ ಮುಕ್ತಾಯ ದಿನಾಂಕಗಳು ನನ್ನ ಪ್ರಮಾಣಪತ್ರಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ಮಾರ್ಗದರ್ಶಿ ತೆರೆಯಲು ಜ್ಞಾಪನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.'
     ]
   },
   {

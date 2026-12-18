@@ -5,6 +5,7 @@
  */
 
 import { VOICE_LANGUAGES } from './voiceConfig.js'
+import { voiceAPI } from '../api.js'
 
 export class SpeechSynthesisProvider {
   constructor() {
@@ -52,6 +53,10 @@ export class SpeechSynthesisProvider {
   getLanguageVoiceInfo(langCode) {
     const langMeta = VOICE_LANGUAGES[langCode] || VOICE_LANGUAGES.en
     const voices = this.getVoices()
+    const fallback = (langCode === 'kn' || langCode === 'hi') && typeof Audio !== 'undefined'
+    if (fallback && !voices.some(v => v.lang?.toLowerCase().split('-')[0] === langCode)) {
+      return { supported: true, voice: null, voicesLoaded: true, localAudio: true, reason: null }
+    }
 
     if (!SpeechSynthesisProvider.isSupported()) {
       return {
@@ -110,12 +115,17 @@ export class SpeechSynthesisProvider {
    * Speak text in the target language. Returns true if speech started, false if unavailable.
    */
   speak(text, { langCode = 'en', rate = 1.0, pitch = 1.0, onStart, onEnd, onError } = {}) {
+    const voiceInfo = this.getLanguageVoiceInfo(langCode)
+    if (voiceInfo.localAudio && text?.trim()) {
+      this.cancel()
+      this._playLocal(text, langCode, { onStart, onEnd, onError })
+      return true
+    }
     if (!SpeechSynthesisProvider.isSupported() || !text?.trim()) {
       onEnd?.({ skipped: true })
       return false
     }
 
-    const voiceInfo = this.getLanguageVoiceInfo(langCode)
     const langMeta = VOICE_LANGUAGES[langCode] || VOICE_LANGUAGES.en
 
     // If voices finished loading and no voice supports Kannada/Hindi, avoid garbled English-voice readout.
@@ -202,10 +212,55 @@ export class SpeechSynthesisProvider {
     return true
   }
 
+  async _playLocal(text, language, callbacks) {
+    const controller = new AbortController()
+    this.localController = controller
+    const finish = (failed) => {
+      if (controller.signal.aborted) return
+      this._stopLocal()
+      if (failed) callbacks.onError?.({
+        code: 'local-speech-failed',
+        message: 'Local audio failed. Check browser sound permissions or read the reply below.',
+      })
+      else callbacks.onEnd?.({ cancelled: false })
+    }
+    try {
+      const { data } = await voiceAPI.speak(text, language, controller.signal)
+      if (controller.signal.aborted) return
+      this.localUrl = URL.createObjectURL(data)
+      const audio = new Audio(this.localUrl)
+      this.localAudio = audio
+      audio.onplaying = () => callbacks.onStart?.()
+      audio.onended = () => finish(false)
+      audio.onerror = () => finish(true)
+      this.watchdogTimer = setTimeout(() => finish(true), 15000)
+      await audio.play()
+      if (!controller.signal.aborted) {
+        this._clearWatchdog()
+        this.watchdogTimer = setTimeout(() => finish(true), (audio.duration || 120) * 1000 + 5000)
+      }
+    } catch {
+      finish(true)
+    }
+  }
+
+  _stopLocal() {
+    this._clearWatchdog()
+    this.localController?.abort()
+    this.localController = null
+    if (this.localAudio) {
+      this.localAudio.onplaying = this.localAudio.onended = this.localAudio.onerror = null
+      this.localAudio.pause()
+      this.localAudio = null
+    }
+    if (this.localUrl) URL.revokeObjectURL(this.localUrl)
+    this.localUrl = null
+  }
+
   cancel() {
     this.activeToken += 1
     this.currentUtterance = null
-    this._clearWatchdog()
+    this._stopLocal()
     if (SpeechSynthesisProvider.isSupported()) {
       try {
         window.speechSynthesis.cancel()

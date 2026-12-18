@@ -41,13 +41,13 @@ When you open the app at `/`, the layout (`frontend/src/components/layout/Layout
 ### Module 3: Certificates & Document Redirects (`frontend/src/certificates/` + `backend/certificates/`)
 - **18 Bilingual Services**: English + ಕನ್ನಡ titles, processing times, validity, required documents, and Online/Offline steps with offline fallback (`FALLBACK_CERTIFICATES`).
 - **Deep-Linked Guide (`?doc=<name>`)**: Redirecting from any Scheme or Govt Exam opens that certificate's popup modal with an **Apply Here — Official Portal** CTA (`findMatchingCertificates()`).
-- **Renewal Tracking**: Tracks user certificates with expiring/expired alerts (`<= 30 days`).
+- **Certificate reminders** use dates confirmed in ScholarEase and start one calendar month before expiry. Open a reminder to see the matching certificate guide. Visiting an official portal does not create a record.
 
 ### Module 4: Scholarships — ScholarEase (`frontend/src/features/scholar/` + FastAPI `backend/`)
 - **Student Workflow (`/scholarship/*`, `/onboarding`)**:
-  1. Open `/scholarship` (`Finder`) as a guest to enter study details and preview preliminary scholarship matches.
-  2. Choose **Apply now** to sign in, upload documents (Aadhaar, Income & Caste Certificate, Marks Card), review OCR-extracted fields, and track expiry/renewal alerts.
-  3. Prepare, validate, and save a draft application before visiting the official scholarship portal.
+  1. Open `/scholarship` and register or sign in to browse the catalogue. Select **Check my eligibility** beside Search to filter by your profile and scholarship answers.
+  2. Use Document Vault to upload documents (Aadhaar, Income & Caste Certificate, Marks Card), review OCR-extracted fields, and track expiry/renewal alerts.
+  3. Choose **Apply now** to prepare, validate, and save a draft application before visiting the official scholarship portal.
 - Powered by the Python FastAPI backend (`backend/main.py`, `backend/scholar_api.py`, `backend/scholar_extract.py`, `backend/scholar_rules.py`) on port `8000`.
 
 ### Module 5: SevaMitra Voice Assistant (`frontend/src/components/voice/` + `services/voice/` + `backend/src/`)

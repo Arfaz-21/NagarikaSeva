@@ -1,9 +1,8 @@
-import { CheckCircle, XCircle, ExternalLink, Clock, IndianRupee, Calendar, Star, TrendingUp, AlertCircle } from 'lucide-react'
+import { CheckCircle, XCircle, ExternalLink, Clock, IndianRupee, TrendingUp, AlertCircle } from 'lucide-react'
 
 export default function ScholarshipCard({ scholarship, onApply }) {
   const isEligible = scholarship.status === 'eligible';
   const isMoreInfo = scholarship.status === 'more_info_needed';
-  const isNotEligible = scholarship.status === 'not_eligible';
 
   // Calculate urgency for the deadline
   const getDeadlineColor = (deadlineStr) => {
@@ -14,7 +13,7 @@ export default function ScholarshipCard({ scholarship, onApply }) {
       if (diffDays <= 7) return 'text-red-600 font-bold';
       if (diffDays <= 30) return 'text-orange-600 font-medium';
       return 'text-gray-500';
-    } catch (e) {
+    } catch {
       return 'text-gray-500';
     }
   };

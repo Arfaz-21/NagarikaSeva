@@ -17,6 +17,26 @@ function createVoiceRouter({
   const chatService = voiceChatService || new VoiceChatService({ llmProvider })
   const limiter = createRateLimiter()
 
+  router.post('/speak', createRateLimiter(), async (req, res) => {
+    const { text, language } = req.body || {}
+    if (!['kn', 'hi'].includes(language) || typeof text !== 'string' ||
+        !text.trim() || text.length > 2000 || text.includes('\0')) {
+      return res.status(400).json({ error: 'Expected Kannada or Hindi text (1–2000 characters).' })
+    }
+    try {
+      // Run locally in an isolated WASM filesystem. Never send speech to a cloud service.
+      const { default: synthesize } = await import('espeak-ng')
+      const engine = await synthesize({
+        arguments: ['-w', 'voice.wav', '-s', '145', '-v', language, '--', text],
+      })
+      const wav = engine.FS.readFile('voice.wav')
+      if (wav.length <= 44) throw new Error('Empty audio')
+      return res.set('Cache-Control', 'no-store').type('audio/wav').send(Buffer.from(wav))
+    } catch {
+      return res.status(503).json({ error: 'Local speech synthesis unavailable.' })
+    }
+  })
+
   router.get('/health', async (_req, res) => {
     const health = await llmProvider.checkHealth()
     return res.status(health.ok ? 200 : 503).json(health)

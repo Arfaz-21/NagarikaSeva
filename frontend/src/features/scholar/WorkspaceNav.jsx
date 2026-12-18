@@ -5,16 +5,23 @@ import {
   ClipboardList,
   Files,
   GraduationCap,
-  LayoutDashboard,
   LogOut,
   RefreshCw,
   Search,
   UserRound,
 } from 'lucide-react'
 import { pageLabels, useScholar } from './session'
+import { useCopy } from './documentChecklist'
+
+const knLabels = {
+  Discover: 'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು',
+  Saved: 'ಉಳಿಸಿದವು',
+  Tracker: 'ಅರ್ಜಿಗಳು',
+  Documents: 'ನನ್ನ ದಾಖಲೆಗಳು',
+  Profile: 'ಪ್ರೊಫೈಲ್',
+}
 
 const icons = {
-  Overview: LayoutDashboard,
   Discover: GraduationCap,
   Saved: Bookmark,
   Tracker: ClipboardList,
@@ -31,6 +38,7 @@ export function WorkspaceNav({
   signOut,
 }) {
   const { page, returnPage, hasResults, award } = useScholar()
+  const t = useCopy()
   const current =
     {
       Verify: 'Documents',
@@ -47,27 +55,33 @@ export function WorkspaceNav({
         {returnToFinder && (
           <button className="sw-return" onClick={returnToFinder}>
             {hasResults ? <ArrowLeft /> : <Search />}
-            {hasResults ? 'Back to results' : 'Find scholarships'}
+            {hasResults
+              ? t('Back to results', 'ಫಲಿತಾಂಶಗಳಿಗೆ ಹಿಂತಿರುಗಿ')
+              : t('Compare scholarships', 'ವಿದ್ಯಾರ್ಥಿವೇತನಗಳನ್ನು ಹೋಲಿಸಿ')}
           </button>
         )}
         <div className="sw-tools">
           <button
             onClick={refresh}
-            title="Refresh workspace"
-            aria-label="Refresh"
+            title={t('Refresh workspace', 'ಮರುಲೋಡ್ ಮಾಡಿ')}
+            aria-label={t('Refresh', 'ಮರುಲೋಡ್ ಮಾಡಿ')}
           >
             <RefreshCw />
           </button>
           <button
-            aria-label={'Alerts (' + alerts + ')'}
+            aria-label={t('Alerts', 'ಸೂಚನೆಗಳು') + ' (' + alerts + ')'}
             aria-current={page === 'Alerts' ? 'page' : undefined}
             onClick={() => navigate('Alerts')}
-            title="Alerts"
+            title={t('Alerts', 'ಸೂಚನೆಗಳು')}
           >
             <Bell /> {alerts > 0 && <span>{alerts}</span>}
           </button>
-          <button onClick={signOut} aria-label="Sign out" title="Sign out">
-            <LogOut /> <span>Sign out</span>
+          <button
+            onClick={signOut}
+            aria-label={t('Sign out', 'ಸೈನ್ ಔಟ್')}
+            title={t('Sign out', 'ಸೈನ್ ಔಟ್')}
+          >
+            <LogOut /> <span>{t('Sign out', 'ಸೈನ್ ಔಟ್')}</span>
           </button>
         </div>
       </div>
@@ -81,7 +95,7 @@ export function WorkspaceNav({
               onClick={() => navigate(key)}
             >
               <Icon aria-hidden="true" />
-              {label}
+              {t(label, knLabels[key])}
             </button>
           )
         })}
@@ -90,12 +104,13 @@ export function WorkspaceNav({
         <div className="sw-context">
           {page === 'Verify' && (
             <button onClick={() => navigate('Documents')}>
-              <ArrowLeft /> Back to documents
+              <ArrowLeft /> {t('Back to documents', 'ದಾಖಲೆಗಳಿಗೆ ಹಿಂತಿರುಗಿ')}
             </button>
           )}
           {award && (
             <button onClick={() => navigate('Details')}>
-              <ArrowLeft /> Return to {award.name}
+              <ArrowLeft />{' '}
+              {t('Return to ' + award.name, award.name + ' ಗೆ ಹಿಂತಿರುಗಿ')}
             </button>
           )}
         </div>

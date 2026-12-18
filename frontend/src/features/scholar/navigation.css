@@ -63,7 +63,7 @@
 }
 .sw-nav nav {
   display: grid;
-  grid-template-columns: repeat(6, auto);
+  grid-template-columns: repeat(5, auto);
   background: white;
   border: 1px solid #d8e4eb;
   border-radius: 15px;

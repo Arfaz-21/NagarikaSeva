@@ -17,6 +17,7 @@ test('register, upload, compare, sign out and recover saved documents', async ({
   await button('Create account').click()
   await credentials()
   await button('Register').click()
+  await button('Document vault').click()
   async function upload(kind, name) {
     const buffer = execFileSync(
       backendPython,
@@ -28,27 +29,26 @@ test('register, upload, compare, sign out and recover saved documents', async ({
       ],
       { cwd: '../backend' },
     )
-    await page
-      .getByRole('combobox', { name: /Document type/ })
-      .selectOption({ value: kind })
+    await page.getByRole('article', { name: kind === 'Identity' ? 'Aadhaar Card' : 'Income & Caste Certificate' }).getByRole('button', { name: 'Upload', exact: true }).click()
     await page
       .locator('input[type=file]')
       .setInputFiles({ name: 'sample.png', mimeType: 'image/png', buffer })
+    await expect(page.getByAltText('File preview')).toBeVisible()
     await expect(button('Upload and review')).toBeDisabled()
     await page.getByLabel(/I consent to encrypted/).check()
     await button('Upload and review').click()
-    await expect(button('Confirm and save')).toBeVisible()
+    await expect(button('Confirm & Save')).toBeVisible()
   }
   await upload('Identity', 'Mira Sample')
   await expect(button('Document vault')).toHaveAttribute('aria-current', 'page')
   await expect(button('Back to documents')).toBeVisible()
-  await expect(button('All scholarships')).toBeVisible()
+  await expect(button('Scholarships')).toBeVisible()
   await page.screenshot({
     path: test.info().outputPath('document-review.png'),
     animations: 'disabled',
   })
   await page.getByLabel(/I checked the document/).check()
-  await button('Confirm and save').click()
+  await button('Confirm & Save').click()
   await button('Document vault').click()
   await upload('Income', 'Tara Sample')
   await expect(page.getByText('Student name differs')).toBeVisible()
@@ -69,10 +69,13 @@ test('one combined certificate reads its own RD and recalculates dates', async (
   await page.locator('[name=username]').fill('combo' + Date.now())
   await page.locator('[name=password]').fill('synthetic-test-pass')
   await button('Register').click()
+  await button('Document vault').click()
   const buffer = execFileSync(backendPython, [
     '-c',
     "import sys,pymupdf; d=pymupdf.open(); d.new_page().insert_text((40,60),'INCOME AND CASTE CERTIFICATE\\nStudent name: Maya Example\\nCertificate No: RD0012345678901\\nCategory: II-B\\nAnnual income: 85000\\nIssue date: 03/04/2024'); sys.stdout.buffer.write(d.tobytes())",
   ])
+  await page.getByText('Other documents or automatic detection').click()
+  await button('Choose document').click()
   await page
     .locator('input[type=file]')
     .setInputFiles({ name: 'random.pdf', mimeType: 'application/pdf', buffer })
@@ -90,7 +93,7 @@ test('one combined certificate reads its own RD and recalculates dates', async (
   await expect(expires).toHaveValue('')
   await page.getByLabel('Category', { exact: true }).fill('II-B')
   await page.getByLabel(/I checked the document/).check()
-  await button('Confirm and save').click()
+  await button('Confirm & Save').click()
   await expect(page.getByText('Valid · 9 May 2030')).toBeVisible()
   await expect(page.getByText('Reminder starts 9 Apr 2030')).toBeVisible()
 })
@@ -113,6 +116,7 @@ test('income reminders survive sign-in and clear after renewal', async ({
   }
   await page.goto('/scholarship/workspace')
   const today = await sign(true)
+  await button('Document vault').click()
   const dateAfter = (days) =>
     new Date(Date.parse(today) + days * 86400000).toISOString().slice(0, 10)
   const dateField = page.getByLabel(/Expiry date/)
@@ -139,22 +143,33 @@ test('income reminders survive sign-in and clear after renewal', async ({
   }
   const confirm = async () => {
     await page.getByLabel(/I checked the document/).check()
-    await button('Confirm and save').click()
-    await expect(page.getByText('My files')).toBeVisible()
+    await button('Confirm & Save').click()
+    await expect(page.getByRole('heading', { name: 'Upload Your Documents' })).toBeVisible()
   }
-  await page
-    .getByRole('combobox', { name: /Document type/ })
-    .selectOption('Income')
+  await page.getByRole('article', { name: 'Income & Caste Certificate' }).getByRole('button', { name: 'Upload', exact: true }).click()
   await upload(12)
   await expect(page.getByText(/renewal window has started/)).toBeVisible()
   await confirm()
   await expect(page.getByText(/Income · Expires in 12 days/)).toBeVisible()
   await button('Sign out').click()
   await sign(false)
-  await button('Dashboard').click()
+  await button('Scholarships').click()
   await expect(
     page.getByText('Income proof · Expires in 12 days'),
   ).toBeVisible()
+  await page.getByRole('link', { name: 'View certificate guide' }).click()
+  await expect(page).toHaveURL(/certificates\?doc=Income%20Certificate/)
+  await expect(page.getByRole('button', { name: 'Close certificate popup' })).toBeVisible()
+  await button('Close certificate popup').click()
+  const reminder = page.getByRole('link', { name: /Income Certificate - Expiring soon/ })
+  await expect(reminder).toContainText(dateAfter(12))
+  await expect(page.getByText(/Caste Certificate - Expiring/)).toHaveCount(0)
+  await expect(button('Add Certificate')).toHaveCount(0)
+  await reminder.click()
+  await expect(button('Close certificate popup')).toBeVisible()
+  await button('Close certificate popup').click()
+  await page.getByRole('link', { name: 'Open ScholarEase' }).click()
+  await button('Scholarships').click()
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({
     path: test.info().outputPath('renewals.png'),
@@ -184,9 +199,7 @@ test('income reminders survive sign-in and clear after renewal', async ({
     ),
   ).toBe(true)
   await button('Upload replacement').click()
-  await expect(
-    page.getByRole('combobox', { name: /Document type/ }),
-  ).toHaveValue('Income')
+  await expect(page.getByRole('strong').filter({ hasText: 'Income & Caste Certificate' })).toBeVisible()
   await upload(100)
   await confirm()
   await expect(page.getByText(/Income · Valid/)).toBeVisible()
@@ -194,4 +207,13 @@ test('income reminders survive sign-in and clear after renewal', async ({
   await alerts.click()
   await expect(page.getByText('Notifications')).toBeVisible()
   await expect(page.getByText('Certificate reminders')).toHaveCount(0)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.locator('a[href="/certificates"]').first().click()
+  await expect(page.getByText(dateAfter(100), { exact: true })).toBeVisible()
+  await expect(page.getByText(/ScholarEase certificate reminders/)).toHaveCount(0)
+  await page.getByRole('link', { name: 'Open ScholarEase' }).click()
+  await button('Sign out').click()
+  await page.locator('a[href="/certificates"]').first().click()
+  await expect(page.getByText(/Sign in to ScholarEase to see/)).toBeVisible()
+  await expect(page.getByText(dateAfter(100), { exact: true })).toHaveCount(0)
 })

@@ -1,59 +1,21 @@
 import { useState, useEffect } from 'react'
-import { Upload, FileText, CheckCircle, XCircle, AlertCircle, Loader2, Trash2, Eye, GraduationCap, ArrowRight } from 'lucide-react'
+import { XCircle, Loader2, GraduationCap } from 'lucide-react'
 import { useWebsiteContext } from '../context/WebsiteContext'
 import DocumentUpload from '../components/scholarship/DocumentUpload'
 import FilePreview from '../components/scholarship/FilePreview'
 import OCRResultDisplay from '../components/scholarship/OCRResultDisplay'
 import ScholarshipCard from '../components/scholarship/ScholarshipCard'
-import DocumentChecklist from '../components/scholarship/DocumentChecklist'
 import AutoFillDemo from '../components/scholarship/AutoFillDemo'
-import { CheckCircle as CC } from 'lucide-react'
 import { scholarshipAPI, documentAPI } from '../services/api'
 
 function ScholarshipDashboard() {
   const [uploadedFiles, setUploadedFiles] = useState([])
-  const [isDragging, setIsDragging] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
   const { syncContext } = useWebsiteContext()
   const [scholarships, setScholarships] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedScholarship, setSelectedScholarship] = useState(null)
   const [checklist, setChecklist] = useState(null)
-
-  const handleDragOver = (e) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
-
-  const handleDragLeave = (e) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
-
-  const handleDrop = (e) => {
-    e.preventDefault()
-    setIsDragging(false)
-    const files = Array.from(e.dataTransfer.files)
-    handleFiles(files)
-  }
-
-  const handleFileSelect = (e) => {
-    const files = Array.from(e.target.files)
-    handleFiles(files)
-  }
-
-  const handleFiles = (files) => {
-    const newFiles = files.map(file => ({
-      id: Date.now() + Math.random(),
-      name: file.name,
-      size: file.size,
-      type: file.type,
-      file: file,
-      status: 'pending',
-      extractedData: null
-    }))
-    setUploadedFiles(prev => [...prev, ...newFiles])
-  }
 
   const removeFile = (id) => {
     setUploadedFiles(prev => prev.filter(f => f.id !== id))

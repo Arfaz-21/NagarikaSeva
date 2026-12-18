@@ -1,0 +1,352 @@
+.ease .dc {
+  --blue: #1d55c2;
+  --border: #dbe4f0;
+  container-type: inline-size;
+  min-width: 0;
+  color: #142a4b;
+  margin-bottom: 1.5rem;
+}
+.dc-header,
+.dc-card,
+.dc-upload,
+.dc-extra,
+.dc-condition {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 3px 10px #1e3b7207;
+  min-width: 0;
+}
+.ease .dc-header {
+  background: linear-gradient(115deg, #fff 50%, #edf5ff);
+  padding: clamp(18px, 4cqi, 30px);
+}
+.ease .dc-header h2 {
+  font-size: clamp(21px, 4cqi, 28px);
+  line-height: 1.35;
+  margin: 0 0 5px;
+  letter-spacing: -0.02em;
+}
+.ease .dc-header p,
+.dc-upload p,
+.dc-extra p {
+  color: #526480;
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+.dc-header small {
+  display: block;
+}
+.dc-line,
+.dc-top,
+.dc-actions,
+.dc-buttons,
+.dc-privacy,
+.dc-check,
+.dc-processing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dc-line,
+.dc-actions,
+.dc-buttons {
+  flex-wrap: wrap;
+}
+.dc-line,
+.dc-actions {
+  justify-content: space-between;
+}
+.dc-progress {
+  margin-top: 20px;
+}
+.dc-progress b {
+  color: var(--blue);
+}
+.dc-meter {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dc-meter span {
+  height: 9px;
+  flex: 1;
+  border-radius: 6px;
+  background: #dfe8f5;
+}
+.dc-meter .filled {
+  background: #2765dc;
+}
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.dc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.dc-card:hover,
+.dc-card:focus-within {
+  border-color: #96b9ef;
+  box-shadow: 0 5px 16px #173f7810;
+}
+.dc-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #ebf3ff;
+  color: var(--blue);
+}
+.ease .dc-card h3 {
+  color: #13294b;
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.dc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 9px;
+  color: #53657e;
+  background: #f0f3f8;
+}
+.dc-confirmed .dc-status {
+  background: #e6f8ef;
+  color: #086340;
+}
+.dc-soon .dc-status,
+.dc-review .dc-status {
+  background: #fff3d9;
+  color: #914909;
+}
+.dc-expired .dc-status,
+.dc-replace .dc-status {
+  background: #ffebeb;
+  color: #b42331;
+}
+.dc-actions {
+  border-top: 1px solid #edf1f7;
+  padding-top: 14px;
+  margin-top: auto;
+}
+.ease .dc button,
+.ease .dc-actions a {
+  color: var(--blue);
+  background: #fff;
+  border: 1px solid #c8d9f5;
+  font-weight: 600;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+}
+.ease .dc button:hover,
+.ease .dc-actions a:hover {
+  background: #eff6ff;
+}
+.ease .dc button.primary,
+.ease .dc-review-page button.primary {
+  background: var(--blue, #1d55c2);
+  color: white;
+  border-color: transparent;
+}
+.ease .dc button.primary:hover,
+.ease .dc-review-page button.primary:hover {
+  background: #17459e;
+}
+.dc-actions summary,
+.dc-extra summary,
+.dc-upload summary {
+  color: var(--blue);
+  padding: 8px 0;
+}
+.ease .dc button.dc-delete {
+  color: #b42331;
+  border-color: #fecaca;
+}
+.dc-extra,
+.dc-condition {
+  margin: 12px 0;
+  padding: 10px 18px;
+}
+.dc-extra .dc-line {
+  align-items: flex-end;
+  padding-bottom: 10px;
+}
+.dc-extra label {
+  flex: 1;
+}
+.dc-privacy {
+  color: #526480;
+  font-size: 13px;
+  margin: 16px 0;
+}
+.dc svg {
+  flex-shrink: 0;
+}
+.dc-upload {
+  display: grid;
+  gap: 18px;
+  padding: clamp(16px, 4cqi, 28px);
+  margin: 16px 0;
+  scroll-margin-top: 80px;
+}
+.dc-upload:focus {
+  outline: none;
+}
+.dc-upload strong {
+  font-size: 16px;
+}
+.dc-drop {
+  border: 2px dashed #9cbced;
+  border-radius: 14px;
+  background: #f6faff;
+  padding: 24px 14px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  color: #2356a3;
+  text-align: center;
+  min-width: 0;
+}
+.dc-drop.is-over {
+  background: #e5efff;
+  border-color: var(--blue);
+}
+.ease .dc .dc-drop input[type='file'][hidden] {
+  display: none;
+}
+.dc-drop img,
+.dc-drop object {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.dc-drop object {
+  width: 100%;
+  height: 290px;
+}
+.dc-drop .dc-buttons {
+  justify-content: center;
+}
+.ease .dc .dc-camera {
+  display: none;
+}
+.dc-check {
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.dc-check input {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+.dc-processing {
+  flex-wrap: wrap;
+  color: var(--blue);
+  font-weight: 600;
+}
+.dc-processing svg {
+  animation: dc-pulse 1s ease-in-out infinite alternate;
+}
+.ease .dc-processing progress {
+  accent-color: var(--blue);
+}
+@keyframes dc-pulse {
+  to {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-processing svg {
+    animation: none;
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .ease .dc .dc-camera {
+    display: inline-flex;
+  }
+}
+@container (max-width:650px) {
+  .dc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dc-card {
+    padding: 16px;
+  }
+  .dc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .dc-progress .dc-line {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .dc-extra .dc-line {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dc-upload .dc-buttons {
+    width: 100%;
+  }
+  .dc-upload .dc-buttons button {
+    flex: 1 0 auto;
+  }
+}
+.ease .dc-review-page > h2 {
+  font-size: 23px;
+  color: #173660;
+}
+.ease .dc-review-page .panel {
+  border-color: #dbe4f0;
+}
+.ease .dc-review-page h3 {
+  color: #1e4692;
+  font-size: 16px;
+}
+.ease .dc-review-page input[type='checkbox'] {
+  accent-color: #1d55c2;
+}
+.ease .dc-review-page input:focus {
+  outline-color: #2563eb;
+}
+.ease .dc-review-page > .row {
+  background: white;
+  border: 1px solid #dae5f4;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.dc-vault li {
+  padding: 12px 0;
+  border-top: 1px solid #e1e8ef;
+  margin-top: 8px;
+}
+.dc-vault li > div { flex: 1 1 160px; }
+.dc-vault li > span { color: #486079; font-size: 13px; }
+.dc-vault .dc-status { display: flex; width: fit-content; }

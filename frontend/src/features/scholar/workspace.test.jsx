@@ -3,7 +3,6 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { api, Session } from './session'
 import { Admin } from './Admin'
-import { Overview } from './Overview'
 import { Documents } from './Documents'
 import { Profile } from './Profile'
 import { Discover, Details, Application } from './Awards'
@@ -36,12 +35,24 @@ test('catalogue rejects malformed edits before publication', () => {
   fireEvent.click(screen.getByText('Validate and review'))
   expect(tell).toHaveBeenCalledWith('Fix JSON syntax before review.')
 })
-test('dashboard shows navigation', () => {
-  mount(<Overview />)
-  expect(screen.getAllByRole('button').length).toBeGreaterThan(0)
+test('applications separate drafts and reports from bookmarks', () => {
+  const awards = [{saved:true},{draft:{}},{report:'Applied externally'}].map((work,i)=>({...data.awards[i], work}))
+  mount(<Discover />, {page:'Tracker',data:{...data,awards}})
+  expect(screen.queryByText(awards[0].name)).toBeNull()
+  expect(screen.getByText('In progress')).toBeTruthy()
+  expect(screen.getByText('Applied')).toBeTruthy()
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+})
+test('search and sort cover the entire catalogue', () => {
+  mount(<Discover />, {page:'Discover'})
+  fireEvent.change(screen.getByLabelText('Sort'), {target:{value:'Highest amount'}})
+  expect(screen.getAllByRole('article')[0].textContent).toContain([...data.awards].sort((a,b)=>b.amount-a.amount)[0].name)
+  fireEvent.change(screen.getByRole('searchbox'), {target:{value:'zzzzzz'}})
+  expect(screen.queryByRole('article')).toBeNull()
 })
 test('invalid file is rejected and consent is mandatory', () => {
-  const { tell } = mount(<Documents />)
+  const { tell } = mount(<Documents />, { award: null })
+  fireEvent.click(screen.getAllByText('Upload')[0])
   const input = document.querySelector('input[type=file]')
   fireEvent.change(input, {
     target: { files: [new File(['fake'], 'demo.exe')] },
@@ -98,15 +109,15 @@ test('login opens student workspace and navigates to discovery', async () => {
   vi.spyOn(api, 'get').mockResolvedValue({ data })
   render(<ScholarEase />)
   fireEvent.submit(document.querySelector('form'))
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'All scholarships' }),
-  )
+  await screen.findByRole('button', { name: 'Scholarships' })
+  expect(screen.queryByText('Dashboard')).toBeNull()
   expect(screen.getAllByText('View details').length).toBe(data.awards.length)
 })
 
 test('valid upload carries explicit consent and defaults to no AI', () => {
   const change = vi.fn()
-  mount(<Documents />, { change })
+  mount(<Documents />, { change, award: null })
+  fireEvent.click(screen.getAllByText('Upload')[0])
   fireEvent.change(document.querySelector('input[type=file]'), {
     target: { files: [new File(['fake'], 'demo.png')] },
   })
@@ -140,7 +151,7 @@ test('review opens private preview and lets student correct the name', async () 
   fireEvent.focus(name)
   fireEvent.change(name, { target: { value: 'Mira Example' } })
   fireEvent.click(screen.getByLabelText(/I checked the document/))
-  fireEvent.click(screen.getByText('Confirm and save'))
+  fireEvent.click(screen.getByText('Confirm & Save'))
   expect(change.mock.calls[0][2].values.name).toBe('Mira Example')
 })
 

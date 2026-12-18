@@ -83,7 +83,10 @@ export function containsSensitiveDataHint(text) {
   return aadhaarPattern.test(text) || /\d{12}/.test(cleaned) || sensitiveKeywords.test(text)
 }
 
-export const WAKE_PHRASES = ['hey sevamitra', 'sevamitra', 'hey seva mitra', 'seva mitra']
+export const WAKE_PHRASES = [
+  'hey sevamitra', 'sevamitra', 'hey seva mitra', 'seva mitra',
+  'ಸೇವಾಮಿತ್ರ', 'ಸೇವಾ ಮಿತ್ರ', 'सेवामित्र', 'सेवा मित्र',
+]
 
 /**
  * Normalize case, whitespace, and punctuation to detect configured wake phrases
@@ -93,20 +96,15 @@ export function matchWakePhrase(transcript, phrases = WAKE_PHRASES) {
   if (!transcript || typeof transcript !== 'string') {
     return { matched: false, phrase: null, remainder: '' }
   }
-  const normalized = transcript
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+  // Match only the prefix. Keep the command's script, punctuation and numbers intact.
+  const words = [...transcript.matchAll(/[\p{L}\p{M}\p{N}]+/gu)]
 
   for (const rawPhrase of phrases) {
     const phrase = String(rawPhrase).toLowerCase().trim()
     if (!phrase) continue
-    if (normalized === phrase) {
-      return { matched: true, phrase, remainder: '' }
-    }
-    if (normalized.startsWith(`${phrase} `)) {
-      const remainder = normalized.slice(phrase.length).trim()
+    const parts = phrase.split(/\s+/)
+    if (parts.every((part, i) => words[i]?.[0].toLowerCase() === part)) {
+      const remainder = transcript.slice(words[parts.length]?.index ?? transcript.length).trim()
       return { matched: true, phrase, remainder }
     }
   }

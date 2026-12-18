@@ -7,27 +7,33 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { api } from '../session'
+import { api, ScholarAccess } from '../session'
 import Finder from './Finder'
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
 })
-function mount() {
+async function mount() {
+  vi.spyOn(api, 'get').mockResolvedValue({
+    data: { awards: [], docs: {}, profile: {} },
+  })
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   render(
-    <MemoryRouter initialEntries={['/scholarship']}>
-      <Finder />
+    <MemoryRouter initialEntries={['/scholarship/compare']}>
+      <ScholarAccess.Provider value={['test', vi.fn()]}>
+        <Finder />
+      </ScholarAccess.Provider>
     </MemoryRouter>,
   )
+  await screen.findByText('Browse all schemes')
 }
 function click(name) {
   fireEvent.click(screen.getByRole('button', { name }))
 }
 test('skip does not turn missing income into zero', async () => {
   const post = vi.spyOn(api, 'post').mockResolvedValue({ data: [] })
-  mount()
+  await mount()
   click(/PUC Classes/)
   click('Continue')
   click('Skip')
@@ -44,7 +50,7 @@ test('skip does not turn missing income into zero', async () => {
 })
 test('changing education clears course and year', async () => {
   const post = vi.spyOn(api, 'post').mockResolvedValue({ data: [] })
-  mount()
+  await mount()
   click(/UG Undergraduate/)
   fireEvent.change(screen.getByRole('combobox', { name: 'Study year' }), {
     target: { value: '2' },
@@ -81,7 +87,7 @@ test('preview refines partial answers and reuses the last result', async () => {
       ],
     })
     .mockResolvedValue({ data: [award] })
-  mount()
+  await mount()
   expect(post).not.toHaveBeenCalled()
   click(/PUC Classes/)
   await screen.findByText('1 open scholarship · 1 awaiting dates')
@@ -94,11 +100,11 @@ test('preview refines partial answers and reuses the last result', async () => {
   expect(post).toHaveBeenCalledTimes(2)
   expect(post.mock.calls.at(-1)[1].category).toBeUndefined()
 })
-test('guest can retry a failed catalogue request', async () => {
+test('student can retry a failed catalogue request', async () => {
   vi.spyOn(api, 'post')
     .mockRejectedValueOnce(new Error('offline'))
     .mockResolvedValueOnce({ data: [] })
-  mount()
+  await mount()
   click('Browse all schemes')
   await screen.findByRole('alert')
   click('Try again')

@@ -23,14 +23,14 @@ const names = {
   age: 'Age',
   percentage: 'Previous exam percentage',
 }
-const fieldName = (field) => names[field] || label(field)
+export const fieldName = (field) => names[field] || label(field)
 function format(field, value) {
   if (field === 'income') return money(Number(value))
   if (field === 'year') return 'Year ' + value
   if (field.endsWith('percentage')) return value + '%'
   return value
 }
-function requirement(rule, a) {
+export function requirement(rule, a) {
   const { field, op, values } = rule
   if (field === 'income' && a.pending_category) {
     const groups = new Map()

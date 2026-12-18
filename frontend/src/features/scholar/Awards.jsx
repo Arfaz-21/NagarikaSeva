@@ -1,6 +1,13 @@
+import {
+  EligibilityButton,
+  EligibilityFilters,
+  eligibilityGroup,
+  activeGroup,
+  Reasons,
+} from './EligibilityCheck'
 import { Application } from './Autofill'
 export { Application } from './Autofill'
-import { Validity } from './Expiry'
+import { Documents } from './Documents'
 import { Eligibility } from './Eligibility'
 import { AwardDetails } from './AwardDetails'
 import { compareMatch, displayDate } from './AwardHelp'
@@ -28,146 +35,223 @@ export function status(a) {
 }
 
 export function Discover() {
-  const { data, page, details, work } = useScholar()
-  const [filters, set] = useState({})
-  function control(k, options, type = 'text') {
-    const props = {
-      value: filters[k] || '',
-      onChange: (e) => set({ ...filters, [k]: e.target.value }),
-    }
-    return (
-      <label key={k}>
-        {label(k)}
-        {options ? (
-          <select {...props}>
-            <option value="">All</option>
-            {[...new Set(options)].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        ) : (
-          <input {...props} type={type} />
-        )}
-      </label>
+  const { data, page, details, work, eligibilityFilter } = useScholar()
+
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState('Best match')
+  const tracking = page === 'Tracker'
+  const receipts = tracking
+    ? Object.values(data.submissions || {}).reverse()
+    : []
+  const query = search.trim().toLowerCase()
+  const matches = data.awards.filter((a) => {
+    if (tracking)
+      return !data.submissions?.[a.id] && (a.work.report || a.work.draft)
+    if (page === 'Saved' && !a.work.saved) return false
+    return [a.name, a.provider, a.description]
+      .join(' ')
+      .toLowerCase()
+      .includes(query)
+  })
+  const active = page === 'Discover' && activeGroup(matches, eligibilityFilter)
+  const list = matches
+    .filter(
+      (a) => !active || active === 'All' || eligibilityGroup(a) === active,
     )
-  }
-  const receipts =
-    page === 'Tracker' ? Object.values(data.submissions || {}).reverse() : []
-  const f = filters
-  const list = data.awards
-    .filter((a) => {
-      if (
-        (page === 'Saved' && !a.work.saved) ||
-        (page === 'Tracker' &&
-          (data.submissions?.[a.id] ||
-            (!Object.keys(a.work).length && !a.ready)))
-      )
-        return false
-      if (
-        ![a.name, a.provider, a.description]
-          .join(' ')
-          .toLowerCase()
-          .includes((f.search || '').toLowerCase())
-      )
-        return false
-      if (
-        ['provider', 'sector', 'eligibility'].some((k) => f[k] && a[k] !== f[k])
-      )
-        return false
-      if (
-        a.amount < Number(f.minimum_amount || 0) ||
-        a.readiness < Number(f.minimum_readiness || 0) ||
-        (f.closing_by && (!a.deadline || a.deadline > f.closing_by))
-      )
-        return false
-      return ['state', 'course'].every(
-        (k) =>
-          !f[k] ||
-          a.rules
-            .filter((r) => r.field === k)
-            .every((r) =>
-              r.values.some((v) =>
-                v.toLowerCase().includes(f[k].toLowerCase()),
-              ),
-            ),
-      )
+    .sort((a, b) => {
+      switch (sort) {
+        case 'Closing date — earliest first':
+        case 'Closing date — latest first':
+          if (!a.deadline || !b.deadline)
+            return Number(!a.deadline) - Number(!b.deadline)
+          return (
+            a.deadline.localeCompare(b.deadline) *
+            (sort.includes('latest') ? -1 : 1)
+          )
+        case 'Highest amount':
+          return b.amount - a.amount
+        case 'Lowest amount':
+          return a.amount - b.amount
+        case 'Provider (A–Z)':
+          return a.provider.localeCompare(b.provider)
+        case 'Scholarship name (A–Z)':
+          return a.name.localeCompare(b.name)
+        default:
+          return compareMatch(a, b, data.today)
+      }
     })
-    .sort((a, b) =>
-      f.sort === 'Best match'
-        ? compareMatch(a, b, data.today)
-        : f.sort === 'Highest amount'
-          ? b.amount - a.amount
-          : f.sort === 'Readiness'
-            ? b.readiness - a.readiness
-            : Number(a.deadline < data.today) -
-                Number(b.deadline < data.today) ||
-              (a.deadline || '9999').localeCompare(b.deadline || '9999'),
-    )
+  const groups = tracking
+    ? [
+        ['In progress', list.filter((a) => !a.work.report)],
+        ['Applied', list.filter((a) => a.work.report)],
+      ]
+    : [['', list]]
   return (
     <>
       <h2>
         {pageLabels[page]} · {list.length + receipts.length}
       </h2>
-      {receipts.map((r) => (
-        <section key={r.id} className="panel my-3 grid gap-2">
-          <strong>
-            Simulation submitted &middot; {r.name} &middot; {r.cycle}
-          </strong>
-          <p>
-            {r.id} &middot; {new Date(r.submitted).toLocaleString()}
-          </p>
-          <p>No application was sent to the provider.</p>
-          <details>
-            <summary>View submitted details</summary>
-            <p>
-              Document references &middot;{' '}
-              {Object.keys(r.attachments).map(documentName).join(', ') ||
-                'None'}
-            </p>
-            {Object.entries(r.fields)
-              .filter(([, v]) => v !== null && v !== '')
-              .map(([k, v]) => (
-                <p key={k} className="break-words">
-                  {label(k)} &middot; {String(v)}
-                </p>
+      {!tracking && (
+        <div className="mb-5 flex gap-3 items-end flex-wrap">
+          <label className="flex-auto">
+            Search
+            <input
+              type="search"
+              placeholder="Search by scholarship or provider"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </label>
+          {page === 'Discover' && <EligibilityButton />}
+          <label className="w-full sm:w-64">
+            Sort
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              {[
+                'Best match',
+                'Closing date — earliest first',
+                'Closing date — latest first',
+                'Highest amount',
+                'Lowest amount',
+                'Provider (A–Z)',
+                'Scholarship name (A–Z)',
+              ].map((option) => (
+                <option key={option}>{option}</option>
               ))}
-          </details>
-        </section>
-      ))}
-      <details className="panel mt-3">
-        <summary>Search, filter and sort</summary>
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3 mt-4">
-          {control('search')}
-          {['provider', 'sector', 'eligibility'].map((k) =>
-            control(
-              k,
-              data.awards.map((a) => a[k]),
-            ),
-          )}
-          {control('state')}
-          {control('course')}
-          {control('minimum_amount', null, 'number')}
-          {control('minimum_readiness', null, 'number')}
-          {control('closing_by', null, 'date')}
-          {control('sort', [
-            'Deadline',
-            'Best match',
-            'Highest amount',
-            'Readiness',
-          ])}
-          <button onClick={() => set({})}>Clear filters</button>
+            </select>
+          </label>
         </div>
-      </details>
-      {f.sort === 'Best match' && (
-        <p className="my-3">
-          Potential matches come first, then open applications, document
-          readiness, earlier deadlines and higher amounts.
+      )}
+      {active && <EligibilityFilters awards={matches} active={active} />}
+      {!list.length && !receipts.length && (
+        <p className="panel">
+          {active && matches.length
+            ? 'No scholarships in this group. Select All to see other results.'
+            : query
+              ? 'No scholarships match your search.'
+              : tracking
+                ? 'Your drafts and applied scholarships will appear here.'
+                : page === 'Saved'
+                  ? 'Save a scholarship to see it here.'
+                  : 'No scholarships available.'}
         </p>
       )}
-      {!list.length && !receipts.length && (
-        <p>
-          No scholarships here yet. Open All scholarships or clear your filters.
-        </p>
+      {groups.map(
+        ([title, awards]) =>
+          (awards.length > 0 ||
+            (title === 'Applied' && receipts.length > 0)) && (
+            <section key={title}>
+              {title && <h3>{title}</h3>}
+              {title === 'Applied' && (
+                <>
+                  {' '}
+                  {receipts.map((r) => (
+                    <section key={r.id} className="panel my-3 grid gap-2">
+                      <strong>
+                        Simulation submitted &middot; {r.name} &middot;{' '}
+                        {r.cycle}
+                      </strong>
+                      <p>
+                        {r.id} &middot; {new Date(r.submitted).toLocaleString()}
+                      </p>
+                      <p>No application was sent to the provider.</p>
+                      <details>
+                        <summary>View submitted details</summary>
+                        <p>
+                          Document references &middot;{' '}
+                          {Object.keys(r.attachments)
+                            .map(documentName)
+                            .join(', ') || 'None'}
+                        </p>
+                        {Object.entries(r.fields)
+                          .filter(([, v]) => v !== null && v !== '')
+                          .map(([k, v]) => (
+                            <p key={k} className="break-words">
+                              {label(k)} &middot; {String(v)}
+                            </p>
+                          ))}
+                      </details>
+                    </section>
+                  ))}
+                </>
+              )}
+              <div className="grid xl:grid-cols-2 gap-4">
+                {awards.map((a) => (
+                  <article className="panel" key={a.id}>
+                    <small>
+                      {a.demo ? 'DEMO · ' : ''}
+                      {a.provider} · {a.sector}
+                    </small>
+                    <h3>{a.name}</h3>
+                    <div className="row">
+                      <strong className="text-teal-800 text-xl">
+                        {a.amount ? money(a.amount) : 'Variable'}{' '}
+                        {!a.demo && <small>{a.amount_note}</small>}
+                      </strong>
+                      {a.guidance
+                        ? 'Check current notice'
+                        : a.deadline < data.today
+                          ? 'Closed'
+                          : 'Closes'}{' '}
+                      {displayDate(a.deadline)}
+                    </div>
+                    <p className="font-semibold my-2">
+                      {active ? eligibilityGroup(a) : a.eligibility}
+                    </p>
+                    {active && <Reasons award={a} />}
+                    {!a.demo ? (
+                      <Summary a={a} />
+                    ) : (
+                      <>
+                        <progress
+                          aria-label="Document readiness"
+                          value={a.readiness}
+                          max="100"
+                        />
+                        <p>
+                          {a.readiness}% documents ready · {a.missing}{' '}
+                          outstanding
+                        </p>
+                      </>
+                    )}
+                    {tracking && (
+                      <ApplicationProgress a={a} today={data.today} />
+                    )}
+                    <div className="row">
+                      {a.fields.length > 0 &&
+                        !a.work.report &&
+                        !data.submissions?.[a.id] &&
+                        (tracking ||
+                          a.work.draft ||
+                          a.guidance ||
+                          (a.opens <= data.today &&
+                            a.deadline >= data.today)) && (
+                          <button
+                            className="primary"
+                            onClick={() => details(a, true)}
+                          >
+                            {tracking || a.work.draft
+                              ? 'Continue application'
+                              : 'Apply now'}
+                            <span aria-hidden="true">↗</span>
+                          </button>
+                        )}
+                      <button
+                        onClick={() =>
+                          active && !a.demo ? details(a, false, 1) : details(a)
+                        }
+                      >
+                        {a.demo ? 'View details' : 'Check eligibility'}
+                      </button>
+                      <button onClick={() => work(a, { saved: !a.work.saved })}>
+                        <Bookmark size={15} />
+                        {a.work.saved ? 'Unsave' : 'Save'}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ),
       )}
       {page === 'Discover' && (
         <aside className="panel">
@@ -186,152 +270,44 @@ export function Discover() {
           </a>
         </aside>
       )}
-      <div className="grid xl:grid-cols-2 gap-4">
-        {list.map((a) => (
-          <article className="panel" key={a.id}>
-            <small>
-              {a.demo ? 'DEMO · ' : ''}
-              {a.provider} · {a.sector}
-            </small>
-            <h3>{a.name}</h3>
-            <div className="row">
-              <strong className="text-teal-800 text-xl">
-                {a.amount ? money(a.amount) : 'Variable'}{' '}
-                {!a.demo && <small>{a.amount_note}</small>}
-              </strong>
-              {a.guidance
-                ? 'Check current notice'
-                : a.deadline < data.today
-                  ? 'Closed'
-                  : 'Closes'}{' '}
-              {displayDate(a.deadline)}
-            </div>
-            <p className="font-semibold my-2">{a.eligibility}</p>
-            {!a.demo ? (
-              <Summary a={a} />
-            ) : (
-              <>
-                <progress
-                  aria-label="Document readiness"
-                  value={a.readiness}
-                  max="100"
-                />
-                <p>
-                  {a.readiness}% documents ready · {a.missing} outstanding
-                </p>
-              </>
-            )}
-            {page === 'Tracker' && (
-              <p className="my-3 font-bold">
-                {status({ ...a, today: data.today })}
-              </p>
-            )}
-            <div className="row">
-              {a.eligibility === 'Potentially Eligible' &&
-                a.opens <= data.today &&
-                a.deadline >= data.today &&
-                a.fields.length > 0 &&
-                !data.submissions?.[a.id] && (
-                  <button className="primary" onClick={() => details(a, true)}>
-                    Apply now
-                  </button>
-                )}
-              <button onClick={() => details(a)}>
-                {a.demo ? 'View details' : 'Check eligibility'}
-              </button>
-              <button onClick={() => work(a, { saved: !a.work.saved })}>
-                <Bookmark size={15} />
-                {a.work.saved ? 'Unsave' : 'Save'}
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
     </>
   )
 }
 
-function Checklist() {
-  const { award: a, data, choose, go } = useScholar()
+function ApplicationProgress({ a, today }) {
+  if (a.work.report)
+    return <p className="my-3 font-bold">{status({ ...a, today })}</p>
+  const required = a.fields.filter((field) => field.required)
+  const complete = required.filter(
+    (field) => field.valid && !field.conflict,
+  ).length
+  const pending = a.documents.filter((_, i) => {
+    const check = a.checklist[i]
+    return check?.applies === true && check.status !== 'Available'
+  })
   return (
-    <section className="panel">
-      <h3>Documents to prepare</h3>
-      {!a.demo && (
+    <div className="my-3">
+      {required.length > 0 && (
+        <>
+          <strong>
+            {Math.round((100 * complete) / required.length)}% of required fields
+            complete
+          </strong>
+          <progress
+            aria-label="Required fields complete"
+            max={required.length}
+            value={complete}
+          />
+        </>
+      )}
+      {!a.demo && <p>{a.readiness}% documents ready</p>}
+      {pending.length > 0 && (
         <p>
-          This is a sample checklist. Check the official guidelines for the full
-          list.
+          Pending documents ·{' '}
+          {pending.map((doc) => documentName(doc.kind)).join(', ')}
         </p>
       )}
-      {!a.documents.length && 'No documents listed.'}
-      {a.documents.map((d, i) => {
-        const c = a.checklist[i]
-        const source = c.source_kind || d.kind
-        const doc = data.docs[source]
-        const ready = c.status === 'Available'
-        const expired = c.status === 'Expired'
-        const combined = d.kind === 'Category' && source === 'Income'
-        return (
-          <article key={i} className="sr-check">
-            <div className="sr-check-main">
-              <div>
-                <strong>
-                  {d.kind === 'Category' ? 'Caste proof' : documentName(d.kind)}{' '}
-                  {d.bank}
-                </strong>
-                {combined && (
-                  <small>From your combined income and caste certificate</small>
-                )}
-                {d.when && (
-                  <small>
-                    Required if {label(d.when.field)}{' '}
-                    {
-                      { in: 'is', min: 'is at least', max: 'is at most' }[
-                        d.when.op
-                      ]
-                    }{' '}
-                    {d.when.values.join(' or ')}
-                  </small>
-                )}
-                <div
-                  className={
-                    'sr-state ' + (expired ? 'late' : ready ? 'good' : '')
-                  }
-                >
-                  {c.status}
-                </div>
-                {c.applies === true && <Validity doc={doc} proof={d.kind} />}
-              </div>
-              {c.applies === null ? (
-                <button onClick={() => go('AwardProfile')}>
-                  Confirm {d.when.field}
-                </button>
-              ) : (
-                c.applies && (
-                  <button
-                    onClick={() => {
-                      choose(source)
-                      go(
-                        doc &&
-                          !expired &&
-                          c.status !== 'Updated certificate required'
-                          ? 'Verify'
-                          : 'Documents',
-                      )
-                    }}
-                  >
-                    {expired || c.status === 'Updated certificate required'
-                      ? 'Upload replacement'
-                      : doc
-                        ? 'Review file'
-                        : 'Upload or review'}
-                  </button>
-                )
-              )}
-            </div>
-          </article>
-        )
-      })}
-    </section>
+    </div>
   )
 }
 
@@ -369,16 +345,21 @@ function Summary({ a }) {
 
 export function Details({ offer }) {
   const { award: a, page, detailStep, draftDirty } = useScholar()
+  const [editing, setEditing] = useState(false)
   const fallback = useRef(false)
   const dirty = draftDirty || fallback
   return (
-    <AwardDetails offer={offer} dirty={dirty}>
+    <AwardDetails
+      offer={offer}
+      dirty={dirty}
+      editing={page === 'Form' && editing}
+    >
       {page === 'Form' || page === 'Preview' ? (
-        <Application key={a.id + page} dirty={dirty} />
+        <Application key={a.id + page} dirty={dirty} onDirty={setEditing} />
       ) : detailStep === 1 ? (
         <Eligibility />
       ) : (
-        <Checklist />
+        <Documents embedded />
       )}
     </AwardDetails>
   )

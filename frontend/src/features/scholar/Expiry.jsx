@@ -1,11 +1,8 @@
-import {
-  BellRing,
-  CalendarClock,
-  CircleAlert,
-  ShieldCheck,
-  FileCheck2,
-} from 'lucide-react'
+import { BellRing, CalendarClock, CircleAlert, ShieldCheck } from 'lucide-react'
 import { displayDate } from './AwardHelp'
+import { documentTitle, useCopy } from './documentChecklist'
+import { Link } from 'react-router-dom'
+import { certificateGuide } from '../../certificates/scholarCertificates'
 import { useScholar, documentName, permanentCaste } from './session'
 
 export function reminderDate(expires) {
@@ -19,6 +16,7 @@ export function reminderDate(expires) {
 }
 
 export function ReminderPreview({ kind, values, today }) {
+  const t = useCopy()
   if (kind === 'Category' && permanentCaste(values.category)) return null
   const start = reminderDate(values.expires)
   if (!start) return null
@@ -27,16 +25,28 @@ export function ReminderPreview({ kind, values, today }) {
     <div className="sr-preview" role="status">
       <CalendarClock size={17} />
       {invalid
-        ? 'Expiry cannot be earlier than issue.'
+        ? t(
+            'Expiry cannot be earlier than issue.',
+            'ಮುಕ್ತಾಯ ದಿನಾಂಕ ನೀಡಿದ ದಿನಾಂಕಕ್ಕಿಂತ ಹಿಂದಿರಬಾರದು.',
+          )
         : values.expires < today
-          ? 'This document has expired. Upload a current copy.'
+          ? t(
+              'This document has expired. Upload a current copy.',
+              'ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸ ಪ್ರತಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+            )
           : values.expires === today
-            ? 'Today is the last valid day.'
+            ? t('Today is the last valid day.', 'ಇಂದು ಕೊನೆಯ ಮಾನ್ಯ ದಿನ.')
             : start <= today
-              ? 'The renewal window has started. Your alert will appear after confirmation.'
-              : 'In-app reminders start ' +
-                displayDate(start) +
-                ' after you confirm this date.'}
+              ? t(
+                  'The renewal window has started. Your alert will appear after confirmation.',
+                  'ನವೀಕರಣ ಸಮಯ ಬಂದಿದೆ. ದೃಢೀಕರಿಸಿದ ನಂತರ ಜ್ಞಾಪನೆ ಕಾಣಿಸುತ್ತದೆ.',
+                )
+              : t(
+                  'In-app reminders start ' +
+                    displayDate(start) +
+                    ' after you confirm this date.',
+                  'ದೃಢೀಕರಿಸಿದ ನಂತರ ಜ್ಞಾಪನೆ ಪ್ರಾರಂಭ: ' + start,
+                )}
     </div>
   )
 }
@@ -49,6 +59,7 @@ function countdown(days) {
 }
 
 export function Validity({ doc, proof }) {
+  const t = useCopy()
   if (!doc || doc.status !== 'Available') return null
   const info = doc.expiry
   if (!info || info.status === 'No expiry applicable') return null
@@ -60,7 +71,7 @@ export function Validity({ doc, proof }) {
       {info.permanent_caste && (
         <span className="sr-badge good">
           <ShieldCheck size={15} />
-          Caste valid until cancelled
+          {t('Caste valid until cancelled', 'ರದ್ದಾಗುವವರೆಗೆ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಮಾನ್ಯ')}
         </span>
       )}
       {!caste &&
@@ -73,17 +84,28 @@ export function Validity({ doc, proof }) {
               }
             >
               <CalendarClock size={15} />
-              {incomeOnly ? 'Income · ' : ''}
-              {urgent ? countdown(info.days_left) : 'Valid'} ·{' '}
-              {displayDate(info.expires)}
+              {incomeOnly ? t('Income · ', 'ಆದಾಯ · ') : ''}
+              {t(
+                urgent ? countdown(info.days_left) : 'Valid',
+                info.days_left < 0 ? 'ಅವಧಿ ಮುಗಿದಿದೆ' : 'ಮಾನ್ಯತೆಯ ಕೊನೆಯ ದಿನ',
+              )}{' '}
+              · {t(displayDate(info.expires), info.expires)}
             </span>
             {!urgent && (
-              <small>Reminder starts {displayDate(info.remind_on)}</small>
+              <small>
+                {t(
+                  'Reminder starts ' + displayDate(info.remind_on),
+                  'ಜ್ಞಾಪನೆ ಪ್ರಾರಂಭ: ' + info.remind_on,
+                )}
+              </small>
             )}
           </>
         ) : (
           <span className="sr-badge neutral">
-            {incomeOnly ? 'Income expiry unconfirmed' : 'Expiry unconfirmed'}
+            {t(
+              incomeOnly ? 'Income expiry unconfirmed' : 'Expiry unconfirmed',
+              'ಮುಕ್ತಾಯ ದಿನಾಂಕ ದೃಢೀಕರಿಸಿಲ್ಲ',
+            )}
           </span>
         ))}
     </div>
@@ -91,19 +113,25 @@ export function Validity({ doc, proof }) {
 }
 
 export function Renewals() {
-  const { data, choose, go } = useScholar()
+  const t = useCopy()
+  const { data, choose, go, setUploadTarget } = useScholar()
   const kinds = data.renewals || []
   if (!kinds.length) return null
   return (
-    <section className="panel sr-renewals" aria-label="Certificate reminders">
+    <section
+      className="panel sr-renewals"
+      aria-label={t('Certificate reminders', 'ಪ್ರಮಾಣಪತ್ರ ಜ್ಞಾಪನೆಗಳು')}
+    >
       <div className="sr-heading">
         <BellRing size={20} />
-        <h2>Certificate reminders</h2>
+        <h2>{t('Certificate reminders', 'ಪ್ರಮಾಣಪತ್ರ ಜ್ಞಾಪನೆಗಳು')}</h2>
         <span>{kinds.length}</span>
       </div>
       <p>
-        Reminders start one month before expiry and stay here until you update
-        the document.
+        {t(
+          'Reminders start one month before expiry and stay here until you update the document.',
+          'ಅವಧಿ ಮುಗಿಯುವ ಒಂದು ತಿಂಗಳ ಮೊದಲು ಜ್ಞಾಪನೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ದಾಖಲೆ ನವೀಕರಿಸುವವರೆಗೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.',
+        )}
       </p>
       {kinds.map((kind) => {
         const doc = data.docs[kind]
@@ -118,85 +146,63 @@ export function Renewals() {
             <Icon size={21} />
             <div>
               <strong>
-                {info.permanent_caste ? 'Income proof' : documentName(kind)} ·{' '}
-                {countdown(info.days_left)}
+                {info.permanent_caste
+                  ? t('Income proof', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ')
+                  : t(documentName(kind), documentTitle(kind, t))}{' '}
+                ·{' '}
+                {t(
+                  countdown(info.days_left),
+                  late
+                    ? 'ಅವಧಿ ಮುಗಿದಿದೆ'
+                    : info.days_left === 0
+                      ? 'ಇಂದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ'
+                      : info.days_left + ' ದಿನಗಳು ಬಾಕಿ',
+                )}
               </strong>
               <p>
-                {late ? 'Expired on ' : 'Last valid day · '}
-                <time dateTime={info.expires}>{displayDate(info.expires)}</time>
+                {late
+                  ? t('Expired on ', 'ಅವಧಿ ಮುಗಿದ ದಿನ ')
+                  : t('Last valid day · ', 'ಕೊನೆಯ ಮಾನ್ಯ ದಿನ · ')}
+                <time dateTime={info.expires}>
+                  {t(displayDate(info.expires), info.expires)}
+                </time>
                 {info.permanent_caste &&
-                  ' · Caste proof remains valid until cancelled.'}
+                  t(
+                    ' · Caste proof remains valid until cancelled.',
+                    ' · ರದ್ದಾಗುವವರೆಗೆ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಮಾನ್ಯ.',
+                  )}
               </p>
             </div>
             <div className="sr-actions">
+              {certificateGuide(kind) && (
+                <Link
+                  className="font-semibold underline"
+                  to={certificateGuide(kind)}
+                >
+                  {t('View certificate guide', 'ಪ್ರಮಾಣಪತ್ರದ ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ')}
+                </Link>
+              )}
               <button
                 onClick={() => {
                   choose(kind)
                   go('Verify')
                 }}
               >
-                Review date
+                {t('Review date', 'ದಿನಾಂಕ ಪರಿಶೀಲಿಸಿ')}
               </button>
               <button
                 onClick={() => {
                   choose(kind)
+                  setUploadTarget(kind)
                   go('Documents')
                 }}
               >
-                Upload replacement
+                {t('Upload replacement', 'ಹೊಸ ಪ್ರತಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ')}
               </button>
             </div>
           </article>
         )
       })}
     </section>
-  )
-}
-
-export function DocumentList({ view, remove, replace }) {
-  const { data, go, choose } = useScholar()
-  const files = Object.entries(data.docs)
-  if (!files.length) return <p>No uploads yet.</p>
-  return (
-    <>
-      <p className="sr-note">
-        Confirm the dates on each file. ScholarEase shows reminders here and in
-        Alerts one month before expiry.
-      </p>
-      {files.map(([kind, doc]) => (
-        <article className="sr-file" key={kind}>
-          <div className="sr-file-info">
-            <div className="sr-heading">
-              <FileCheck2 size={18} />
-              <strong>{documentName(kind)}</strong>
-            </div>
-            <p>
-              {doc.status === 'Available'
-                ? 'Details confirmed'
-                : 'Review extracted details'}
-              {doc.values.issued &&
-                doc.status === 'Available' &&
-                ' · Issued ' + displayDate(doc.values.issued)}
-            </p>
-            <Validity doc={doc} proof={kind} />
-          </div>
-          <div className="sr-actions">
-            <button onClick={() => view(kind)}>Preview</button>
-            <button
-              onClick={() => {
-                choose(kind)
-                go('Verify')
-              }}
-            >
-              Review
-            </button>
-            <button onClick={() => replace(kind)}>Replace</button>
-            <button className="sr-delete" onClick={() => remove(kind)}>
-              Delete
-            </button>
-          </div>
-        </article>
-      ))}
-    </>
   )
 }

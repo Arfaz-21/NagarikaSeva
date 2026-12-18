@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../context/AppContext'
 import {
   FileText,
@@ -18,13 +18,11 @@ import {
 import {
   certificatesFeatureAPI,
   FALLBACK_CERTIFICATES,
-  FALLBACK_USER_CERTIFICATES,
-  enrichUserCertificate,
   findMatchingCertificates,
 } from './certificateApi'
 import CertificateCard from './components/CertificateCard'
 import MyCertificatesList from './components/MyCertificatesList'
-import AddCertificateModal from './components/AddCertificateModal'
+import { useScholarCertificates } from './scholarCertificates'
 
 function CertificateDashboard() {
   const language = useLanguage()
@@ -34,10 +32,7 @@ function CertificateDashboard() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [certificates, setCertificates] = useState(FALLBACK_CERTIFICATES)
-  const [userCertificates, setUserCertificates] = useState(() =>
-    FALLBACK_USER_CERTIFICATES.map(enrichUserCertificate)
-  )
-  const [showAddModal, setShowAddModal] = useState(false)
+  const { items: userCertificates, state } = useScholarCertificates()
   const [focusedCertificate, setFocusedCertificate] = useState(null)
   const [popupMode, setPopupMode] = useState('online')
 
@@ -46,14 +41,8 @@ function CertificateDashboard() {
 
     async function loadData() {
       try {
-        const [catalogData, userData] = await Promise.all([
-          certificatesFeatureAPI.getCertificates(),
-          certificatesFeatureAPI.getUserCertificates()
-        ])
-        if (active) {
-          if (Array.isArray(catalogData)) setCertificates(catalogData)
-          if (Array.isArray(userData)) setUserCertificates(userData)
-        }
+        const catalogData = await certificatesFeatureAPI.getCertificates()
+        if (active && Array.isArray(catalogData)) setCertificates(catalogData)
       } catch {
         // Backend offline: keep fallback data active so the UI remains fully functional
       }
@@ -116,65 +105,7 @@ function CertificateDashboard() {
     })
   }, [certificates, searchQuery, selectedCategory, requestedDoc, matchedByDoc])
 
-  const renewalAlerts = useMemo(
-    () => userCertificates.filter((c) => c.status === 'expiring' || c.status === 'expired'),
-    [userCertificates]
-  )
-
-  const handleAddCertificate = async (formData) => {
-    try {
-      const created = await certificatesFeatureAPI.addUserCertificate(formData)
-      setUserCertificates((prev) => [...prev, created])
-    } catch {
-      const localCert = enrichUserCertificate({
-        id: Date.now(),
-        ...formData
-      })
-      setUserCertificates((prev) => [...prev, localCert])
-    }
-  }
-
-  const handleDeleteCertificate = async (id) => {
-    try {
-      await certificatesFeatureAPI.deleteUserCertificate(id)
-    } catch {
-      // Ignore backend error and update local state
-    }
-    setUserCertificates((prev) => prev.filter((c) => c.id !== id))
-  }
-
-  const handleAutoTrackCertificate = async (cert) => {
-    const alreadyTracked = userCertificates.some(
-      (c) => c.name.toLowerCase() === cert.name.toLowerCase()
-    )
-    if (alreadyTracked) return
-
-    const today = new Date()
-    const issueDate = today.toISOString().split('T')[0]
-    const yearsMatch = String(cert.validity || '').match(/(\d+)\s*(?:financial\s*)?year/i)
-    const yearsToAdd = yearsMatch
-      ? Number(yearsMatch[1])
-      : /lifetime|permanent/i.test(cert.validity || '')
-        ? 10
-        : 1
-
-    const expiry = new Date(today)
-    expiry.setFullYear(expiry.getFullYear() + yearsToAdd)
-    const expiryDate = expiry.toISOString().split('T')[0]
-
-    const prefix = cert.name
-      .replace(/[^A-Za-z]/g, '')
-      .slice(0, 4)
-      .toUpperCase() || 'CERT'
-    const certificateNumber = `${prefix}-${today.getFullYear()}-${String(Date.now()).slice(-5)}`
-
-    await handleAddCertificate({
-      name: cert.name,
-      certificateNumber,
-      issueDate,
-      expiryDate
-    })
-  }
+  const renewalAlerts = userCertificates.filter(c => c.alert)
 
   return (
     <div className="animate-fade-in space-y-6">
@@ -229,7 +160,7 @@ function CertificateDashboard() {
                 <p className="text-[11px] uppercase tracking-wider text-emerald-100/80 font-medium">
                   {isKn ? 'ಟ್ರ್ಯಾಕ್ ಮಾಡಿದವು' : 'Tracked'}
                 </p>
-                <p className="text-xl font-bold leading-tight">{userCertificates.length}</p>
+                <p className="text-xl font-bold leading-tight">{state === 'ready' ? userCertificates.length : '—'}</p>
               </div>
             </div>
           </div>
@@ -244,10 +175,14 @@ function CertificateDashboard() {
           </div>
           <div>
             <p className="text-sm font-semibold text-orange-900">
-              {renewalAlerts.length} {renewalAlerts.length === 1 ? 'certificate needs' : 'certificates need'} renewal attention
+              {isKn ? `ಪ್ರಮಾಣಪತ್ರ ಜ್ಞಾಪನೆಗಳು · ${renewalAlerts.length}` : `ScholarEase certificate reminders · ${renewalAlerts.length}`}
             </p>
             <p className="text-xs text-orange-700 mt-0.5">
-              {renewalAlerts.map((c) => c.name).join(', ')}
+              {renewalAlerts.map(c => (
+                <Link key={c.kind} to={c.href} className="block py-1 font-semibold underline">
+                  {c.name} - {c.status} ({c.expires})
+                </Link>
+              ))}
             </p>
           </div>
         </div>
@@ -369,7 +304,6 @@ function CertificateDashboard() {
                   <CertificateCard
                     key={cert.id}
                     certificate={cert}
-                    onVisitSite={handleAutoTrackCertificate}
                     defaultExpanded={isDocMatch}
                     isHighlighted={isDocMatch}
                   />
@@ -381,27 +315,15 @@ function CertificateDashboard() {
 
         {/* My Certificates Sidebar */}
         <div className="lg:col-span-4 lg:sticky lg:top-6">
-          <MyCertificatesList
-            userCertificates={userCertificates}
-            onOpenAddModal={() => setShowAddModal(true)}
-            onDeleteCertificate={handleDeleteCertificate}
-          />
+          <MyCertificatesList items={userCertificates} state={state} />
         </div>
       </div>
-
-      {/* Add Certificate Modal */}
-      <AddCertificateModal
-        isOpen={showAddModal}
-        onClose={() => setShowAddModal(false)}
-        onAdd={handleAddCertificate}
-        certificateOptions={certificates}
-      />
 
       {/* Focused Certificate Popup (when redirected from Schemes / Govt Jobs Get Certificate) */}
       {focusedCertificate && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
-          onClick={() => setFocusedCertificate(null)}
+          onClick={clearDocFocus}
         >
           <div
             className="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-200"
@@ -421,7 +343,7 @@ function CertificateDashboard() {
               </div>
               <button
                 type="button"
-                onClick={() => setFocusedCertificate(null)}
+                onClick={clearDocFocus}
                 className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition-colors"
                 aria-label="Close certificate popup"
               >
@@ -512,7 +434,6 @@ function CertificateDashboard() {
                 href={focusedCertificate.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => handleAutoTrackCertificate(focusedCertificate)}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-sm font-semibold shadow-sm hover:from-emerald-700 hover:to-teal-700 transition-all"
               >
                 <span>{isKn ? 'ಇಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ — ಅಧಿಕೃತ ಪೋರ್ಟಲ್' : 'Apply Here — Official Portal'}</span>
@@ -529,7 +450,7 @@ function CertificateDashboard() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setFocusedCertificate(null)}
+                  onClick={clearDocFocus}
                   className="px-4 py-2.5 bg-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-300 transition-colors"
                 >
                   {isKn ? 'ಮುಚ್ಚಿ' : 'Close'}

@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { ApplicationPortal } from './features/scholar/ApplicationPortal'
 import Finder from './features/scholar/finder/Finder'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
@@ -20,6 +21,7 @@ function App() {
   return (
     <WebsiteProvider>
       <Routes>
+        <Route path="/scholarship/portal/:id" element={<ApplicationPortal />} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="onboarding" element={<ScholarEase />} />

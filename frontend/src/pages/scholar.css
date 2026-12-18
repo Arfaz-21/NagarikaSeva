@@ -49,3 +49,25 @@
 .ease label {
   min-width: 0;
 }
+
+.ease .eligibility-trigger {
+  color: #08655f;
+  background: #effaf7;
+  border-color: #99d6c9;
+  min-height: 39px;
+}
+.ease .eligibility-dialog {
+  margin: auto;
+  width: min(620px, 94vw);
+  max-height: 88dvh;
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: 18px;
+  color: #183448;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 60px #122c4850;
+}
+.ease .eligibility-dialog::backdrop { background: #10263999; }
+.ease [aria-label="Eligibility results"] button[aria-pressed="true"] {
+  background: #08655f;
+  color: white;
+}

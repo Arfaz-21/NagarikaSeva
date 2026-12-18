@@ -1,4 +1,4 @@
-import { FileText, CheckCircle, Loader2, X, Trash2, Eye } from 'lucide-react'
+import { FileText, CheckCircle, Loader2, Trash2, Eye } from 'lucide-react'
 
 export default function FilePreview({ files, onRemove, onProcessOCR, isProcessing }) {
   if (!files || files.length === 0) {

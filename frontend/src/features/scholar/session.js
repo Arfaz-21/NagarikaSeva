@@ -1,7 +1,13 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useState } from 'react'
 import axios from 'axios'
 
 export const Session = createContext()
+// Keep the login in memory across route changes. Never persist a token or a document.
+export const ScholarAccess = createContext()
+export function useScholarAccess() {
+  const local = useState('')
+  return useContext(ScholarAccess) ?? local
+}
 export const useScholar = () => useContext(Session)
 export const api = axios.create({
   baseURL:
@@ -13,8 +19,7 @@ export const label = (key) =>
 export const money = (amount) => '₹' + amount.toLocaleString('en-IN')
 export const studyLevels = ['School', 'PUC', 'Diploma', 'UG', 'PG', 'Research']
 export const pageLabels = {
-  Overview: 'Dashboard',
-  Discover: 'All scholarships',
+  Discover: 'Scholarships',
   Saved: 'Saved',
   Tracker: 'Applications',
   Documents: 'Document vault',

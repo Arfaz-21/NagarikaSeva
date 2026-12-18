@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react'
-import { useJobT } from '../i18n/useJobT'
 import { saveGeneralProfile, getGeneralProfile } from '../services/profileStorage'
 
 const ALL_STATES = [
@@ -73,7 +72,6 @@ const DEFAULT_PROFILE = {
 }
 
 export default function EligibilityChooser() {
-  const { t } = useJobT()
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const { todayISO, yesterdayISO } = getTodayAndYesterdayISO()

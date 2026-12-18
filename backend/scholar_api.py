@@ -466,7 +466,21 @@ def verify(body: dict, rev: int, u=Depends(student)):
         )
         require(body.get("confirmed") is True, "Confirm the document before saving")
         doc["status"] = "Available"
+    answers = body.get("eligibility_answers", {})
+    require(isinstance(answers, dict) and (not answers or not doc))
     with database() as db:
+        for aid, changes in answers.items():
+            row = db.execute("SELECT record FROM catalogue WHERE id=?", (aid,)).fetchone()
+            require(row and isinstance(changes, dict), "Unknown scholarship")
+            award = Award.model_validate_json(row[0])
+            require(award.active)
+            derived = profile_answers(award, state["profile"])
+            for key, answer in changes.items():
+                require(key in award.questions, "Unknown condition")
+                require(answer is None or isinstance(answer, bool), "Choose Yes, No or Unsure")
+                if key not in derived:
+                    work = state["work"].setdefault(aid, {})
+                    work.setdefault("answers", {})[award.questions[key]] = answer
         save(db, u, state, rev, "reviewed profile")
 
 

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Upload, FileText, X } from 'lucide-react'
+import { Upload } from 'lucide-react'
 
 export default function DocumentUpload({ onFilesChange }) {
   const [isDragging, setIsDragging] = useState(false)

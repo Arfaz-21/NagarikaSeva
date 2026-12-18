@@ -468,43 +468,6 @@ export const FALLBACK_CERTIFICATES = [
   }
 ]
 
-export const FALLBACK_USER_CERTIFICATES = [
-  {
-    id: 1,
-    name: 'Income Certificate',
-    certificateNumber: 'INC-2026-12345',
-    issueDate: '2026-01-15',
-    expiryDate: '2026-12-28'
-  },
-  {
-    id: 2,
-    name: 'Caste Certificate',
-    certificateNumber: 'CAST-2026-67890',
-    issueDate: '2026-03-20',
-    expiryDate: '2031-03-20'
-  }
-]
-
-export function computeCertificateStatus(expiryDateStr) {
-  if (!expiryDateStr) {
-    return { status: 'valid', daysLeft: null }
-  }
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const expiry = new Date(expiryDateStr)
-  expiry.setHours(0, 0, 0, 0)
-
-  const daysLeft = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
-  if (daysLeft < 0) return { status: 'expired', daysLeft }
-  if (daysLeft <= 30) return { status: 'expiring', daysLeft }
-  return { status: 'valid', daysLeft }
-}
-
-export function enrichUserCertificate(cert) {
-  const { status, daysLeft } = computeCertificateStatus(cert.expiryDate)
-  return { ...cert, status, daysLeft }
-}
-
 const DOC_KEYWORD_MAPPINGS = [
   { keywords: ['aadhaar', 'adhar', 'uidai'], certId: 6 },
   { keywords: ['income'], certId: 1 },
@@ -559,19 +522,5 @@ export const certificatesFeatureAPI = {
     if (category && category !== 'all') params.set('category', category)
     const response = await api.get(`/certificates/search?${params.toString()}`)
     return response.data.certificates
-  },
-
-  async getUserCertificates() {
-    const response = await api.get('/user-certificates')
-    return response.data.userCertificates
-  },
-
-  async addUserCertificate(payload) {
-    const response = await api.post('/user-certificates', payload)
-    return response.data.userCertificate
-  },
-
-  async deleteUserCertificate(id) {
-    await api.delete(`/user-certificates/${id}`)
   }
 }

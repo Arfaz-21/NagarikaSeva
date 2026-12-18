@@ -1,3 +1,4 @@
+import { useTabSession } from '../applicationTab'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -256,8 +257,8 @@ function Wizard({ step, setStep, answers, update, children, browse }) {
           </p>
           <small>
             {isKn
-              ? 'ನೀವು ಪ್ರಶ್ನೆಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಬಹುದು ಮತ್ತು ಸೈನ್ ಇನ್ ಮಾಡದೆಯೇ ಅನ್ವೇಷಿಸಬಹುದು.'
-              : 'You can skip questions and explore without signing in.'}
+              ? 'ನೀವು ಪ್ರಶ್ನೆಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಬಹುದು.'
+              : 'Skip any question to explore with partial answers.'}
           </small>
         </aside>
       )}
@@ -816,10 +817,17 @@ export default function Finder() {
   const [view, setView] = useState({})
   const [selected, open] = useState(null)
   const start = useRef(null)
-  const workspace = pathname !== '/scholarship' && pathname !== '/scholarship/'
+  const workspace = pathname !== '/scholarship/compare'
   const aid = pathname.match(
     /^\/scholarship\/apply\/([a-z][a-z0-9_-]{0,40})$/,
   )?.[1]
+  useTabSession(context => {
+    if (!aid || !context.answers) return
+    open(context.selected)
+    set(context.answers)
+    setView(context.view)
+    setStep(context.step)
+  })
   function reset() {
     set({})
     setView({})
@@ -859,12 +867,12 @@ export default function Finder() {
       window.scrollTo(0, 0)
     }
   }, [step, selected, workspace])
-  const back = () => navigate('/scholarship')
+  const back = () => navigate('/scholarship/compare')
   function results() {
     open(null)
     back()
   }
-  function renderFinder(signedIn) {
+  function renderFinder(signedIn, openTab) {
     return (
       <div
         ref={start}
@@ -908,7 +916,10 @@ export default function Finder() {
             setView({})
             setStep(i)
           }}
-          apply={(id) => navigate('/scholarship/apply/' + id)}
+          apply={(id) => {
+            const path = '/scholarship/apply/' + encodeURIComponent(id)
+            if (!openTab(path, { answers, view, step, selected })) navigate(path)
+          }}
         />
         <p className="sf-foot">
           <ShieldCheck size={17} />{' '}
@@ -925,6 +936,7 @@ export default function Finder() {
     <ScholarEase
       intent={aid}
       vault={search === '?vault'}
+      review={new URLSearchParams(search).get('review')}
       guest={answers}
       forget={reset}
       back={back}

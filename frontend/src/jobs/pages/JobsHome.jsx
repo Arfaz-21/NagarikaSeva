@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Briefcase, Building2, Landmark, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react'
 import { useJobT } from '../i18n/useJobT'
@@ -17,7 +17,7 @@ export default function JobsHome() {
       setError('')
       const data = await getJobs()
       setJobs(data)
-    } catch (err) {
+    } catch {
       setError('Unable to load recruitment notifications.')
     } finally {
       setLoading(false)

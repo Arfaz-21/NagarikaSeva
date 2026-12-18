@@ -466,22 +466,7 @@ const certificatesCatalog = [
   }
 ];
 
-const initialUserCertificates = [
-  {
-    id: 1,
-    name: 'Income Certificate',
-    certificateNumber: 'INC-2026-12345',
-    issueDate: '2026-01-15',
-    expiryDate: '2026-12-28'
-  },
-  {
-    id: 2,
-    name: 'Caste Certificate',
-    certificateNumber: 'CAST-2026-67890',
-    issueDate: '2026-03-20',
-    expiryDate: '2031-03-20'
-  }
-];
+const initialUserCertificates = [];
 
 module.exports = {
   certificatesCatalog,

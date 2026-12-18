@@ -1,9 +1,10 @@
-from fastapi import APIRouter, HTTPException
-from database import get_db_connection
-from seed import seed_scholarships
 import json
 from datetime import date, datetime
-from typing import Optional
+
+from fastapi import APIRouter, HTTPException
+
+from database import get_db_connection
+from seed import seed_scholarships
 
 router = APIRouter()
 
@@ -69,7 +70,7 @@ def calculate_priority_score(scholarship: dict, match_score: float, income: floa
     distribution_score = distribution_rate * 100
 
     # 25% - match_score (0-100)
-    match_score = match_score / 100.0
+    match_score = min(100, max(0, match_score))
 
     # 20% - award_amount normalized (0-100)
     award_amount = scholarship.get("award_amount", 0)
@@ -81,7 +82,9 @@ def calculate_priority_score(scholarship: dict, match_score: float, income: floa
         try:
             deadline_date = datetime.strptime(scholarship["deadline"], "%Y-%m-%d").date()
             days_until = (deadline_date - date.today()).days
-            if days_until <= 7:
+            if days_until < 0:
+                deadline_score = 0
+            elif days_until <= 7:
                 deadline_score = 100
             elif days_until <= 30:
                 deadline_score = 75
@@ -91,6 +94,8 @@ def calculate_priority_score(scholarship: dict, match_score: float, income: floa
                 deadline_score = 25
             else:
                 deadline_score = 10
+        except (ValueError, TypeError):
+            deadline_score = 10
     else:
         deadline_score = 10
 
@@ -130,30 +135,24 @@ async def check_eligibility(
     # Also check for additional documents from list parameter
     provided_list = documents_provided_list.lower().split(",") if documents_provided_list else []
     provided_list = [doc.strip().lower() for doc in provided_list if doc.strip()]
-    all_provided = set(provided_docs + provided_list)
+    provided_normalized = set(provided_docs + provided_list)
 
     results = []
 
     for row in rows:
+        row = dict(row)
         rules = json.loads(row["eligibility_rules"])
         required_docs = json.loads(row["required_documents"])
-
-        # Normalize documents for comparison
-        required_normalized = [doc.lower() for doc in row["required_documents"].split(",")]
-        provided_normalized = [doc.strip().lower() for doc in provided_docs if doc.strip()]
-
-        # Check missing documents
-        missing_docs = [doc for doc in required_docs if doc.lower() not in [p.lower() for p in provided_docs]]
 
         # Check eligibility criteria
         user_income = income
         income_limit = rules.get("income_limit", float("inf"))
-        income_eligible = user_income <= rules.get("income_limit", float("inf"))
+        income_eligible = user_income <= income_limit
 
         try:
             user_pct = percentage
             pct_eligible = user_pct >= rules.get("minimum_percentage", 0)
-        except:
+        except (TypeError, ValueError):
             pct_eligible = False
 
         # Category eligibility
@@ -174,9 +173,7 @@ async def check_eligibility(
             met_criteria += 1
 
         # Document completeness
-        required_docs = json.loads(row["required_documents"])
-        required_normalized = [doc.lower() for doc in required_docs]
-        provided_normalized = [doc.strip().lower() for doc in provided_docs if doc.strip()]
+        required_normalized = [doc.strip().lower() for doc in required_docs]
         missing_docs = [doc for doc in required_normalized if doc not in provided_normalized]
 
         doc_completeness = max(0, 1 - (len(missing_docs) / len(required_normalized))) if required_normalized else 1
@@ -190,7 +187,7 @@ async def check_eligibility(
         # Determine status
         if missing_docs:
             status = "more_info_needed"
-            reason = f"Missing documents: {', '.join([doc.title() for doc in required_docs if doc.lower() not in provided_normalized])}"
+            reason = f"Missing documents: {', '.join(doc.title() for doc in missing_docs)}"
             match_score = max(0, 100 - len(missing_docs) * 20)
         elif not income_eligible:
             status = "not_eligible"
@@ -262,13 +259,12 @@ async def get_scholarship_checklist(scholarship_id: str, documents_provided: str
     provided_normalized = [doc.strip().lower() for doc in documents_provided.lower().split(",") if doc.strip()] if documents_provided else []
 
     checklist = []
-    for doc in json.loads(row["required_documents"]):
-        doc_lower = doc.lower()
-        is_confirmed = doc.lower() in [p.lower() for p in documents_provided.lower().split(",") if doc.strip()] if documents_provided else False
+    for doc in required_docs:
+        is_confirmed = doc.strip().lower() in provided_normalized
 
         checklist.append({
             "name": doc.title(),
-            "status": "valid" if doc.lower() in [p.lower() for p in documents_provided.split(",") if p.strip()] else "missing",
+            "status": "valid" if is_confirmed else "missing",
             "required": True,
             "is_expiring": False
         })
@@ -277,7 +273,7 @@ async def get_scholarship_checklist(scholarship_id: str, documents_provided: str
         "scholarship_id": scholarship_id,
         "scholarship_name": row["name"],
         "checklist": checklist,
-        "required_count": len(json.loads(row["required_documents"])),
+        "required_count": len(required_docs),
         "provided_count": sum(1 for c in checklist if c["status"] == "valid"),
         "missing_count": sum(1 for c in checklist if c["status"] == "missing")
     }

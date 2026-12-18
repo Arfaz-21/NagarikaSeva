@@ -29,7 +29,7 @@ test('CSSS details on desktop and mobile', async ({ page }) => {
   await page.locator('[name=username]').fill('steps' + Date.now())
   await page.locator('[name=password]').fill('test-passphrase-123')
   await button('Register').click()
-  await button('All scholarships').click()
+  await button('Scholarships').click()
   const card = page
     .locator('article')
     .filter({ hasText: 'PM-USP CSSS · Fresh' })
@@ -88,9 +88,9 @@ test('CSSS details on desktop and mobile', async ({ page }) => {
     animations: 'disabled',
   })
   await button('Review documents').click()
-  await expect(page.getByText('Documents to prepare')).toBeVisible()
+  await expect(page.getByText('Scholarship document requirements')).toBeVisible()
   await expect(page.getByText(/100% ready/)).toHaveCount(0)
-  await button('Start autofill').click()
+  await button('Open application form').click()
   await expect(button('Save and validate')).toBeVisible()
   await button('Step 1 Overview').click()
   await page.setViewportSize({ width: 375, height: 812 })
@@ -149,8 +149,10 @@ test('CSSS details on desktop and mobile', async ({ page }) => {
   ).toBeVisible()
   await fits()
   await button('Step 3 Documents').click()
-  await button('Upload or review').click()
-  await page.getByRole('button', { name: /Return to PM-USP/ }).click()
+  await button('Upload').first().click()
+  await expect(button('Use camera')).toBeVisible()
+  await fits()
+  await button('Close upload').click()
   await expect(button('Step 3 Documents')).toHaveAttribute(
     'aria-current',
     'step',
@@ -169,7 +171,7 @@ test('Karnataka income limits follow the saved category and study level', async 
   await page.locator('[name=username]').fill('state' + Date.now())
   await page.locator('[name=password]').fill('test-passphrase-123')
   await button('Register').click()
-  await button('All scholarships').click()
+  await button('Scholarships').click()
   await page
     .locator('article')
     .filter({ hasText: 'Vidyasiri' })

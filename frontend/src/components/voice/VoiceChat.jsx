@@ -257,10 +257,10 @@ export default function VoiceChat({ floating = true }) {
   const proactiveTip =
     proactiveDismissed || !snapshot.sessionActive
       ? null
-      : contextState.activeForm === 'add-certificate'
+      : contextState.page === '/certificates'
         ? {
-          text: 'Tip: You are logging an existing certificate. Need help with Certificate Number or dates?',
-          prompt: 'What should I enter here?',
+          text: 'My Certificates shows dates confirmed in ScholarEase. Open a reminder to see the guide.',
+          prompt: 'How do I apply for an income certificate?',
         }
         : contextState.page === '/scholarship'
           ? {
@@ -528,6 +528,14 @@ export default function VoiceChat({ floating = true }) {
                 <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                 {!isUser && msg.serviceGuidance && (
                   <div className="mt-3 space-y-3 text-xs">
+                    {msg.serviceGuidance.requiredDocuments?.length > 0 && (
+                      <details className="bg-white rounded-lg border border-gray-200 p-2.5">
+                        <summary className="cursor-pointer font-semibold text-primary-900">Required documents</summary>
+                        <ul className="mt-2 list-disc pl-4 space-y-1">
+                          {msg.serviceGuidance.requiredDocuments.map(doc => <li key={doc}>{doc}</li>)}
+                        </ul>
+                      </details>
+                    )}
                     {msg.serviceGuidance.onlineSteps?.length > 0 && (
                       <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
                         <div className="px-2.5 py-1.5 bg-primary-50 border-b border-primary-100 font-semibold text-primary-900">

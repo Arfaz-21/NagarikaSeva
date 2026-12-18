@@ -97,7 +97,8 @@ export const voiceAPI = {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
   },
-  speak: (text, language) => api.post('/voice/speak', { text, language }),
+  speak: (text, language, signal) =>
+    api.post('/voice/speak', { text, language }, { responseType: 'blob', signal, timeout: 12000 }),
   chat: (message, context = null, options = {}) =>
     api.post(
       '/voice/chat',

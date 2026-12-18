@@ -1,14 +1,11 @@
 import { ReminderPreview } from './Expiry'
-import {
-  certificateDates,
-  permanentCaste,
-  documentName,
-  studyLevels,
-} from './session'
+import { documentTitle, useCopy } from './documentChecklist'
+import { certificateDates, permanentCaste, studyLevels } from './session'
 import { useState, useEffect } from 'react'
 import { useScholar, api, label, blank } from './session'
 
 function EvidenceViewer({ kind, selection, analysis, retry }) {
+  const t = useCopy()
   const { headers, run, tell, data } = useScholar()
   const [page, turn] = useState(0)
   const [count, pages] = useState(1)
@@ -50,7 +47,10 @@ function EvidenceViewer({ kind, selection, analysis, retry }) {
   function extractAgain() {
     if (
       !confirm(
-        'Run local extraction again? Current edits stay until you choose individual suggestions.',
+        t(
+          'Run local extraction again? Current edits stay until you choose individual suggestions.',
+          'ಮತ್ತೆ ಓದಬೇಕೇ? ಸಲಹೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡುವವರೆಗೆ ನಿಮ್ಮ ತಿದ್ದುಪಡಿಗಳು ಉಳಿಯುತ್ತವೆ.',
+        ),
       )
     )
       return
@@ -62,17 +62,20 @@ function EvidenceViewer({ kind, selection, analysis, retry }) {
       )
       retry(result.data)
       tell(
-        'Review the new suggestions beside each field. Your saved values are unchanged.',
+        t(
+          'Review the new suggestions beside each field. Your saved values are unchanged.',
+          'ಹೊಸ ಸಲಹೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಉಳಿಸಿದ ವಿವರಗಳು ಬದಲಾಗಿಲ್ಲ.',
+        ),
       )
     })
   }
   const box = evidence?.page === page ? evidence.box : null
   return (
     <aside className="panel xl:sticky xl:top-3 self-start">
-      <h3>Original document</h3>
+      <h3>{t('Original document', 'ಮೂಲ ದಾಖಲೆ')}</h3>
       <div className="row">
         <button type="button" disabled={!page} onClick={() => turn(page - 1)}>
-          Previous
+          {t('Previous', 'ಹಿಂದಿನದು')}
         </button>
         {page + 1} / {count}
         <button
@@ -80,7 +83,7 @@ function EvidenceViewer({ kind, selection, analysis, retry }) {
           disabled={page + 1 >= count}
           onClick={() => turn(page + 1)}
         >
-          Next
+          {t('Next', 'ಮುಂದಿನದು')}
         </button>
         <button
           type="button"
@@ -120,28 +123,42 @@ function EvidenceViewer({ kind, selection, analysis, retry }) {
             )}
           </div>
         ) : error ? (
-          'Preview unavailable. Reopen the document to retry.'
+          t(
+            'Preview unavailable. Reopen the document to retry.',
+            'ಮುನ್ನೋಟ ಲಭ್ಯವಿಲ್ಲ. ದಾಖಲೆಯನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.',
+          )
         ) : (
-          'Loading private preview...'
+          t('Loading private preview...', 'ಮುನ್ನೋಟ ಲೋಡ್ ಆಗುತ್ತಿದೆ…')
         )}
       </div>
       <p className="my-3">
         {selection
-          ? label(selection) +
-            (box ? ' / source row highlighted' : ' / source row unavailable')
-          : 'Select a field to locate its source.'}
+          ? t(label(selection), kannadaFields[selection] || label(selection)) +
+            (box
+              ? t(' / source row highlighted', ' / ಮೂಲ ಸಾಲನ್ನು ಗುರುತಿಸಲಾಗಿದೆ')
+              : t(' / source row unavailable', ' / ಮೂಲ ಸಾಲು ಲಭ್ಯವಿಲ್ಲ'))
+          : t(
+              'Select a field to locate its source.',
+              'ಮೂಲವನ್ನು ನೋಡಲು ಒಂದು ವಿವರ ಆಯ್ಕೆಮಾಡಿ.',
+            )}
       </p>
-      <label>
-        <input
-          type="checkbox"
-          checked={ai}
-          onChange={(e) => enable(e.target.checked)}
-        />{' '}
-        Allow local Ollama to review extracted text for this retry
-      </label>
-      <button type="button" onClick={extractAgain}>
-        Extract again
-      </button>
+      <details>
+        <summary>{t('Advanced options', 'ಹೆಚ್ಚುವರಿ ಆಯ್ಕೆಗಳು')}</summary>
+        <label>
+          <input
+            type="checkbox"
+            checked={ai}
+            onChange={(e) => enable(e.target.checked)}
+          />{' '}
+          {t(
+            'Allow local Ollama to review extracted text for this retry',
+            'ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸಲು ಸ್ಥಳೀಯ Ollama ಬಳಸಲು ಒಪ್ಪುತ್ತೇನೆ',
+          )}
+        </label>
+        <button type="button" onClick={extractAgain}>
+          {t('Extract again', 'ಮತ್ತೆ ಓದಿ')}
+        </button>
+      </details>
     </aside>
   )
 }
@@ -167,7 +184,50 @@ const fieldNames = {
   amount_paid: 'Amount paid',
 }
 
+const kannadaFields = {
+  name: 'ಹೆಸರು',
+  dob: 'ಜನ್ಮ ದಿನಾಂಕ',
+  gender: 'ಲಿಂಗ',
+  address: 'ವಿಳಾಸ',
+  state: 'ರಾಜ್ಯ',
+  pin: 'ಪಿನ್ ಕೋಡ್',
+  identity: 'ಆಧಾರ್ / ಗುರುತಿನ ಸಂಖ್ಯೆ (ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳು)',
+  parent: 'ಪೋಷಕರ ಹೆಸರು',
+  income: 'ವಾರ್ಷಿಕ ಆದಾಯ',
+  category: 'ವರ್ಗ',
+  certificate: 'ಪ್ರಮಾಣಪತ್ರ / ಆರ್‌ಡಿ ಸಂಖ್ಯೆ',
+  authority: 'ನೀಡಿದ ಪ್ರಾಧಿಕಾರ',
+  issued: 'ನೀಡಿದ ದಿನಾಂಕ',
+  expires: 'ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ (ಅನ್ವಯಿಸಿದರೆ)',
+  holder: 'ಖಾತೆದಾರರ ಹೆಸರು',
+  bank: 'ಬ್ಯಾಂಕ್',
+  branch: 'ಶಾಖೆ',
+  account: 'ಖಾತೆ ಸಂಖ್ಯೆ (ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳು)',
+  registration: 'ನೋಂದಣಿ ಸಂಖ್ಯೆ / ಯುಎಸ್‌ಎನ್',
+  institution: 'ಶಿಕ್ಷಣ ಸಂಸ್ಥೆ',
+  board: 'ಮಂಡಳಿ',
+  exam_year: 'ಪರೀಕ್ಷೆಯ ವರ್ಷ',
+  total: 'ಒಟ್ಟು ಅಂಕಗಳು',
+  obtained: 'ಪಡೆದ ಅಂಕಗಳು',
+  percentage: 'ಶೇಕಡಾವಾರು',
+  result: 'ಫಲಿತಾಂಶ',
+  stream: 'ವಿಭಾಗ',
+  qualification: 'ವಿದ್ಯಾರ್ಹತೆ',
+  course: 'ಕೋರ್ಸ್',
+  branch_name: 'ಶೈಕ್ಷಣಿಕ ವಿಭಾಗ',
+  semester: 'ಸೆಮಿಸ್ಟರ್',
+  year: 'ವರ್ಷ',
+  academic_year: 'ಶೈಕ್ಷಣಿಕ ವರ್ಷ',
+  amount_paid: 'ಪಾವತಿಸಿದ ಮೊತ್ತ',
+  payment_date: 'ಪಾವತಿ ದಿನಾಂಕ',
+  receipt: 'ರಸೀದಿ ಸಂಖ್ಯೆ',
+  Validity: 'ಮಾನ್ಯತೆ',
+  'Receipt details': 'ರಸೀದಿ ವಿವರಗಳು',
+  'Certificate details': 'ಪ್ರಮಾಣಪತ್ರದ ವಿವರಗಳು',
+}
+
 export function Profile({ document, fromAward = false, fromDraft = false }) {
+  const t = useCopy()
   const { data, kind, change, go, award } = useScholar()
   const doc = document && data.docs[kind]
   const [selection, focus] = useState('')
@@ -221,11 +281,11 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
           ? 'Form'
           : fromAward
             ? 'Details'
-            : 'Overview',
+            : 'Discover',
     )
   }
   return (
-    <form onSubmit={submit}>
+    <form className={doc ? 'dc-review-page' : ''} onSubmit={submit}>
       {fromAward && (
         <button
           type="button"
@@ -234,32 +294,57 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
           {fromDraft ? 'Back to draft' : 'Back to scholarship'}
         </button>
       )}
-      <h2>{doc ? 'Verify ' + documentName(kind) : 'Student profile'}</h2>
+      <h2>
+        {doc
+          ? t('Review details', 'ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ') +
+            ' · ' +
+            documentTitle(kind, t)
+          : 'Student profile'}
+      </h2>
       <p className="my-3">
         {doc
-          ? 'OCR suggestions are unverified. Correct them and leave unknown values blank.'
+          ? t(
+              'Correct any mistakes and leave unknown values blank.',
+              'ತಪ್ಪುಗಳನ್ನು ಸರಿಪಡಿಸಿ. ತಿಳಿಯದ ವಿವರಗಳನ್ನು ಖಾಲಿ ಬಿಡಿ.',
+            )
           : 'Only confirmed information is used. Leave optional fields empty.'}{' '}
-        Enter only the last four digits for account and identity numbers.
+        {t(
+          'Enter only the last four digits for account and identity numbers.',
+          'ಖಾತೆ ಮತ್ತು ಗುರುತಿನ ಸಂಖ್ಯೆಗಳ ಕೊನೆಯ ನಾಲ್ಕು ಅಂಕೆಗಳನ್ನು ಮಾತ್ರ ನಮೂದಿಸಿ.',
+        )}
       </p>
       {doc && analysis && (
         <aside className="panel">
-          <h3>Document analysis</h3>
+          <h3>{t('Extracted details', 'ದಾಖಲೆಯಿಂದ ಪಡೆದ ವಿವರಗಳು')}</h3>
           <p>
-            Suggested type: {documentName(analysis.detected) || 'Uncertain'} /
-            Selected: {documentName(kind)}
+            {t('Suggested type', 'ಗುರುತಿಸಿದ ಪ್ರಕಾರ')}:{' '}
+            {documentTitle(analysis.detected, t) || t('Uncertain', 'ಅಸ್ಪಷ್ಟ')} /
+            {t('Selected', 'ಆಯ್ಕೆ')}: {documentTitle(kind, t)}
           </p>
           {analysis.detected && analysis.detected !== kind && (
             <p role="alert" className="text-amber-800">
-              Possible type mismatch. Check the original. If the selected type
-              is wrong, delete the upload and select the correct type before
-              uploading again.
+              {t(
+                'Possible type mismatch. Check the original. If the selected type is wrong, delete this upload and choose the correct type.',
+                'ದಾಖಲೆಯ ಪ್ರಕಾರ ಹೊಂದಿಕೆಯಾಗದಿರಬಹುದು. ಮೂಲವನ್ನು ಪರಿಶೀಲಿಸಿ. ಪ್ರಕಾರ ತಪ್ಪಿದ್ದರೆ ಕಡತ ಅಳಿಸಿ ಸರಿಯಾದ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ.',
+              )}
             </p>
           )}
-          {analysis.method && <p>Read using {analysis.method}</p>}
-          <p>Local AI: {analysis.engine}</p>
+          {analysis.method && (
+            <p>
+              {t('Read using', 'ಓದಿದ ವಿಧಾನ')} {analysis.method}
+            </p>
+          )}
+          {analysis.engine && (
+            <p>
+              {t('Local AI', 'ಸ್ಥಳೀಯ AI')}: {analysis.engine}
+            </p>
+          )}
           <p>
-            {Object.keys(analysis.sources).length} fields extracted. Check each
-            value before confirming.
+            {Object.keys(analysis.sources).length}{' '}
+            {t(
+              'fields extracted. Check each value before confirming.',
+              'ವಿವರಗಳನ್ನು ಪಡೆಯಲಾಗಿದೆ. ದೃಢೀಕರಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.',
+            )}
           </p>
         </aside>
       )}
@@ -275,22 +360,38 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
         <div className="min-w-0">
           {Object.entries(groups).map(([group, keys]) => (
             <section key={group} className="panel">
-              <h3>{group}</h3>
+              <h3>
+                {doc
+                  ? t(group, kannadaFields[group] || documentTitle(group, t))
+                  : group}
+              </h3>
               {group === 'Validity' && (
                 <p className="mb-3">
                   {kind === 'Income' || kind === 'Category' ? (
                     <>
                       {permanentCaste(values.category)
                         ? kind === 'Income'
-                          ? 'SC/ST caste proof remains valid until cancelled. The expiry date below applies to income only.'
-                          : 'SC/ST caste proof remains valid until cancelled. No expiry reminder is needed.'
+                          ? t(
+                              'SC/ST caste proof remains valid until cancelled. The expiry date below applies to income only.',
+                              'SC/ST ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ರದ್ದಾಗುವವರೆಗೆ ಮಾನ್ಯ. ಕೆಳಗಿನ ದಿನಾಂಕ ಆದಾಯಕ್ಕೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.',
+                            )
+                          : t(
+                              'SC/ST caste proof remains valid until cancelled. No expiry reminder is needed.',
+                              'SC/ST ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ರದ್ದಾಗುವವರೆಗೆ ಮಾನ್ಯ. ಜ್ಞಾಪನೆ ಅಗತ್ಯವಿಲ್ಲ.',
+                            )
                         : kind === 'Income'
-                          ? 'For Karnataka combined certificates, check the suggested five-year period. A printed date takes priority.'
-                          : 'Check the dates printed on the caste certificate.'}
+                          ? t(
+                              'For Karnataka combined certificates, check the suggested five-year period. A printed date takes priority.',
+                              'ಸೂಚಿಸಿದ ಐದು ವರ್ಷಗಳ ಅವಧಿ ಪರಿಶೀಲಿಸಿ. ಮುದ್ರಿತ ದಿನಾಂಕಕ್ಕೆ ಆದ್ಯತೆ ನೀಡಿ.',
+                            )
+                          : t(
+                              'Check the dates printed on the caste certificate.',
+                              'ಜಾತಿ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿನ ದಿನಾಂಕಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+                            )}
                       {autoExpiry && dates.renewal && (
                         <strong className="block">
-                          Last valid day {dates.expires} · Renew by{' '}
-                          {dates.renewal}
+                          {t('Last valid day', 'ಕೊನೆಯ ಮಾನ್ಯ ದಿನ')} {dates.expires}{' '}
+                          · {t('Renew by', 'ನವೀಕರಣ ದಿನಾಂಕ')} {dates.renewal}
                         </strong>
                       )}
                       {kind === 'Income' && !autoExpiry && dates.renewal && (
@@ -301,12 +402,15 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                             set({ ...values, expires: dates.expires })
                           }}
                         >
-                          Use five-year suggestion
+                          {t('Use five-year suggestion', 'ಐದು ವರ್ಷಗಳ ಸಲಹೆ ಬಳಸಿ')}
                         </button>
                       )}
                     </>
                   ) : (
-                    'Use printed dates only. Leave expiry blank if unspecified.'
+                    t(
+                      'Use printed dates only. Leave expiry blank if unspecified.',
+                      'ಮುದ್ರಿತ ದಿನಾಂಕಗಳನ್ನು ಮಾತ್ರ ಬಳಸಿ. ಅವಧಿ ನಮೂದಿಸದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ.',
+                    )
                   )}
                 </p>
               )}
@@ -351,9 +455,10 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                       <label>
                         {!doc && k === 'institution'
                           ? 'Current institution'
-                          : fieldNames[k] ||
+                          : (doc && t('', kannadaFields[k])) ||
+                            fieldNames[k] ||
                             label(k.replace(/^(sslc|puc)_/, ''))}{' '}
-                        {k === 'income' ? '(annual ₹)' : ''}
+                        {k === 'income' ? t('(annual ₹)', '(₹)') : ''}
                         {k === 'level' ? (
                           <select
                             value={values[k] ?? ''}
@@ -371,7 +476,7 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                             min={type === 'number' ? 0 : undefined}
                             max={data.numbers[k]}
                             step="any"
-                            placeholder="Unavailable"
+                            placeholder={t('Unavailable', 'ಲಭ್ಯವಿಲ್ಲ')}
                             maxLength={
                               ['identity', 'account'].includes(k) ? 8 : 200
                             }
@@ -397,12 +502,19 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                           }}
                         >
                           {blank(values[k])
-                            ? 'Unavailable'
+                            ? t('Unavailable', 'ಲಭ್ಯವಿಲ್ಲ')
                             : manual
-                              ? 'Edited for review'
+                              ? t('Edited for review', 'ತಿದ್ದುಪಡಿ ಮಾಡಲಾಗಿದೆ')
                               : strong
-                                ? 'Strong evidence / verify'
-                                : (source || 'Suggested') + ' / check original'}
+                                ? t(
+                                    'Strong evidence / verify',
+                                    'ಮೂಲದೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ',
+                                  )
+                                : t(
+                                    (source || 'Suggested') +
+                                      ' / check original',
+                                    'ಮೂಲದೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ',
+                                  )}
                         </div>
                       ) : (
                         <small>{data.sources[dest]}</small>
@@ -418,12 +530,13 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                               resolve({ ...choices, [k]: '' })
                             }}
                           >
-                            Use suggestion: {suggestion}
+                            {t('Use suggestion', 'ಸಲಹೆ ಬಳಸಿ')}: {suggestion}
                           </button>
                         )}
                       {conflict && (
                         <label className="text-amber-800 block">
-                          Conflict with {data.sources[dest]}
+                          {t('Conflict with', 'ಹೊಂದಿಕೆಯಾಗದ ದಾಖಲೆ:')}{' '}
+                          {data.sources[dest]}
                           <select
                             required
                             value={choices[k] || ''}
@@ -431,13 +544,18 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
                               resolve({ ...choices, [k]: e.target.value })
                             }
                           >
-                            <option value="">Resolve conflict</option>
+                            <option value="">
+                              {t('Resolve conflict', 'ಸರಿಯಾದ ವಿವರ ಆಯ್ಕೆಮಾಡಿ')}
+                            </option>
                             <option value="keep">
-                              Keep {data.profile[dest]}
+                              {t('Keep', 'ಉಳಿಸಿ')} {data.profile[dest]}
                             </option>
                             {!blank(values[k]) && (
                               <option value="replace">
-                                Replace with reviewed value
+                                {t(
+                                  'Replace with reviewed value',
+                                  'ಪರಿಶೀಲಿಸಿದ ವಿವರ ಬಳಸಿ',
+                                )}
                               </option>
                             )}
                           </select>
@@ -460,14 +578,19 @@ export function Profile({ document, fromAward = false, fromDraft = false }) {
       </div>
       {doc && (
         <label className="block my-3">
-          <input type="checkbox" required /> I checked the document type,
-          validity and values.
+          <input type="checkbox" required />{' '}
+          {t(
+            'I checked the document type, validity and values.',
+            'ದಾಖಲೆಯ ಪ್ರಕಾರ, ಮಾನ್ಯತೆ ಮತ್ತು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿದ್ದೇನೆ.',
+          )}
         </label>
       )}
       <div className="row">
-        <button className="primary">Confirm and save</button>
+        <button className="primary">
+          {doc ? t('Confirm & Save', 'ದೃಢೀಕರಿಸಿ ಮತ್ತು ಉಳಿಸಿ') : 'Confirm and save'}
+        </button>
         <button type="button" onClick={() => go('Documents')}>
-          My documents
+          {t('My documents', 'ನನ್ನ ದಾಖಲೆಗಳು')}
         </button>
         {!doc && (
           <button

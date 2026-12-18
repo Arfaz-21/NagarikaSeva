@@ -36,7 +36,6 @@ const APPROVED_APP_ROUTES = new Set([
 ])
 
 const APPROVED_FORM_IDS = new Set([
-  'add-certificate',
   'scheme-assessment',
   'document-upload',
 ])
@@ -248,12 +247,7 @@ function validateSuggestedAction(rawAction, { serviceKnowledge = null, scholarsh
       if (!APPROVED_FORM_IDS.has(formId)) {
         return { valid: false, reason: `Unapproved formId: ${formId}` }
       }
-      const route =
-        formId === 'add-certificate'
-          ? '/certificates'
-          : formId === 'scheme-assessment'
-            ? '/schemes'
-            : '/scholarship'
+      const route = formId === 'scheme-assessment' ? '/schemes' : '/scholarship'
       return {
         valid: true,
         action: {

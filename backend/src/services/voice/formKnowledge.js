@@ -4,36 +4,6 @@
  */
 
 const FORM_DEFINITIONS = {
-  'add-certificate': {
-    formId: 'add-certificate',
-    title: 'Add Existing Certificate (Expiry Tracker)',
-    purpose:
-      'Used to log an ALREADY-ISSUED government certificate into SevaMitra so the student can track its validity and receive renewal reminders. This is NOT an application for a new certificate.',
-    fields: {
-      certificateNumber: {
-        label: 'Certificate Number',
-        required: true,
-        meaning: 'The unique RD / certificate number printed on your already-issued certificate.',
-        example: 'INC-2026-12345 or RD001234567890',
-        validationHint: 'Must match the exact alphanumeric code on your issued certificate.',
-      },
-      issueDate: {
-        label: 'Issue Date',
-        required: true,
-        meaning: 'The date your certificate was officially issued by the Revenue Department.',
-        example: '2026-01-15',
-        validationHint: 'Select a valid past or current date.',
-      },
-      expiryDate: {
-        label: 'Expiry Date',
-        required: false,
-        meaning: 'The validity end date printed on your certificate (if applicable).',
-        example: '2026-07-15',
-        validationHint: 'Must be after the Issue Date.',
-      },
-    },
-    autofillableFields: ['certificateNumber', 'issueDate', 'expiryDate'],
-  },
   'scheme-assessment': {
     formId: 'scheme-assessment',
     title: 'Government Schemes Assessment',

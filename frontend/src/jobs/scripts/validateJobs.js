@@ -2,6 +2,7 @@
  * Validator script for jobs data (npm run validate:jobs)
  */
 
+import process from 'node:process'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -68,7 +69,7 @@ function validate() {
           console.error(`${prefix} ${fieldName} domain '${hostname}' is not in allowed official domains.`)
           hasError = true
         }
-      } catch (err) {
+      } catch {
         console.error(`${prefix} ${fieldName} is an invalid URL: '${urlStr}'.`)
         hasError = true
       }

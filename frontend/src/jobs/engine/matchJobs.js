@@ -118,7 +118,6 @@ export function evaluateJobEligibility(job, profile = {}) {
     }
   }
 
-  const total = matched.length + failed.length + unknown.length
   const status = failed.length > 0 ? 'not_eligible' : unknown.length > 0 ? 'partial' : 'eligible'
 
   return {

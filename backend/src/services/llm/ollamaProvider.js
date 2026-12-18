@@ -126,6 +126,7 @@ class OllamaProvider {
         {
           model: this.config.ollamaModel,
           prompt: '',
+          options: { num_ctx: 2048 },
           keep_alive: '15m',
         },
         { timeout: this.config.ollamaTimeoutMs }

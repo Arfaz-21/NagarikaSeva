@@ -37,7 +37,6 @@ export const APPROVED_ROUTES = new Set([
 ])
 
 export const APPROVED_FORMS = new Set([
-  'add-certificate',
   'scheme-assessment',
   'document-upload',
 ])

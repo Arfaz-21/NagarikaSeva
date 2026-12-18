@@ -48,6 +48,21 @@ class ScholarTests(unittest.TestCase):
             files={"file": ("fiction.png", content, "image/png")},
         )
 
+    def test_eligibility_answers_are_atomic_and_do_not_start_a_draft(self):
+        aid = "csss-2026-fresh"
+        body = {
+            "values": {"level": "UG", "income": 90000},
+            "eligibility_answers": {aid: {"regular": True, "unknown": False}},
+        }
+        self.assertFalse(self.put("/profile", body).is_success)
+        self.assertNotIn("level", self.snapshot()["profile"])
+        body["eligibility_answers"][aid] = {"degree": False, "regular": True}
+        self.assertTrue(self.put("/profile", body).is_success)
+        award = next(a for a in self.snapshot()["awards"] if a["id"] == aid)
+        self.assertTrue(award["responses"]["degree"])
+        self.assertTrue(award["responses"]["regular"])
+        self.assertEqual(set(award["work"]), {"answers"})
+
     def test_journey(self):
         im = Image.new("RGB", (1000, 250), "white")
         ImageDraw.Draw(im).text(

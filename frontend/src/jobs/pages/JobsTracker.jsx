@@ -1,6 +1,5 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react'
+import { Briefcase } from 'lucide-react'
 import { useJobT } from '../i18n/useJobT'
 
 export default function JobsTracker() {

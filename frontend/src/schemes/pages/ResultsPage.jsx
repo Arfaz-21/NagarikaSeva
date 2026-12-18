@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
-import { Search, Filter, CheckCircle2, XCircle, HelpCircle, ExternalLink, ArrowRight, ShieldCheck, ChevronDown, ChevronUp, Phone, Globe } from 'lucide-react'
+import { Search, CheckCircle2, XCircle, HelpCircle, ExternalLink, Phone, Globe } from 'lucide-react'
 import { useT } from '../i18n/useT'
 import { useLanguage } from '../../context/AppContext'
 import schemesDataRaw from '../data/schemes.json'

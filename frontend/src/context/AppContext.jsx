@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { ScholarAccess } from '../features/scholar/session'
 
 const AppContext = createContext()
 
@@ -20,6 +21,13 @@ export const AppProvider = ({ children }) => {
   const [language, setLanguage] = useState('en') // 'en' or 'kn'
   const [theme, setTheme] = useState('light')
   const [loading, setLoading] = useState(false)
+  const access = useState('')
+  const [token, setToken] = access
+  useEffect(() => {
+    if (!token) return
+    const timer = setTimeout(() => setToken(''), 3600000)
+    return () => clearTimeout(timer)
+  }, [token, setToken])
 
   useEffect(() => {
     // Load user from localStorage on mount
@@ -46,6 +54,7 @@ export const AppProvider = ({ children }) => {
   }
 
   const logout = () => {
+    setToken('')
     setUser(null)
     localStorage.removeItem('user')
     localStorage.removeItem('token')
@@ -71,7 +80,11 @@ export const AppProvider = ({ children }) => {
     setLoading
   }
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+  return (
+    <AppContext.Provider value={value}>
+      <ScholarAccess.Provider value={access}>{children}</ScholarAccess.Provider>
+    </AppContext.Provider>
+  )
 }
 
 export default AppContext

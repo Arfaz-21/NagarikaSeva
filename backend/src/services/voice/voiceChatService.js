@@ -256,7 +256,7 @@ function resolveActionIntent(text, { matchedServices = [], scholarshipResult = n
 
   if (hasNavVerb) {
     if (/\b(add\s+certificate|certificate\s+form)\b/i.test(lower)) {
-      return { type: 'OPEN_FORM', payload: { formId: 'add-certificate' } }
+      return { type: 'NAVIGATE', payload: { route: '/certificates' } }
     }
     if (/\b(assessment|scheme\s+form)\b/i.test(lower)) {
       return { type: 'OPEN_FORM', payload: { formId: 'scheme-assessment' } }
@@ -468,8 +468,8 @@ class VoiceChatService {
       }
     }
 
-    if (/\b(autofill|fill\s+(the\s+)?details|fill\s+what\s+you\s+know|populate\s+form)\b/i.test(safeUserText)) {
-      const targetFormId = safeContext?.activeForm || (safeContext?.page === '/certificates' ? 'add-certificate' : 'scheme-assessment')
+    if (safeContext?.page !== '/certificates' && /\b(autofill|fill\s+(the\s+)?details|fill\s+what\s+you\s+know|populate\s+form)\b/i.test(safeUserText)) {
+      const targetFormId = safeContext?.activeForm || 'scheme-assessment'
       const mergedProfile = { ...(session.formDraft || {}), ...(safeContext?.profile || {}) }
       const preview = buildConsentAutofillPreview(targetFormId, mergedProfile)
       const previewValidation = validateSuggestedAction(
@@ -603,7 +603,35 @@ class VoiceChatService {
       { role: 'user', content: safeUserText },
     ]
 
-    const llmResult = await this.llmProvider.chat({ messages, signal })
+    // Only answer exact application questions from the local procedure data.
+    // Leave ambiguous matches, follow-ups and translations to the model.
+    const application = activeLang === 'en' && safeUserText.match(
+      /^how (?:do i|can i|to) apply for (?:(?:an?|the) )?(.+?)(?: (online|offline))?[?.!]*$/i
+    )
+    const documents = activeLang === 'en' && safeUserText.match(
+      /^(?:what|which) documents (?:do i need|are (?:needed|required)) for (?:(?:an?|the) )?(.+?)(?:,? and (?:where|how) (?:can|do) i apply (online|offline))?[?.!]*$/i
+    )
+    const request = application || documents
+    const service = matchedServices.length === 1 ? matchedServices[0] : null
+    const mode = request?.[2]?.toLowerCase() === 'offline' ? 'offline' : 'online'
+    const exact = request && service?.serviceName?.toLowerCase() === request[1].toLowerCase()
+    const firstStep = exact && (!documents || documents[2])
+      ? service[mode + 'Procedure']?.[0]
+      : null
+    const checklist = exact && documents && service.requiredDocuments?.length
+      ? service.requiredDocuments.map(doc => doc.split(' (')[0]).join(', ')
+      : null
+    const directAnswer = [
+      checklist && `For ${service.serviceName}, prepare the following documents: ${checklist}.`,
+      firstStep && `To apply ${mode} for ${service.serviceName}, start here: ${firstStep} The full steps are in the chat.`,
+    ].filter(Boolean).join(' ')
+    const llmResult = directAnswer && (!documents || (checklist && (!documents[2] || firstStep)))
+      ? {
+          content: directAnswer,
+          provider: 'service-knowledge',
+          model: null,
+        }
+      : await this.llmProvider.chat({ messages, signal })
     const finalReply = sanitizeAssistantOutput(llmResult.content, activeLang)
 
     const candidateAction = deterministicCandidate || llmResult.rawAction || null
@@ -632,7 +660,7 @@ class VoiceChatService {
     const wantsProcedureTables =
       matchedServices.length > 0 &&
       /\b(how\s+(can|do|to)\s+(i\s+)?apply|procedure|steps|online|offline|process)\b/i.test(safeUserText)
-    const serviceGuidance = wantsProcedureTables ? buildServiceGuidanceTables(matchedServices[0]) : null
+    const serviceGuidance = wantsProcedureTables || checklist ? buildServiceGuidanceTables(matchedServices[0]) : null
 
     return {
       reply: finalReply,

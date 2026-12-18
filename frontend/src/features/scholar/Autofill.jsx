@@ -1,3 +1,5 @@
+import { UploadedDocuments } from './Documents'
+import { linkedKinds, documentTitle } from './documentChecklist'
 import { useEffect, useState } from 'react'
 import {
   CircleAlert,
@@ -42,9 +44,9 @@ function title(field) {
   return names[field.source] || names[field.key] || label(field.key)
 }
 function group(field) {
-  if (field.required && field.source) return 'Required details'
   const key = field.source
-  if (!key) return 'Additional questions'
+  if (!key)
+    return field.type === 'checkbox' ? 'Declaration' : 'Additional questions'
   if (
     [
       'institution',
@@ -56,14 +58,14 @@ function group(field) {
       'registration',
     ].includes(key)
   )
-    return 'Current studies'
+    return 'Academic records'
   if (
     key.startsWith('sslc_') ||
     key.startsWith('puc_') ||
     ['percentage', 'obtained', 'total', 'cgpa', 'result'].includes(key)
   )
     return 'Academic records'
-  if (['income', 'category'].includes(key)) return 'Income and category'
+  if (['parent', 'income', 'category'].includes(key)) return 'Family and income'
   if (['holder', 'bank', 'account', 'ifsc'].includes(key)) return 'Bank details'
   return 'Personal details'
 }
@@ -184,27 +186,29 @@ function Control({ f, update }) {
 }
 
 function References({ award, docs }) {
-  const sources = [
-    ...new Set(
-      award.checklist
-        .filter((c) => c.status === 'Available' && c.applies)
-        .map((c) => c.source_kind),
-    ),
-  ]
-  const refs = sources.filter(
-    (k) =>
-      docs[k]?.status === 'Available' &&
-      docs[k].validity !== 'Expired' &&
-      docs[k].values.certificate,
+  const refs = [...linkedKinds(award)]
+  const outstanding = award.checklist.flatMap((check, i) =>
+    check.applies !== false && check.status !== 'Available'
+      ? [
+          documentTitle(award.documents[i].kind, (en) => en) +
+            ' · ' +
+            check.status,
+        ]
+      : [],
   )
-  if (!refs.length) return null
   return (
     <section className="sd-card af-references">
-      <h3>Certificate references</h3>
+      <h3>Supporting documents</h3>
       <p>
-        These details follow your confirmed documents. Review the file to
-        correct them.
+        {refs.length
+          ? 'Linked from your Document Vault'
+          : 'No documents linked yet.'}
       </p>
+      {outstanding.map((item) => (
+        <p key={item} className="sd-warning">
+          {item}
+        </p>
+      ))}
       {refs.map((k) => {
         const { certificate, issued, expires } = docs[k].values
         return (
@@ -212,7 +216,9 @@ function References({ award, docs }) {
             <FileCheck2 size={19} />
             <div>
               <strong>
-                {documentName(k)} · {certificate}
+                {certificate
+                  ? documentName(k) + ' · ' + certificate
+                  : documentTitle(k, (en) => en)}
               </strong>
               <div>
                 {[
@@ -252,26 +258,9 @@ function Submission() {
         </button>
       </section>
     )
-  const attachments = [
-    ...new Set(
-      a.checklist
-        .filter((c) => c.applies && c.status === 'Available')
-        .map((c) => c.source_kind),
-    ),
-  ]
   return (
     <section className="sd-card grid gap-3 print:hidden">
       <h3>Submit a simulation</h3>
-      <p>Vault documents linked to this application</p>
-      {attachments.length ? (
-        attachments.map((k) => (
-          <strong key={k}>
-            <FileCheck2 className="inline" size={16} /> {documentName(k)}
-          </strong>
-        ))
-      ) : (
-        <small>None linked</small>
-      )}
       {a.submission_issue ? (
         <>
           <p className="sd-warning">{a.submission_issue}</p>
@@ -317,7 +306,7 @@ function Submission() {
   )
 }
 
-export function Application({ dirty } = {}) {
+export function Application({ dirty, onDirty } = {}) {
   const { award: a, page, go, work, data, setDetailStep } = useScholar()
   const [local, setLocal] = useState(null)
   const [confirm, setConfirm] = useState([])
@@ -329,6 +318,7 @@ export function Application({ dirty } = {}) {
     JSON.stringify(draft) !== JSON.stringify(a.work.draft || {}) ||
     confirm.length > 0
   useEffect(() => {
+    onDirty?.(changed)
     if (dirty) dirty.current = changed
     const warn = (e) => {
       e.preventDefault()
@@ -339,7 +329,7 @@ export function Application({ dirty } = {}) {
       if (dirty) dirty.current = false
       window.removeEventListener('beforeunload', warn)
     }
-  }, [dirty, changed])
+  }, [dirty, changed, onDirty])
   const validated = a.fields.every((f) => f.valid && !f.conflict)
   const preview = page === 'Preview' && validated && !!a.work.draft
   const fields = a.fields.map((f) => fieldState(f, draft, confirm))
@@ -349,7 +339,16 @@ export function Application({ dirty } = {}) {
   const optional = fields.filter(
     (f) => !f.required && !f.manual && blank(f.value) && !f.issue,
   ).length
-  const groups = {}
+  const groups = Object.fromEntries(
+    [
+      'Personal details',
+      'Academic records',
+      'Family and income',
+      'Bank details',
+      'Additional questions',
+      'Declaration',
+    ].map((name) => [name, []]),
+  )
   for (const f of fields) {
     if (
       preview
@@ -364,7 +363,6 @@ export function Application({ dirty } = {}) {
     )
       continue
     const key = group(f)
-    groups[key] ??= []
     groups[key].push(f)
   }
   function update(f, value) {
@@ -406,7 +404,7 @@ export function Application({ dirty } = {}) {
         <div className="af-line">
           <h3>
             <Sparkles size={20} />
-            {preview ? 'Application preview' : 'Application draft'}
+            {preview ? 'Application preview' : 'Application Form'}
           </h3>
           <span className="af-status">
             {changed
@@ -481,63 +479,68 @@ export function Application({ dirty } = {}) {
           </div>
         </div>
       )}
-      {Object.entries(groups).map(([heading, rows]) => (
-        <section className="sd-card" key={heading}>
-          <h3>{heading}</h3>
-          <div className="af-grid">
-            {rows.map((f) => (
-              <div
-                className={'af-field ' + (f.issue ? 'af-issue' : '')}
-                key={f.key}
-              >
-                <div className="af-label">
-                  {title(f)}
-                  {f.required && !preview ? ' *' : ''}
-                </div>
-                {preview ? (
-                  <strong>{show(f, f.value)}</strong>
-                ) : (
-                  <Control f={f} update={(value) => update(f, value)} />
-                )}
-                <div className="af-line af-source">
-                  <span>
-                    {!f.manual && !blank(f.value) && <CircleCheck size={13} />}
-                    {provenance(f)}
-                  </span>
-                  {!preview && f.manual && (
-                    <button
-                      onClick={() => update(f, undefined)}
-                      aria-label={'Restore ' + title(f)}
-                    >
-                      <RotateCcw size={12} />
-                      {blank(f.suggested) ? 'Clear' : 'Restore'}
-                    </button>
+      {Object.entries(groups)
+        .filter(([, rows]) => rows.length)
+        .map(([heading, rows]) => (
+          <section className="sd-card" key={heading}>
+            <h3>{heading}</h3>
+            <div className="af-grid">
+              {rows.map((f) => (
+                <div
+                  className={'af-field ' + (f.issue ? 'af-issue' : '')}
+                  key={f.key}
+                >
+                  <div className="af-label">
+                    {title(f)}
+                    {f.required && !preview ? ' *' : ''}
+                  </div>
+                  {preview ? (
+                    <strong>{show(f, f.value)}</strong>
+                  ) : (
+                    <Control f={f} update={(value) => update(f, value)} />
+                  )}
+                  <div className="af-line af-source">
+                    <span>
+                      {!f.manual && !blank(f.value) && (
+                        <CircleCheck size={13} />
+                      )}
+                      {provenance(f)}
+                    </span>
+                    {!preview && f.manual && (
+                      <button
+                        onClick={() => update(f, undefined)}
+                        aria-label={'Restore ' + title(f)}
+                      >
+                        <RotateCcw size={12} />
+                        {blank(f.suggested) ? 'Clear' : 'Restore'}
+                      </button>
+                    )}
+                  </div>
+                  {!preview && f.issue && (
+                    <div className="af-reason">{f.issue}</div>
+                  )}
+                  {!preview && f.canAdd && (
+                    <label className="af-confirm">
+                      <input
+                        type="checkbox"
+                        checked={confirm.includes(f.key)}
+                        onChange={(e) =>
+                          setConfirm(
+                            e.target.checked
+                              ? [...confirm, f.key]
+                              : confirm.filter((k) => k !== f.key),
+                          )
+                        }
+                      />{' '}
+                      Also save {title(f).toLowerCase()} to my profile
+                    </label>
                   )}
                 </div>
-                {!preview && f.issue && (
-                  <div className="af-reason">{f.issue}</div>
-                )}
-                {!preview && f.canAdd && (
-                  <label className="af-confirm">
-                    <input
-                      type="checkbox"
-                      checked={confirm.includes(f.key)}
-                      onChange={(e) =>
-                        setConfirm(
-                          e.target.checked
-                            ? [...confirm, f.key]
-                            : confirm.filter((k) => k !== f.key),
-                        )
-                      }
-                    />{' '}
-                    Also save {title(f).toLowerCase()} to my profile
-                  </label>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+              ))}
+            </div>
+          </section>
+        ))}
+      {!preview && <UploadedDocuments />}
       <References award={a} docs={data.docs} />
       {preview && <Submission key={a.id + ':' + data.rev} />}
       <section className="sd-card af-footer">

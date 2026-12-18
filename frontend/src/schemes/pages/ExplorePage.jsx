@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Search, TrendingUp, Building2, Landmark, HelpCircle, ChevronRight } from 'lucide-react'
+import { ArrowRight, Search, TrendingUp, Building2, Landmark, ChevronRight } from 'lucide-react'
 import { useT } from '../i18n/useT'
 import { useLanguage } from '../../context/AppContext'
 import schemesDataRaw from '../data/schemes.json'

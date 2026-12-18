@@ -639,7 +639,7 @@ export class VoiceSessionManager {
         return
       }
 
-      if (!SpeechSynthesisProvider.isSupported()) {
+      if (!SpeechSynthesisProvider.isSupported() && !this.synthesis.getLanguageVoiceInfo(langCode).localAudio) {
         this._resumeListeningIfActive()
         finish()
         return

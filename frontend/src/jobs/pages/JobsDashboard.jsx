@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import {
   Building2,
@@ -35,7 +35,7 @@ export default function JobsDashboard() {
       setError('')
       const data = await getJobs()
       setJobs(data)
-    } catch (err) {
+    } catch {
       setError('Unable to load recruitment notifications.')
     } finally {
       setLoading(false)

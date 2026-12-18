@@ -1,10 +1,11 @@
 import { Renewals } from '../features/scholar/Expiry'
 import { useState, useEffect, useRef } from 'react'
 import { GraduationCap } from 'lucide-react'
-import { Session, api } from '../features/scholar/session'
+import { Session, api, useScholarAccess } from '../features/scholar/session'
 import { WorkspaceNav } from '../features/scholar/WorkspaceNav'
-import { Overview } from '../features/scholar/Overview'
+import { useApplicationTab } from '../features/scholar/applicationTab'
 import { Documents } from '../features/scholar/Documents'
+import { useCopy } from '../features/scholar/documentChecklist'
 import { Profile } from '../features/scholar/Profile'
 import { Discover, Details } from '../features/scholar/Awards'
 import { Admin } from '../features/scholar/Admin'
@@ -17,15 +18,18 @@ import '../features/scholar/autofill.css'
 import '../features/scholar/navigation.css'
 
 export default function ScholarEase({
+  portal,
   intent,
   guest,
   forget,
   back,
   vault,
+  review,
   onResults,
   renderFinder,
 } = {}) {
   const draftDirty = useRef(false)
+  const t = useCopy()
   function canLeaveDraft() {
     return (
       !draftDirty.current ||
@@ -43,13 +47,15 @@ export default function ScholarEase({
     reviewed.current.add(intent)
     setOffer(false)
   }
-  const [examples, showExamples] = useState(false)
-  const [token, setToken] = useState('')
+  const [examples, showExamples] = useState(!!portal?.demo)
+  const [token, setToken] = useScholarAccess()
   const [data, setData] = useState()
-  const [page, go] = useState('Overview')
+  const [eligibilityFilter, setEligibilityFilter] = useState(null)
+  const [page, go] = useState('Discover')
   const [notice, tell] = useState('')
   const [busy, setBusy] = useState(false)
   const [kind, choose] = useState('Auto')
+  const [uploadTarget, setUploadTarget] = useState('')
   const [id, select] = useState('')
   const [register, setRegister] = useState(false)
   const [progress, setProgress] = useState(null)
@@ -58,12 +64,14 @@ export default function ScholarEase({
     setOffer(false)
     if (token) forget?.()
     showExamples(false)
+    setEligibilityFilter(null)
     setRegister(false)
     setData(null)
     setToken('')
     select('')
     choose('Auto')
-    go('Overview')
+    setUploadTarget('')
+    go('Discover')
   }
   async function run(job) {
     setBusy(true)
@@ -81,13 +89,18 @@ export default function ScholarEase({
       setProgress(null)
     }
   }
-  async function refresh(t = token, demo = examples) {
-    const { data: s } = await api.get('/snapshot', {
+  function snapshot(t, demo = false, signal) {
+    return api.get('/snapshot', {
       headers: auth(t),
       params: { include_demo: demo },
+      signal,
+      timeout: 12000,
     })
-    setData(s)
-    return s
+  }
+  async function refresh(demo = examples) {
+    const { data: current } = await snapshot(token, demo)
+    setData(current)
+    return current
   }
   function beginApplication(s) {
     const target = s.awards.find((a) => a.id === intent && !a.demo)
@@ -123,6 +136,25 @@ export default function ScholarEase({
   useEffect(() => {
     if (!browsing && window.scrollY) window.scrollTo(0, 0)
   }, [browsing, page, intent])
+  function enterWorkspace(s) {
+    if (portal && !s.admin) {
+      const target = s.awards.find((a) => a.id === portal.id)
+      if (target && !s.submissions?.[target.id]) {
+        select(target.id)
+        go(target.fields.length ? 'Form' : 'Details')
+        return
+      }
+      tell('This scholarship is unavailable or already submitted.')
+    }
+    if (s.admin) forget?.()
+    if (!s.admin && review && s.docs?.[review]?.status === 'Available') {
+      choose(review)
+      go('Verify')
+      return
+    }
+    if (intent && !s.admin) return beginApplication(s)
+    go(s.admin ? 'Catalogue' : vault ? 'Documents' : 'Discover')
+  }
   function sign(e) {
     e.preventDefault()
     const credentials = Object.fromEntries(new FormData(e.target))
@@ -131,14 +163,19 @@ export default function ScholarEase({
         register ? '/register' : '/login',
         credentials,
       )
-      const s = await refresh(r.token)
+      const { data: s } = await snapshot(r.token, examples)
       setToken(r.token)
-      if (s.admin) forget?.()
-      if (intent && !s.admin) return beginApplication(s)
-      go(s.admin ? 'Catalogue' : s.onboard && !vault ? 'Overview' : 'Documents')
+      setData(s)
+      enterWorkspace(s)
     })
   }
-  function change(method, url, body, next, message = 'Changes saved') {
+  function change(
+    method,
+    url,
+    body,
+    next,
+    message = t('Changes saved', 'ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ'),
+  ) {
     return run(async () => {
       const response = await api.request({
         method,
@@ -154,6 +191,11 @@ export default function ScholarEase({
                 )
             : undefined,
       })
+      if (typeof BroadcastChannel !== 'undefined') {
+        const updates = new BroadcastChannel('scholar-workspace')
+        updates.postMessage('refresh')
+        updates.close()
+      }
       if (['/logout', '/account'].includes(url)) {
         clear()
         tell(message)
@@ -170,13 +212,34 @@ export default function ScholarEase({
     })
   }
   useEffect(() => {
-    if (!token) return
-    const timer = setTimeout(() => {
-      clear()
-      tell('Session expired. Sign in again.')
-    }, 3600000)
-    return () => clearTimeout(timer)
-  }, [token])
+    if (!token) {
+      if (data) {
+        clear()
+        forget?.()
+        tell('Session expired. Sign in again.')
+      }
+      return
+    }
+    if (data) return
+    // Returning from a certificate guide loads the current account, never cached files.
+    const controller = new AbortController()
+    snapshot(token, examples, controller.signal)
+      .then(({ data: snapshot }) => {
+        if (controller.signal.aborted) return
+        setData(snapshot)
+        enterWorkspace(snapshot)
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return
+        clear()
+        tell(
+          err.response?.status === 401
+            ? 'Session expired. Sign in again.'
+            : 'Could not reach ScholarEase. Please sign in again.',
+        )
+      })
+    return () => controller.abort()
+  }, [token, !!data, intent, vault, review])
   // Keep an open workspace current across midnight in India. Do not overwrite
   // a student's unsaved review with another tab's revision.
   useEffect(() => {
@@ -211,20 +274,102 @@ export default function ScholarEase({
   const inDetails = !!award && ['Details', 'Form', 'Preview'].includes(page)
   const importing =
     offer && page === 'Details' && detailStep === 0 && award?.id === intent
-  function details(a, apply = false) {
-    setDetailStep(apply && a.missing ? 2 : 0)
+  const openTab = useApplicationTab(token)
+  useEffect(() => {
+    if (
+      !token ||
+      !data ||
+      busy ||
+      ![
+        'Discover',
+        'Saved',
+        'Tracker',
+        'Documents',
+        'Details',
+        'Form',
+        'Preview',
+      ].includes(page) ||
+      browsing
+    )
+      return
+    const request = new AbortController()
+    function sync() {
+      snapshot(token, examples, request.signal)
+        .then(({ data: latest }) => {
+          if (request.signal.aborted || latest.rev === data.rev) return
+          const updated = latest.awards.find((a) => a.id === id)
+          if (inDetails && !updated) {
+            tell(
+              'This scholarship is no longer available. Return to Scholarships.',
+            )
+            return
+          }
+          if (
+            page === 'Form' &&
+            draftDirty.current &&
+            JSON.stringify(updated.work.draft) !==
+              JSON.stringify(award.work.draft)
+          ) {
+            tell(
+              'The saved draft changed in another tab. Review the saved version before continuing.',
+            )
+            return
+          }
+          if (
+            page === 'Preview' &&
+            (!updated.work.draft ||
+              updated.fields.some((f) => !f.valid || f.conflict))
+          ) {
+            go('Form')
+            tell(
+              'Your documents or profile changed. Review the application before previewing again.',
+            )
+          }
+          setData(latest)
+        })
+        .catch((error) => {
+          if (request.signal.aborted) return
+          if (error.response?.status === 401) clear()
+          tell('Could not refresh your scholarships. Refresh to try again.')
+        })
+    }
+    const updates =
+      typeof BroadcastChannel === 'undefined'
+        ? null
+        : new BroadcastChannel('scholar-workspace')
+    updates?.addEventListener('message', sync)
+    window.addEventListener('focus', sync)
+    return () => {
+      updates?.close()
+      request.abort()
+      window.removeEventListener('focus', sync)
+    }
+  }, [token, data, busy, page, examples, browsing, id])
+  function details(a, apply = false, step = 0) {
+    if (apply) {
+      if (
+        !openTab('/scholarship/portal/' + encodeURIComponent(a.id), {
+          demo: a.demo,
+        })
+      )
+        tell('Allow new tabs for ScholarEase and try again.')
+      return
+    }
+    setDetailStep(step)
     setReturnPage(
-      ['Overview', 'Discover', 'Saved', 'Tracker'].includes(page)
-        ? page
-        : 'Discover',
+      ['Discover', 'Saved', 'Tracker'].includes(page) ? page : 'Discover',
     )
     select(a.id)
-    go(apply && !a.missing ? 'Form' : 'Details')
+    go('Details')
   }
   function work(a, body, next) {
     return change('put', '/work/' + a.id, body, next)
   }
   const value = {
+    eligibilityFilter,
+    setEligibilityFilter,
+    busy,
+    notice,
     draftDirty,
     detailStep,
     setDetailStep,
@@ -235,6 +380,8 @@ export default function ScholarEase({
     go,
     kind,
     choose,
+    uploadTarget,
+    setUploadTarget,
     award,
     change,
     work,
@@ -244,11 +391,12 @@ export default function ScholarEase({
     headers: auth(token),
     progress,
   }
-  if (renderFinder) return renderFinder(!!data)
+  if (token && !data) return <Spinner />
+  if (renderFinder && data && !data.admin) return renderFinder(true, openTab)
   function navigateWorkspace(next) {
     if (!canLeaveDraft()) return
     tell('')
-    if (['Overview', 'Discover', 'Saved', 'Tracker'].includes(next)) select('')
+    if (['Discover', 'Saved', 'Tracker', 'Alerts'].includes(next)) select('')
     go(next)
   }
   function signOut() {
@@ -263,7 +411,11 @@ export default function ScholarEase({
             : 'ease mx-auto max-w-6xl'
         }
       >
-        {data && !data.admin ? (
+        {portal && inDetails ? (
+          <header className="flex items-center gap-2 text-teal-800 font-bold py-4">
+            <GraduationCap /> ScholarEase · Application portal
+          </header>
+        ) : data && !data.admin ? (
           <WorkspaceNav
             alerts={alertCount}
             busy={busy}
@@ -295,24 +447,17 @@ export default function ScholarEase({
             role="status"
             className="sticky top-16 z-10 p-3 bg-amber-50 text-amber-950 border rounded-lg mb-4"
           >
-            {notice} <button onClick={() => tell('')}>Dismiss</button>
+            {notice}{' '}
+            <button onClick={() => tell('')}>{t('Dismiss', 'ಮುಚ್ಚಿ')}</button>
           </div>
         )}
-        {busy && (
+        {busy && progress === null && (
           <div role="status" className="flex gap-3 mb-3">
             <Spinner size="sm" />
-            {progress === null
-              ? 'Loading…'
-              : progress < 100
-                ? 'Uploading ' + progress + '%'
-                : 'Processing locally…'}
+            {t('Loading…', 'ಲೋಡ್ ಆಗುತ್ತಿದೆ…')}
           </div>
         )}
-        {!data && back && (
-          <button disabled={busy} onClick={back}>
-            Back to finder
-          </button>
-        )}
+
         <fieldset disabled={busy} className="min-w-0">
           {!data ? (
             <form
@@ -364,7 +509,7 @@ export default function ScholarEase({
             <Admin />
           ) : (
             <>
-              {['Overview', 'Discover', 'Saved', 'Tracker'].includes(page) && (
+              {['Discover', 'Saved', 'Tracker'].includes(page) && (
                 <div className="row mb-4">
                   <strong>
                     {examples
@@ -374,7 +519,7 @@ export default function ScholarEase({
                   <button
                     onClick={() =>
                       run(async () => {
-                        await refresh(token, !examples)
+                        await refresh(!examples)
                         showExamples(!examples)
                         select('')
                       })
@@ -384,10 +529,10 @@ export default function ScholarEase({
                   </button>
                 </div>
               )}
-              {['Overview', 'Documents', 'Verify'].includes(page) && (
+              {['Discover', 'Documents', 'Verify'].includes(page) && (
                 <Conflicts conflicts={data.conflicts} />
               )}
-              {page === 'Overview' && <Overview />}
+              {page === 'Discover' && <Renewals />}
               {page === 'Documents' && <Documents />}
               {page === 'Verify' && <Profile key={kind + data.rev} document />}
               {['Profile', 'AwardProfile', 'DraftProfile'].includes(page) && (

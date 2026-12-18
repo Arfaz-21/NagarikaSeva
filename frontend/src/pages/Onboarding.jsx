@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Upload, CheckCircle, XCircle, Loader2 } from 'lucide-react'
+import { Upload, CheckCircle, Loader2 } from 'lucide-react'
 import { documentAPI } from '../services/api'
 
 const onboardingSteps = [
@@ -128,18 +128,6 @@ export default function Onboarding() {
     }
   }
 
-  const handleNext = () => {
-    if (currentStep < onboardingSteps.length - 1) {
-      setCurrentStep(currentStep + 1)
-    }
-  }
-
-  const handleBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1)
-    }
-  }
-
   return (
     <div className="max-w-3xl mx-auto py-8 px-4">
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Document Onboarding</h1>
@@ -240,6 +228,7 @@ export default function Onboarding() {
 
             <div className="flex gap-3 mb-4">
               <button
+                disabled={loading}
                 onClick={() => handleConfirm(true)}
                 className="px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors flex items-center gap-1.5"
               >
@@ -247,6 +236,7 @@ export default function Onboarding() {
                 Confirm & Continue
               </button>
               <button
+                disabled={loading}
                 onClick={() => handleConfirm(false)}
                 className="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-300 transition-colors"
               >

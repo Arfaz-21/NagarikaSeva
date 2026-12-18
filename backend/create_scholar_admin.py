@@ -4,9 +4,11 @@ import getpass
 import hashlib
 import secrets
 import sqlite3
-from pydantic import ValidationError
-from scholar_api import Credentials, audit, database, digest, init, seal
 import time
+
+from pydantic import ValidationError
+
+from scholar_api import Credentials, audit, database, digest, init, seal
 
 
 def main():

@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { BookmarkCheck, Trash2, ExternalLink, AlertCircle, CheckCircle2, Clock, FileText, ChevronDown } from 'lucide-react'
-import { useT } from '../i18n/useT'
+import { BookmarkCheck, Trash2, AlertCircle, CheckCircle2, FileText } from 'lucide-react'
 import { getTrackedSchemes, updateTrackedScheme, removeTrackedScheme, getStages } from '../services/trackerService'
 
 export default function TrackerPage() {
-  const { t } = useT()
   const [tracked, setTracked] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -18,7 +16,7 @@ export default function TrackerPage() {
       setLoading(true)
       const data = await getTrackedSchemes()
       setTracked(data)
-    } catch (err) {
+    } catch {
       setError('Failed to load tracked applications.')
     } finally {
       setLoading(false)

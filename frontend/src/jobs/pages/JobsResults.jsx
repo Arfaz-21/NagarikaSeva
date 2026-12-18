@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ExternalLink, AlertCircle, Eye, Calendar, ChevronDown } from 'lucide-react'
 import { useLanguage } from '../../context/AppContext'
@@ -35,7 +35,7 @@ export default function JobsResults() {
       setError('')
       const data = await getJobs()
       setJobs(data)
-    } catch (err) {
+    } catch {
       setError('Unable to load recruitment notifications.')
     } finally {
       setLoading(false)

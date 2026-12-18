@@ -151,7 +151,7 @@
 }
 .sd-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 18px 0;
   background: white;
   border-radius: 15px;
@@ -436,18 +436,21 @@
     padding: 4px 10px;
   }
   .sd-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     margin: 12px 0;
     gap: 0;
     padding: 4px;
   }
   .sd-steps button,
   .sd-steps button[aria-current] {
+    grid-column: span 2;
     flex-direction: column;
     white-space: nowrap;
     font-size: clamp(10px, 3.4cqw, 12px);
     gap: 4px;
     padding: 8px 0;
   }
+  .sd-steps button:nth-child(n+4) { grid-column: span 3; }
   .sd-steps button span {
     width: 22px;
     height: 22px;

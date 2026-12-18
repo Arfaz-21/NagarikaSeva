@@ -1,9 +1,9 @@
 import io
-import re
-from pathlib import Path
 import json
-import urllib.request
+import re
 import urllib.error
+import urllib.request
+from pathlib import Path
 
 import pytesseract
 from PIL import Image, ImageEnhance, ImageOps
@@ -146,7 +146,6 @@ class OCRProcessor:
 
         # NAME: In Aadhaar, name is typically the line ABOVE the DOB/YOB line
         lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-        name = ""
         for idx, ln in enumerate(lines):
             if re.search(r"(?:dob|date\s*of\s*birth|year\s*of\s*birth|yob)", ln, re.IGNORECASE) and idx > 0:
                 prev = lines[idx - 1].strip()
